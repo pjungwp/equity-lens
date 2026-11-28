@@ -1,10 +1,18 @@
 {
+  "id": "/",
   "name": "Equity Lens",
   "short_name": "Equity Lens",
   "description": "AI, systemic bias and health equity: learn, assess, apply.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#FAF5EC",
   "theme_color": "#163D37",
-  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }

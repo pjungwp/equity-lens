@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { Logo } from './Logo'
 import { UpdateBanner, VersionBadge } from './UpdateBanner'
+import { HeaderActions } from '../share/HeaderActions'
 import { primaryNav, secondaryNav, type NavItem } from './navItems'
 
 const sideLink = ({ isActive }: { isActive: boolean }) =>
@@ -49,6 +50,9 @@ export function Layout() {
             <Logo />
           </NavLink>
           <VersionBadge className="mt-3" />
+          <div className="mt-4 flex flex-wrap gap-2">
+            <HeaderActions />
+          </div>
         </header>
         <nav aria-label="Main" className="flex flex-1 flex-col gap-1 px-3">
           {primaryNav.map((item) => (
@@ -71,7 +75,9 @@ export function Layout() {
             </NavLink>
             <VersionBadge />
           </span>
-          <nav aria-label="Secondary" className="flex gap-1">
+          <div className="flex gap-0.5">
+          <HeaderActions compact />
+          <nav aria-label="Secondary" className="flex gap-0.5">
             {secondaryNav.map((item) => {
               const Icon = item.icon
               return (
@@ -80,7 +86,7 @@ export function Layout() {
                   to={item.to}
                   aria-label={item.label}
                   className={({ isActive }) =>
-                    `grid size-11 place-items-center rounded-lg ${isActive ? 'bg-brand-soft text-ink' : 'text-ink-muted hover:bg-surface'}`
+                    `grid size-10 place-items-center rounded-lg ${isActive ? 'bg-brand-soft text-ink' : 'text-ink-muted hover:bg-surface'}`
                   }
                 >
                   <Icon className="size-5" aria-hidden="true" />
@@ -88,6 +94,7 @@ export function Layout() {
               )
             })}
           </nav>
+          </div>
         </header>
 
         <UpdateBanner />

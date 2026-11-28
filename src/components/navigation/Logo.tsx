@@ -14,7 +14,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
     <span className="flex items-center gap-2.5">
       <LogoMark />
       <span className="leading-tight">
-        <span className="block font-serif text-lg font-semibold tracking-tight text-brand">Equity Lens</span>
+        <span className={`block font-serif text-lg font-semibold tracking-tight text-brand ${compact ? "max-[420px]:sr-only" : ""}`}>Equity Lens</span>
         {!compact && <span className="block text-xs text-ink-muted">From Bias Amplifier to Equity Tool</span>}
       </span>
     </span>

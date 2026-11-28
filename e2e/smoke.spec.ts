@@ -62,3 +62,35 @@ test('AI prompt button creates a copyable prompt and the app makes no AI calls',
   await expect(page.getByRole('textbox', { name: /Copy this into/ })).toHaveValue(/.{50,}/)
   expect(external).toEqual([])
 })
+
+test('share dialog shows a locally generated QR code and makes no external requests', async ({ page }) => {
+  const external: string[] = []
+  page.on('request', (r) => {
+    if (new URL(r.url()).hostname !== 'localhost') external.push(r.url())
+  })
+  await page.goto('/')
+  await page.locator('button:visible', { hasText: /^Share$/ }).or(page.getByRole('button', { name: 'Share (QR code)' })).first().click()
+  const dialog = page.getByRole('dialog', { name: 'Share Equity Lens' })
+  await expect(dialog.getByRole('img', { name: /QR code for http:\/\/localhost:4174\// })).toBeVisible()
+  const download = page.waitForEvent('download')
+  await dialog.getByRole('button', { name: 'Download QR code' }).click()
+  expect((await download).suggestedFilename()).toBe('equity-lens-qr.png')
+  const results = await new AxeBuilder({ page }).include('dialog').analyze()
+  expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  expect(external).toEqual([])
+})
+
+test('download button offers to install the app', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('button:visible', { hasText: /^Download app$/ }).or(page.getByRole('button', { name: 'Download the app' })).first().click()
+  await expect(page.getByRole('dialog', { name: 'Download the app' })).toBeVisible()
+})
+
+test('manifest is installable: PNG icons at 192 and 512', async ({ request }) => {
+  const m = await (await request.get('/manifest.webmanifest')).json()
+  const sizes = m.icons.map((i: { sizes: string }) => i.sizes)
+  expect(sizes).toEqual(expect.arrayContaining(['192x192', '512x512']))
+  for (const i of m.icons) expect((await request.get(i.src)).ok()).toBe(true)
+})

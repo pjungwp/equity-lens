@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+
+- Share button in the header: a QR code generated on the device (no external service), copy link, download the QR as a PNG, and the phone's share sheet where available. Option to link to the current page.
+- Download button: installs Equity Lens as an app (browser install prompt on Chrome, Edge and Android; step-by-step instructions for iPhone, iPad and Mac Safari). Manifest now has PNG and maskable icons plus an Apple touch icon.
+
 ## 0.9.0 (release candidate, awaiting faculty review)
 
 - Phase 2, Learn: five mini-lectures (35 screens) with interactive demonstrations and Pause and reflect callouts.
