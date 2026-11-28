@@ -1,0 +1,86 @@
+import { q } from './build'
+
+const M = 'interrupt-bias'
+
+export const module4Questions = [
+  q('m4-q01', M, 'recall',
+    'What are the four equity-promoting strategies taught in this course?',
+    [
+      ['Detect, Delete, Deploy, Document', 'These are not the course’s strategies.'],
+      ['Screen, Score, Sort, Ship', 'These describe an automated pipeline, not equity habits.'],
+      ['Question, Reflect, Connect, Teach', 'Correct. The four pillars of the AI scaffold.'],
+      ['Audit, Approve, Adopt, Advertise', 'These describe procurement steps, not personal habits.'],
+    ], 'c', 'Question, Reflect, Connect, Teach.', 'scaffold'),
+  q('m4-q02', M, 'recall',
+    'Which language pattern does research on recommendation letters (Trix & Psenka, 2003) highlight?',
+    [
+      ['Women are more often described with effort words such as "hardworking," and men with ability words such as "brilliant"', 'Correct. Effort-focused praise can quietly signal less ability.'],
+      ['Letters for all applicants use identical language', 'The research found systematic differences.'],
+      ['Shorter letters are always more favorable', 'Length differences were noted, but this is not the key pattern.'],
+      ['Only negative words matter', 'Subtle positive wording can carry bias too.'],
+    ], 'a', 'Describe accomplishments, not personality.', 'question', ['trix-psenka-2003']),
+  q('m4-q03', M, 'understand',
+    'What does "AI as scaffold, not solution" mean?',
+    [
+      ['AI should replace clinical judgment', 'The course argues the opposite.'],
+      ['AI cannot create compassion or trust, but can support habits that make equity possible', 'Correct. It prompts a pause; people remain responsible.'],
+      ['AI should only be used for administrative tasks', 'The course shows clinical and educational uses.'],
+      ['AI solves bias if prompted correctly', 'Prompts help, but AI is not a solution on its own.'],
+    ], 'b', 'AI supports the habit; you own the judgment.', 'scaffold'),
+  q('m4-q04', M, 'understand',
+    'Why does the Teach strategy warn that demographic diversity alone is not enough?',
+    [
+      ['Because diverse cases are harder to write', 'Difficulty is not the concern.'],
+      ['Because AI can still attach stereotyped behaviors or circumstances to particular groups in otherwise diverse cases', 'Correct. Check the narratives, not just the demographics.'],
+      ['Because trainees prefer classic presentations', 'Preference does not justify narrow teaching.'],
+      ['Because board exams prohibit diversity', 'This is not true.'],
+    ], 'b', 'Representation is not the whole story.', 'teach'),
+  q('m4-q05', M, 'understand',
+    'Why must AI-assisted translations of patient instructions be reviewed by a qualified person?',
+    [
+      ['Because AI translations are always wrong', 'They are often useful drafts, but errors can change clinical meaning.'],
+      ['Because errors can change clinical meaning, and patients act on what they read', 'Correct. Review protects the patient before distribution.'],
+      ['Because patients prefer English', 'Communication in the patient’s language is part of care.'],
+      ['Because review is only a legal formality', 'Review is about safety, not only compliance.'],
+    ], 'b', 'Fluency in someone’s language is part of the treatment.', 'connect'),
+  q('m4-q06', M, 'apply',
+    'An evaluation reads: "She is hardworking, quiet, and pleasant. She shows great promise." Which revision best applies the Question strategy?',
+    [
+      ['"She is extremely hardworking and very pleasant."', 'This intensifies the same effort and personality language.'],
+      ['"She managed eight patients independently and presented accurate, concise assessments on rounds."', 'Correct. Observable accomplishments replace effort and personality words.'],
+      ['"She is quiet but promising."', 'This keeps vague personality and potential language.'],
+      ['Delete the evaluation', 'The goal is fairer documentation, not none.'],
+    ], 'b', 'Replace adjectives with evidence.', 'question', ['trix-psenka-2003']),
+  q('m4-q07', M, 'apply',
+    'A note reads: "Noncompliant patient, drug-seeking." Which revision best applies the Reflect strategy?',
+    [
+      ['"Difficult patient, noncompliant."', 'This adds another judgmental label.'],
+      ['"Patient reports pain 8/10 on current regimen; missed two doses because the pharmacy was closed."', 'Correct. Observations and barriers replace labels.'],
+      ['"Patient likely exaggerating."', 'This is an unsupported assumption.'],
+      ['Leave the note unchanged', 'Labels can follow a patient and shape future care.'],
+    ], 'b', 'Document what you observed, not what you assumed.', 'reflect'),
+  q('m4-q08', M, 'apply',
+    'You use an AI tool to simplify discharge instructions. The output reads well but omits a medication dose change. What should you do?',
+    [
+      ['Send it, since readability improved', 'Plain language must preserve clinical meaning.'],
+      ['Correct the omission and review the full text against the original before sending', 'Correct. Verify that facts are preserved.'],
+      ['Ask the patient to compare both versions', 'The clinician is responsible for accuracy.'],
+      ['Stop using plain language', 'Plain language is valuable; it needs verification.'],
+    ], 'b', 'AI output is a draft to review, never a finished product.', 'connect'),
+  q('m4-q09', M, 'apply',
+    'You ask an AI tool for five versions of a teaching case across races. In every version, only the Black patient has missed appointments. What does this show?',
+    [
+      ['The case set is balanced because all races appear', 'Equal representation can coexist with unequal narratives.'],
+      ['A stereotyped narrative association that should be removed', 'Correct. Behaviors should be varied independently of demographics.'],
+      ['Missed appointments are clinically required for the case', 'If they were required, they would appear in every version.'],
+      ['The AI is working as intended', 'The output reproduces a stereotype.'],
+    ], 'b', 'Vary demographics and narratives independently.', 'teach'),
+  q('m4-q10', M, 'apply',
+    'Before finalizing a VBAC counseling plan, which question best applies the Reflect strategy?',
+    [
+      ['"What did we do for the last patient?"', 'Habit is what the Reflect strategy asks you to examine.'],
+      ['"Would this plan change if the patient were a different race, and is that difference evidence-based?"', 'Correct. The counterfactual question, with an evidence check.'],
+      ['"What does the calculator say?"', 'Calculators may carry inherited race adjustments; question them.'],
+      ['"Is the patient compliant?"', 'This invites an assumption rather than a reflection.'],
+    ], 'b', 'Pause and ask the counterfactual question.', 'reflect', ['inker-2021']),
+]

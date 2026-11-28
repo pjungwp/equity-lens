@@ -18,3 +18,4 @@ export function shortCitation(r: EvidenceReference): string {
 
 export * from './curriculum'
 export { lectures, getLecture } from './lectures'
+export { questions, getQuestion, questionsForModule } from './questions'

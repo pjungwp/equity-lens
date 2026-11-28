@@ -1,0 +1,86 @@
+import { q } from './build'
+
+const M = 'take-action'
+
+export const module5Questions = [
+  q('m5-q01', M, 'recall',
+    'Which three questions does the course recommend asking before adopting any AI tool?',
+    [
+      ['Who sells it? What does it cost? When can it launch?', 'These are procurement logistics, not equity questions.'],
+      ['Whose data trained it? How does it perform across subgroups? Who is watching it once it goes live?', 'Correct. Data, subgroup performance, and monitoring.'],
+      ['Is it new? Is it popular? Is it fast?', 'These do not address bias or safety.'],
+      ['Does it use AI? Does it use the cloud? Does it use mobile?', 'Technology features do not establish equity.'],
+    ], 'b', 'Whose data, which subgroups, who is watching.', 'institutional', ['nazer-2023', 'chen-2023']),
+  q('m5-q02', M, 'recall',
+    'Which organization is described in the course as an NIH consortium working to diversify who builds health AI?',
+    [
+      ['AIM-AHEAD', 'Correct. It offers training and fellowship programs open to clinicians.'],
+      ['CHAI', 'CHAI is a coalition writing health AI standards.'],
+      ['The Joint Commission', 'The Joint Commission accredits hospitals.'],
+      ['ProPublica', 'ProPublica is a news organization.'],
+    ], 'a', 'Know the players, then join them.', 'organizations', ['aim-ahead-2021']),
+  q('m5-q03', M, 'understand',
+    'Why is missing subgroup performance data considered "a finding, not a formality"?',
+    [
+      ['Because vendors are required by law to provide it', 'The point is about what absence tells you, not legal requirements.'],
+      ['Because without it, you cannot know whether the tool works for the patients you serve', 'Correct. Absence of evidence is a risk to weigh.'],
+      ['Because subgroup data are always negative', 'Subgroup data can be reassuring or concerning.'],
+      ['Because overall accuracy is meaningless', 'Overall accuracy is useful, but incomplete.'],
+    ], 'b', 'Missing subgroup data is a finding.', 'validation', ['nazer-2023']),
+  q('m5-q04', M, 'understand',
+    'Why does the course encourage clinicians to join specialty society AI task forces early?',
+    [
+      ['Because society endorsements shape which tools are adopted, and first movers shape the standards', 'Correct. Society tools inherit society blind spots.'],
+      ['Because task forces approve all hospital purchases', 'Task forces influence guidance, not every purchase.'],
+      ['Because membership is required for practice', 'It is not required.'],
+      ['Because AI tools are banned without endorsement', 'There is no such ban.'],
+    ], 'a', 'Demand subgroup data before endorsement, not after deployment.', 'organizations'),
+  q('m5-q05', M, 'understand',
+    'What does community engagement add to AI governance?',
+    [
+      ['It replaces technical validation', 'Both are needed.'],
+      ['It brings the perspectives of the people affected into problem selection, review and reporting of harm', 'Correct. Equity-first frameworks call for partnership at every stage.'],
+      ['It speeds up procurement', 'Engagement may take time, but adds essential input.'],
+      ['It is only needed for research', 'It applies to clinical deployment too.'],
+    ], 'b', 'The people affected by a tool should help shape it.', 'community', ['naacp-2025']),
+  q('m5-q06', M, 'apply',
+    'Your hospital is considering an AI tool to prioritize clinic appointments. The vendor provides only overall accuracy. What should you request?',
+    [
+      ['A discount', 'Price does not address equity.'],
+      ['Performance by subgroup, a description of the training population, and a post-deployment monitoring plan', 'Correct. These answer the three essential questions.'],
+      ['A faster implementation timeline', 'Speed does not address equity.'],
+      ['Nothing further; overall accuracy is enough', 'Overall accuracy can hide subgroup failure.'],
+    ], 'b', 'Whose data, which subgroups, who is watching.', 'institutional'),
+  q('m5-q07', M, 'apply',
+    'An AI tool has been live for six months. No one has reviewed its outcomes since launch. Which governance gap is this?',
+    [
+      ['Training data documentation', 'This concerns data before launch.'],
+      ['Post-deployment monitoring', 'Correct. "Who is watching it once it goes live?"'],
+      ['Vendor pricing', 'Pricing is not a safety gap.'],
+      ['User interface design', 'Interface design is not the gap described.'],
+    ], 'b', 'A tool without monitoring is a tool without oversight.', 'institutional'),
+  q('m5-q08', M, 'apply',
+    'A resident asks how to start engaging with AI equity this week. Which suggestion best fits the course’s action plan?',
+    [
+      ['Build a new AI model', 'That is a large project, not a this-week step.'],
+      ['Try one anti-bias prompt and ask one validation question', 'Correct. Small, concrete actions this week.'],
+      ['Wait until the institution creates a program', 'No institutional program is required to start.'],
+      ['Avoid AI tools entirely', 'Fluency, not avoidance, is the goal.'],
+    ], 'b', 'One room. One commitment.', 'action-plan'),
+  q('m5-q09', M, 'apply',
+    'Your specialty society is about to endorse an AI tool. What is the most important request you can make?',
+    [
+      ['Subgroup performance data before endorsement', 'Correct. Asking after deployment is too late.'],
+      ['A society logo on the tool', 'Branding does not address equity.'],
+      ['Free access for members', 'Access is useful but not an equity safeguard.'],
+      ['Faster endorsement', 'Speed is not the concern.'],
+    ], 'a', 'Before endorsement, not after deployment.', 'organizations'),
+  q('m5-q10', M, 'apply',
+    'Which action best reflects the "widen the pipeline" recommendation?',
+    [
+      ['Hiring only senior data scientists', 'This does not diversify who builds AI.'],
+      ['Mentoring a student or resident toward AI and informatics', 'Correct. The builders’ room should look more like the patients it serves.'],
+      ['Buying more AI tools', 'Procurement does not change who builds tools.'],
+      ['Restricting AI training to engineers', 'This narrows the pipeline.'],
+    ], 'b', 'Mentor one future builder.', 'community'),
+]

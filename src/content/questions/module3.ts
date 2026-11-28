@@ -1,0 +1,86 @@
+import { q } from './build'
+
+const M = 'reconsider-fairness'
+
+export const module3Questions = [
+  q('m3-q01', M, 'recall',
+    'What is "fairness through unawareness"?',
+    [
+      ['Training models without any patient data', 'Models cannot be trained without data.'],
+      ['Excluding protected attributes such as race from a model in the belief that this makes it fair', 'Correct. The course shows why this does not guarantee fairness.'],
+      ['Hiding model results from clinicians', 'This is about model inputs, not transparency of results.'],
+      ['Ignoring model errors', 'This is about which variables are used, not error handling.'],
+    ], 'b', 'Colorblindness is not fairness.', 'unawareness', ['chen-2023']),
+  q('m3-q02', M, 'recall',
+    'In the COMPAS example cited in this course, how often were Black versus White defendants flagged as high risk, even though race was excluded?',
+    [
+      ['About equally (23% vs 23%)', 'The tool showed a substantial disparity.'],
+      ['About 45% versus 23%', 'Correct. Excluding race did not prevent the disparity.'],
+      ['About 23% versus 45%', 'The direction is reversed.'],
+      ['The tool did not flag anyone', 'The tool produced risk classifications.'],
+    ], 'b', 'Erasing the label doesn’t erase the bias.', 'unawareness', ['angwin-2016']),
+  q('m3-q03', M, 'understand',
+    'Why can a model reproduce racial disparities even when race is not an input?',
+    [
+      ['Because models secretly access race from the internet', 'Models only use their inputs; the issue is what those inputs encode.'],
+      ['Because variables such as zip code, insurance and referral history can act as proxies for race', 'Correct. Proxies carry structural inequity into the model.'],
+      ['Because removing race always makes models less accurate', 'Accuracy is a separate question from proxy bias.'],
+      ['It cannot; removing race prevents disparities', 'The COMPAS and referral examples show otherwise.'],
+    ], 'b', 'Proxies carry the inequity the label used to name.', 'hidden-proxies', ['chen-2023']),
+  q('m3-q04', M, 'understand',
+    'Which statement about race in clinical algorithms best reflects the course’s position?',
+    [
+      ['Race is a precise biological variable and should always be included', 'The course treats race as a social construct, not precise biology.'],
+      ['Race should never be considered under any circumstances', 'Ignoring identity can bury real differences in care.'],
+      ['Identity should be accounted for honestly, naming the specific factor doing the work and requiring evidence', 'Correct. Neither "race as biology" nor pretending race does not exist.'],
+      ['Race only matters in criminal justice tools', 'Healthcare examples such as eGFR show it matters in medicine too.'],
+    ], 'c', 'Don’t ignore identity; account for it honestly.', 'race-and-biology', ['inker-2021', 'chen-2023']),
+  q('m3-q05', M, 'understand',
+    'In the Hidden Proxy Lab, two populations have identical clinical need, but one spends 55% as much on care. If the algorithm prioritizes expenditure, what happens?',
+    [
+      ['Both receive equal priority', 'Priority follows spending, which differs.'],
+      ['The lower-spending population receives a lower priority score despite equal need', 'Correct. In the illustrative model, 80 vs 44 with zero difference in need.'],
+      ['The lower-spending population receives higher priority', 'Lower spending lowers the score when spending is the target.'],
+      ['Clinical need changes to match spending', 'Need is held equal in the model; only the score changes.'],
+    ], 'b', 'An optimization target can create a gap that need does not justify.', 'proxy-exercise', ['obermeyer-2019']),
+  q('m3-q06', M, 'apply',
+    'A team proposes removing race from a readmission model "to make it fair" but keeping zip code and insurance type. What is the best response?',
+    [
+      ['Agree; removing race is sufficient', 'Zip code and insurance may still encode race and access.'],
+      ['Evaluate subgroup outcomes, because remaining variables may act as proxies', 'Correct. Fairness must be checked in results, not assumed from inputs.'],
+      ['Add more zip code detail to improve accuracy', 'More granular proxies can strengthen proxy bias.'],
+      ['Stop measuring outcomes by race', 'Without subgroup measurement, disparities cannot be detected.'],
+    ], 'b', 'Check fairness in outcomes, not just inputs.', 'hidden-proxies'),
+  q('m3-q07', M, 'apply',
+    'A clinician uses an older kidney function equation that applies a race coefficient. What does the evidence cited in this course support?',
+    [
+      ['Continue the race coefficient as standard', 'Race-corrected eGFR has been formally retired.'],
+      ['Use equations that estimate GFR without race', 'Correct. Inker et al. (2021) developed equations without race.'],
+      ['Estimate kidney function by appearance', 'This adds unsupported assumptions.'],
+      ['Avoid estimating kidney function', 'Kidney function estimation remains clinically important.'],
+    ], 'b', 'Some inherited race corrections have been retired; check current evidence.', 'race-and-biology', ['inker-2021']),
+  q('m3-q08', M, 'apply',
+    'While reviewing a plan, you ask: "Would this plan change if the patient were a different race?" The answer is yes, but you cannot name the evidence. What should you do?',
+    [
+      ['Proceed, because the difference is probably justified', 'An unexplained difference may be habit rather than evidence.'],
+      ['Treat the difference as potentially unsupported and look for the specific evidence before applying it', 'Correct. This is the counterfactual question in practice.'],
+      ['Remove all differences between patients', 'Some differences are clinically justified; the point is to verify them.'],
+      ['Ask the patient to choose', 'Patients deserve shared decisions, but the evidence question remains yours.'],
+    ], 'b', 'Ask whether race is doing clinical work, or just habit.', 'justified-differences', ['inker-2021']),
+  q('m3-q09', M, 'apply',
+    'A model predicts "likely to miss appointments" and is used to overbook certain patients. Many flagged patients face transportation barriers. What is the main concern?',
+    [
+      ['The model mistakes a structural barrier for a patient characteristic, and the response may worsen access', 'Correct. Barriers in the data can be misread as behavior.'],
+      ['The model is too accurate', 'Accuracy is not the concern; what is predicted and how it is used are.'],
+      ['Transportation is unrelated to appointments', 'Transportation is a common barrier to attending.'],
+      ['Overbooking always improves care', 'Overbooking flagged patients can reduce their quality of care.'],
+    ], 'a', 'Data records access to care as much as health.', 'structural-determinants'),
+  q('m3-q10', M, 'apply',
+    'Which approach best separates a clinically justified difference from an unsupported one?',
+    [
+      ['Rely on tradition', 'Tradition is how many unsupported race corrections persisted.'],
+      ['Identify a specific, measured factor with evidence for its effect, rather than a broad demographic label', 'Correct. Name the factor doing the work.'],
+      ['Use whichever approach the AI suggests', 'AI output is a draft to verify, not evidence.'],
+      ['Apply differences whenever data show group averages differ', 'Group averages can reflect structural inequity rather than biology.'],
+    ], 'b', 'Name the factor, demand the evidence.', 'justified-differences'),
+]

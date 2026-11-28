@@ -1,0 +1,86 @@
+import { q } from './build'
+
+const M = 'recognize-harm'
+
+export const module2Questions = [
+  q('m2-q01', M, 'recall',
+    'In the pulse oximetry study cited in this course, how did the frequency of missed low oxygen (occult hypoxemia) in Black patients compare with White patients?',
+    [
+      ['It was about the same', 'The study found a clear difference between groups.'],
+      ['It was about three times as frequent', 'Correct. Low oxygen the device missed occurred about three times as often in Black patients.'],
+      ['It was about half as frequent', 'The direction is reversed; Black patients had more missed hypoxemia.'],
+      ['It could not be measured', 'It was measured using paired arterial blood gas results.'],
+    ], 'b', 'A biased measurement becomes biased training data.', 'pulse-oximetry', ['sjoding-2020']),
+  q('m2-q02', M, 'recall',
+    'In the care-referral algorithm example, what happened when the prediction target was changed from cost toward health need?',
+    [
+      ['The share of Black patients flagged for extra help rose from 17.7% to 46.5%', 'Correct. Changing the target more than doubled the share of Black patients identified.'],
+      ['Nothing changed', 'The change in target had a large effect.'],
+      ['Fewer Black patients were flagged', 'The share of Black patients flagged increased.'],
+      ['The algorithm stopped working', 'The algorithm still worked; it simply measured need more directly.'],
+    ], 'a', 'What a model predicts matters as much as how well it predicts.', 'spending-proxy', ['obermeyer-2019']),
+  q('m2-q03', M, 'understand',
+    'Which statement best distinguishes measurement bias from algorithmic bias?',
+    [
+      ['They are the same mechanism with different names', 'The course explicitly separates them, though they can compound.'],
+      ['Measurement bias arises when an instrument reads differently across groups; algorithmic bias arises from what a model learns or optimizes', 'Correct. A model trained on biased measurements then inherits that error.'],
+      ['Measurement bias only affects AI, never devices', 'Measurement bias is a device or data collection problem first.'],
+      ['Algorithmic bias only occurs in devices', 'Algorithmic bias concerns models, not instruments.'],
+    ], 'b', 'Different mechanisms, compounding harms.', 'pulse-oximetry', ['sjoding-2020']),
+  q('m2-q04', M, 'understand',
+    'Why did using healthcare costs as a proxy for health need disadvantage Black patients in the referral algorithm example?',
+    [
+      ['Black patients had lower health needs', 'At the same predicted cost, Black patients were actually sicker.'],
+      ['Unequal access meant less was spent on equally sick Black patients, so cost underestimated their need', 'Correct. The proxy encoded unequal access as lower need.'],
+      ['The algorithm used race directly', 'The algorithm did not use race; the bias came through the proxy.'],
+      ['Costs are always a perfect measure of need', 'Cost reflects access and utilization, not only illness.'],
+    ], 'b', 'A proxy carries every inequity in how it was generated.', 'spending-proxy', ['obermeyer-2019', 'nazer-2023']),
+  q('m2-q05', M, 'understand',
+    'About what share of patients in the TCGA cancer atlas are non-White, according to the figure used in this course?',
+    [
+      ['About 50%', 'This overstates representation in the atlas.'],
+      ['About 18%', 'Correct. Models built on it can miss other groups’ biology.'],
+      ['About 80%', 'This reverses the imbalance.'],
+      ['Representation is unknown', 'The course cites a specific figure from Chen et al.'],
+    ], 'b', 'Who is in the dataset limits who the model serves.', 'underrepresentation', ['chen-2023']),
+  q('m2-q06', M, 'apply',
+    'An ICU early-warning model uses pulse oximetry values as an input. What concern does this raise?',
+    [
+      ['None, since oximetry is objective', 'Oximetry readings can differ in accuracy by skin pigmentation.'],
+      ['The model may inherit the device’s differential error and under-warn for some patients', 'Correct. Biased inputs become biased predictions.'],
+      ['The model will be more accurate for Black patients', 'The documented error runs the other way.'],
+      ['Only the model’s speed will be affected', 'The concern is accuracy and equity, not speed.'],
+    ], 'b', 'Ask how every input was measured.', 'pulse-oximetry', ['sjoding-2020']),
+  q('m2-q07', M, 'apply',
+    'A vendor reports that a skin lesion classifier is "95% accurate." What is the most important follow-up question?',
+    [
+      ['How fast does it run?', 'Speed does not address whether it works for all patients.'],
+      ['What is its accuracy across skin tones and other subgroups?', 'Correct. The course cites a classifier with about half the accuracy for Black patients.'],
+      ['How much does it cost?', 'Cost matters for procurement, but not for equity of performance.'],
+      ['Has it won any awards?', 'Recognition is not evidence of subgroup performance.'],
+    ], 'b', 'Overall accuracy can hide subgroup failure.', 'underrepresentation', ['norori-2021']),
+  q('m2-q08', M, 'apply',
+    'A population health program selects patients using "predicted future cost." Which change is most likely to reduce the inequity seen in the referral algorithm example?',
+    [
+      ['Remove race from the model inputs', 'Race was not an input; removing it changes nothing.'],
+      ['Predict a measure of health need instead of cost', 'Correct. Changing the target addressed the bias in the cited study.'],
+      ['Collect more cost data', 'More of the same proxy reinforces the same bias.'],
+      ['Raise the selection threshold', 'A higher threshold selects fewer people but keeps the same bias.'],
+    ], 'b', 'Fix the target, not just the inputs.', 'spending-proxy', ['obermeyer-2019']),
+  q('m2-q09', M, 'apply',
+    'A nurse notices an oximeter reads 94% on a patient who appears dyspneic and confused. What is the best action?',
+    [
+      ['Reassure the patient because 94% is normal', 'Relying on the number despite clinical signs is a form of automation bias.'],
+      ['Assess clinically and consider an arterial blood gas', 'Correct. Clinical signs and confirmatory testing should guide care when a reading may be inaccurate.'],
+      ['Replace the oximeter and record the higher value', 'Changing devices to get a preferred number is not verification.'],
+      ['Ignore the reading and the symptoms', 'Both need attention.'],
+    ], 'b', 'When the number and the patient disagree, believe the patient and verify.', 'overreliance', ['sjoding-2020']),
+  q('m2-q10', M, 'apply',
+    'Which example best shows harm arising from overreliance on model output rather than from the model alone?',
+    [
+      ['A model with lower accuracy in one subgroup that is never used', 'An unused model causes no harm, however biased.'],
+      ['Staff deny a program referral solely because a risk score falls below a cutoff, despite clear clinical need', 'Correct. The harm occurs when the score becomes the decision.'],
+      ['A research paper reports subgroup results', 'Reporting subgroup results is a safeguard, not a harm.'],
+      ['A clinician questions a score and orders further testing', 'This is appropriate verification.'],
+    ], 'b', 'A score becomes a decision unless someone questions it.', 'overreliance'),
+]

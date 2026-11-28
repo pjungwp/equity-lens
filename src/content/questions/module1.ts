@@ -1,0 +1,86 @@
+import { q } from './build'
+
+const M = 'understand-ai-bias'
+
+export const module1Questions = [
+  q('m1-q01', M, 'recall',
+    'According to the framework used in this course (Norori et al., 2021), which three currents describe how bias enters AI?',
+    [
+      ['Data-driven, algorithmic, and human', 'Correct. Bias can come from who is missing in the data, what the model amplifies, and the blind spots of the people who build and deploy it.'],
+      ['Hardware, software, and network', 'These are parts of a computing system, not sources of bias in what a model learns.'],
+      ['Clinical, financial, and legal', 'These are domains where bias can cause harm, not the mechanisms by which it enters a model.'],
+      ['Random, systematic, and measurement error only', 'Error types matter, but this list leaves out the human and institutional sources of bias.'],
+    ], 'a', 'Three currents, one river: data, algorithm, and the humans around them.', 'data-driven-bias', ['norori-2021']),
+  q('m1-q02', M, 'recall',
+    'What is automation bias?',
+    [
+      ['A model performing worse for underrepresented groups', 'That describes the effect of data-driven bias, not over-trust by people.'],
+      ['The tendency to over-trust and act on automated output without adequate scrutiny', 'Correct. The Robert Williams case shows how a "lead" became an arrest when people trusted the match.'],
+      ['Bias introduced when a model is retrained automatically', 'Automated retraining can introduce drift, but that is not what automation bias means.'],
+      ['Using automation to remove human bias from decisions', 'This is the hope automation bias undermines: people defer to the machine instead of checking it.'],
+    ], 'b', 'Treat AI output as a lead to verify, never as proof.', 'automation-bias', ['sky-news-2023']),
+  q('m1-q03', M, 'understand',
+    'Why is human bias described as the hardest current of AI bias to detect?',
+    [
+      ['Because it can be fixed by collecting more data', 'More data does not address who chooses the problem, labels the data, or decides how the tool is used.'],
+      ['Because it only occurs after deployment', 'Human bias appears at every stage, including problem selection and labeling before deployment.'],
+      ['Because it is embedded in choices about which problems to solve, how data are labeled, and how tools are deployed', 'Correct. These choices are rarely documented and look like neutral decisions.'],
+      ['Because algorithms remove it during training', 'Training does not remove human bias; the model learns from the choices people made.'],
+    ], 'c', 'Diverse teams and lived experience catch what data checks miss.', 'human-bias', ['norori-2021']),
+  q('m1-q04', M, 'understand',
+    'A model achieves high overall accuracy in validation. Why might it still perform poorly for some patients?',
+    [
+      ['High overall accuracy guarantees good performance for every subgroup', 'Overall accuracy is an average; it can hide poor performance in a smaller group.'],
+      ['The model optimizes for the dominant pattern in its training data, which may not fit underrepresented groups', 'Correct. Algorithmic bias amplifies whatever pattern dominates training.'],
+      ['Validation studies always overstate accuracy deliberately', 'Validation is not deliberately misleading; the issue is what an average hides.'],
+      ['Accuracy is unrelated to who was in the training data', 'Representation in training data strongly affects how well a model learns a group.'],
+    ], 'b', 'Ask for performance by subgroup, not just overall.', 'algorithmic-bias', ['norori-2021']),
+  q('m1-q05', M, 'understand',
+    'Why does the course describe AI bias as "systemic and cumulative"?',
+    [
+      ['Because every AI system is intentionally designed to discriminate', 'The course stresses that documented harms mostly came without malicious intent.'],
+      ['Because bias from data, algorithms and people can compound across the life of a tool', 'Correct. There is no single fix because there is no single source.'],
+      ['Because bias only accumulates in very large models', 'Small and simple models show the same mechanisms.'],
+      ['Because a single code fix removes it', 'The point is the opposite: there is no single patch.'],
+    ], 'b', 'Bias is systemic and cumulative, not simply a defective algorithm.', 'summary'),
+  q('m1-q06', M, 'apply',
+    'A sepsis alert is trained on data from a hospital whose patients are mostly from one ethnic group. Your clinic serves a very different population. What is the most appropriate first step before relying on it?',
+    [
+      ['Use it as is, since sepsis physiology is universal', 'Physiology may be shared, but data, measurement and documentation patterns differ across populations.'],
+      ['Ask whether it was validated in a population comparable to yours, with subgroup results', 'Correct. This is the validation question: "Was this tested in patients who look like mine?"'],
+      ['Turn off all clinical alerts permanently', 'Rejecting all tools is not the goal; informed, verified use is.'],
+      ['Add race as an input to correct it', 'Adding race without evidence can introduce new bias and does not establish validity.'],
+    ], 'b', 'Validation in patients like yours comes before trust.', 'data-driven-bias'),
+  q('m1-q07', M, 'apply',
+    'A triage model flags a patient as low risk, but your examination is concerning. What best reflects responsible use?',
+    [
+      ['Follow the model because it was trained on thousands of cases', 'Deferring to the output despite contrary evidence is automation bias.'],
+      ['Document the model score and discharge', 'Documenting the score does not address your clinical concern.'],
+      ['Act on your clinical findings and treat the model output as one input to verify', 'Correct. The model supports judgment; it does not replace it.'],
+      ['Rerun the model until it gives a higher score', 'Re-running to get a preferred answer is not verification.'],
+    ], 'c', 'Human review only protects patients when the reviewer is willing to disagree.', 'automation-bias'),
+  q('m1-q08', M, 'apply',
+    'A dermatology app performs well in testing. You notice few images in its published dataset show darker skin. Which current of bias does this mainly suggest?',
+    [
+      ['Data-driven bias', 'Correct. Groups missing from the data are invisible to the model.'],
+      ['Automation bias', 'Automation bias concerns how people use output, not what is in the dataset.'],
+      ['Algorithmic bias only', 'Algorithms amplify patterns, but the root problem here is who is missing from the data.'],
+      ['No bias, because testing was successful', 'Successful testing on an unrepresentative set does not show performance for missing groups.'],
+    ], 'a', 'Ask who is missing from the data.', 'data-driven-bias', ['norori-2021']),
+  q('m1-q09', M, 'apply',
+    'A hospital team building a readmission model includes no clinicians or community members who reflect the patients it will affect. Which source of bias is this most likely to introduce?',
+    [
+      ['Measurement bias in the devices used', 'Device measurement is a separate issue from who designs the tool.'],
+      ['Human bias through blind spots in problem framing, labeling and deployment choices', 'Correct. Who builds the tool shapes what it notices and what it ignores.'],
+      ['No bias, as long as the data are large', 'Large data does not fix framing and labeling choices.'],
+      ['Automation bias among patients', 'Automation bias describes over-trust by users of the output.'],
+    ], 'b', 'Who is in the builders’ room shapes the tool.', 'human-bias', ['norori-2021']),
+  q('m1-q10', M, 'apply',
+    'A colleague says, "The AI flagged it, so it must be right." What is the best response, based on the Robert Williams case?',
+    [
+      ['Agree, since AI is more objective than people', 'The case shows how an algorithmic match became harm because people treated it as proof.'],
+      ['Suggest treating the flag as a lead that needs independent verification', 'Correct. The harm came when output was trusted without question.'],
+      ['Recommend never using AI tools', 'The course promotes intentional use, not abandonment.'],
+      ['Ask the vendor to increase the confidence threshold', 'Thresholds may help, but they do not replace human verification.'],
+    ], 'b', 'A possible match is not evidence.', 'automation-bias', ['sky-news-2023']),
+]
