@@ -2,129 +2,243 @@
   {
     "id": "chen-2023",
     "title": "Algorithmic fairness in artificial intelligence for medicine and healthcare",
-    "authors": ["Chen, R. J.", "et al."],
+    "authors": [
+      "Chen, R. J.",
+      "et al."
+    ],
     "year": 2023,
     "journal": "Nature Biomedical Engineering, 7, 719–742",
     "summary": "Cited in the lecture for dataset representation (TCGA), the limits of fairness through unawareness, and mitigation recommendations.",
     "limitations": [],
     "clinicalRelevance": "Algorithmic fairness",
-    "relatedModuleIds": ["reconsider-fairness", "take-action"],
-    "relatedToolIds": ["governance"],
+    "relatedModuleIds": [
+      "reconsider-fairness",
+      "take-action"
+    ],
+    "relatedToolIds": [
+      "governance"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "inker-2021",
     "title": "New creatinine- and cystatin C–based equations to estimate GFR without race",
-    "authors": ["Inker, L. A.", "et al."],
+    "authors": [
+      "Inker, L. A.",
+      "et al."
+    ],
     "year": 2021,
     "journal": "New England Journal of Medicine, 385, 1737–1749",
     "summary": "Cited in the lecture for the retirement of race-corrected eGFR.",
     "limitations": [],
     "clinicalRelevance": "Race-based clinical calculations",
-    "relatedModuleIds": ["reconsider-fairness", "interrupt-bias"],
-    "relatedToolIds": ["reflect"],
+    "relatedModuleIds": [
+      "reconsider-fairness",
+      "interrupt-bias"
+    ],
+    "relatedToolIds": [
+      "reflect"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "nazer-2023",
     "title": "Bias in artificial intelligence algorithms and recommendations for mitigation",
-    "authors": ["Nazer, L. H.", "et al."],
+    "authors": [
+      "Nazer, L. H.",
+      "et al."
+    ],
     "year": 2023,
     "journal": "PLOS Digital Health, 2(6), e0000278",
     "summary": "Cited in the lecture for the care-referral algorithm example and for vendor questions on subgroup performance and monitoring.",
     "limitations": [],
     "clinicalRelevance": "Bias mitigation",
-    "relatedModuleIds": ["recognize-harm", "take-action"],
-    "relatedToolIds": ["governance"],
+    "relatedModuleIds": [
+      "recognize-harm",
+      "take-action"
+    ],
+    "relatedToolIds": [
+      "governance"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "norori-2021",
     "title": "Addressing bias in big data and AI for health care: A call for open science",
-    "authors": ["Norori, N.", "et al."],
+    "authors": [
+      "Norori, N.",
+      "et al."
+    ],
     "year": 2021,
     "journal": "Patterns, 2(10), 100347",
     "summary": "Source of the lecture's three currents of bias (data-driven, algorithmic, human), and cited for pulse oximetry and dermatology classifier examples.",
     "limitations": [],
     "clinicalRelevance": "Data and algorithmic bias",
-    "relatedModuleIds": ["understand-ai-bias", "recognize-harm"],
-    "relatedToolIds": ["bias-lab"],
+    "relatedModuleIds": [
+      "understand-ai-bias",
+      "recognize-harm"
+    ],
+    "relatedToolIds": [
+      "bias-lab"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "obermeyer-2019",
     "title": "Dissecting racial bias in an algorithm used to manage the health of populations",
-    "authors": ["Obermeyer, Z.", "Powers, B.", "Vogeli, C.", "Mullainathan, S."],
+    "authors": [
+      "Obermeyer, Z.",
+      "Powers, B.",
+      "Vogeli, C.",
+      "Mullainathan, S."
+    ],
     "year": 2019,
     "journal": "Science, 366, 447–453",
     "summary": "Healthcare expenditure used as a proxy for clinical need; the lecture's hidden proxy example.",
     "limitations": [],
     "clinicalRelevance": "Hidden proxy bias",
-    "relatedModuleIds": ["recognize-harm", "reconsider-fairness"],
-    "relatedToolIds": ["bias-lab"],
+    "relatedModuleIds": [
+      "recognize-harm",
+      "reconsider-fairness"
+    ],
+    "relatedToolIds": [
+      "bias-lab"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "sjoding-2020",
     "title": "Racial bias in pulse oximetry measurement",
-    "authors": ["Sjoding, M. W.", "et al."],
+    "authors": [
+      "Sjoding, M. W.",
+      "et al."
+    ],
     "year": 2020,
     "journal": "New England Journal of Medicine, 383, 2477–2478",
     "summary": "Pulse oximeters missing low blood oxygen in Black patients; the lecture's measurement bias example.",
     "limitations": [],
     "clinicalRelevance": "Measurement bias",
-    "relatedModuleIds": ["recognize-harm"],
-    "relatedToolIds": ["bias-lab"],
+    "relatedModuleIds": [
+      "recognize-harm"
+    ],
+    "relatedToolIds": [
+      "bias-lab"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "trix-psenka-2003",
     "title": "Exploring the color of glass: Letters of recommendation for female and male medical faculty",
-    "authors": ["Trix, F.", "Psenka, C."],
+    "authors": [
+      "Trix, F.",
+      "Psenka, C."
+    ],
     "year": 2003,
     "journal": "Discourse & Society, 14, 191–220",
     "summary": "Gendered language in recommendation letters; the basis for the Question pillar.",
     "limitations": [],
     "clinicalRelevance": "Narrative evaluation language",
-    "relatedModuleIds": ["interrupt-bias"],
-    "relatedToolIds": ["question"],
+    "relatedModuleIds": [
+      "interrupt-bias"
+    ],
+    "relatedToolIds": [
+      "question"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "chai-joint-commission-2025",
     "title": "Guidance on the responsible use of AI in healthcare",
-    "authors": ["Coalition for Health AI", "Joint Commission"],
+    "authors": [
+      "Coalition for Health AI",
+      "Joint Commission"
+    ],
     "year": 2025,
     "summary": "National guidance on responsible AI use, cited in the lecture's governance section.",
     "limitations": [],
     "clinicalRelevance": "Responsible AI governance",
-    "relatedModuleIds": ["take-action"],
-    "relatedToolIds": ["governance"],
+    "relatedModuleIds": [
+      "take-action"
+    ],
+    "relatedToolIds": [
+      "governance"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "aim-ahead-2021",
     "title": "Artificial Intelligence/Machine Learning Consortium to Advance Health Equity and Researcher Diversity (AIM-AHEAD)",
-    "authors": ["National Institutes of Health"],
+    "authors": [
+      "National Institutes of Health"
+    ],
     "year": 2021,
     "url": "https://www.aim-ahead.net",
     "summary": "NIH consortium to diversify who builds health AI; listed in the lecture as an organization to join.",
     "limitations": [],
     "clinicalRelevance": "Professional organizations",
-    "relatedModuleIds": ["take-action"],
-    "relatedToolIds": ["governance"],
+    "relatedModuleIds": [
+      "take-action"
+    ],
+    "relatedToolIds": [
+      "governance"
+    ],
     "lastReviewed": ""
   },
   {
     "id": "naacp-2025",
     "title": "Building a healthier future: Designing AI for health equity",
-    "authors": ["NAACP"],
+    "authors": [
+      "NAACP"
+    ],
     "year": 2025,
     "summary": "Equity-first AI governance framework, endorsed by NMA leadership according to the lecture.",
     "limitations": [],
     "clinicalRelevance": "Professional organizations",
-    "relatedModuleIds": ["take-action"],
-    "relatedToolIds": ["governance"],
+    "relatedModuleIds": [
+      "take-action"
+    ],
+    "relatedToolIds": [
+      "governance"
+    ],
+    "lastReviewed": ""
+  },
+  {
+    "id": "angwin-2016",
+    "title": "Machine bias",
+    "authors": [
+      "Angwin, J.",
+      "Larson, J.",
+      "Mattu, S.",
+      "Kirchner, L."
+    ],
+    "year": 2016,
+    "journal": "ProPublica",
+    "summary": "Analysis of the COMPAS criminal justice risk tool, which excluded race yet flagged Black defendants as high risk about twice as often (45% vs 23% in the lecture's figure).",
+    "limitations": [],
+    "clinicalRelevance": "Fairness through unawareness",
+    "relatedModuleIds": [
+      "reconsider-fairness"
+    ],
+    "relatedToolIds": [
+      "bias-lab"
+    ],
+    "lastReviewed": ""
+  },
+  {
+    "id": "sky-news-2023",
+    "title": "Racial bias in AI (Robert Williams case)",
+    "authors": [
+      "Sky News"
+    ],
+    "year": 2023,
+    "url": "https://www.youtube.com/watch?v=Cx284WjpEQY",
+    "summary": "Video report on Robert Williams, wrongfully arrested after a facial recognition match; the lecture's opening case on automation bias.",
+    "limitations": [],
+    "clinicalRelevance": "Automation bias",
+    "relatedModuleIds": [
+      "understand-ai-bias"
+    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   }
 ]

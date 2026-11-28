@@ -22,3 +22,16 @@ export function SafetyNote({ children }: { children: ReactNode }) {
     </div>
   )
 }
+
+/** Marks content that has not yet passed faculty review (build plan 21.2). */
+export function DraftBadge({ status }: { status: 'draft' | 'faculty-reviewed' | 'published' | 'retired' }) {
+  if (status !== 'draft') return null
+  return (
+    <span
+      className="rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-medium text-warn-ink"
+      title="Draft content awaiting faculty review"
+    >
+      Draft · awaiting faculty review
+    </span>
+  )
+}

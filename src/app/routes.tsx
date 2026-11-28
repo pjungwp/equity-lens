@@ -5,7 +5,8 @@ import Apply from '../pages/Apply'
 import Assess from '../pages/Assess'
 import Evidence from '../pages/Evidence'
 import Home from '../pages/Home'
-import Learn from '../pages/Learn'
+import LectureList from '../modules/learn/LectureList'
+import LecturePlayer from '../modules/learn/LecturePlayer'
 import NotFound from '../pages/NotFound'
 import Settings from '../pages/Settings'
 
@@ -14,7 +15,9 @@ export const routes: RouteObject[] = [
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
-      { path: 'learn', element: <Learn /> },
+      { path: 'learn', element: <LectureList /> },
+      { path: 'learn/:moduleId', element: <LecturePlayer /> },
+      { path: 'learn/:moduleId/:screenId', element: <LecturePlayer /> },
       { path: 'assess', element: <Assess /> },
       { path: 'apply', element: <Apply /> },
       { path: 'evidence', element: <Evidence /> },

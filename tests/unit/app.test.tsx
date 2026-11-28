@@ -1,30 +1,10 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { RouterProvider, createMemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AppProvider } from '../../src/app/AppProvider'
-import { routes } from '../../src/app/routes'
-
-function renderAt(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(
-    <AppProvider>
-      <RouterProvider router={router} />
-    </AppProvider>,
-  )
-}
+import { renderAt, setupBrowser } from './helpers'
 
 describe('app shell', () => {
-  beforeEach(() => {
-    localStorage.clear()
-    window.scrollTo = () => {}
-    window.matchMedia = ((q: string) => ({
-      matches: false,
-      media: q,
-      addEventListener() {},
-      removeEventListener() {},
-    })) as unknown as typeof window.matchMedia
-  })
+  beforeEach(setupBrowser)
 
   it('renders the home page with progress and quick access', () => {
     renderAt('/')
