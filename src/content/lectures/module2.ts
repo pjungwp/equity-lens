@@ -45,6 +45,7 @@ export const module2: LectureModule = {
       contentMarkdown:
         'When a group is scarce in the training data, the model performs worse for that group.\n\n- A skin-cancer classifier reached only about **half its usual accuracy for Black patients**, the group that already faces the worst melanoma survival.\n- In a foundational cancer genomics atlas (TCGA), only about **18% of patients are non-White**, so models built on it can miss other groups’ biology.\n\nA model can look excellent in a validation study and still fail the patients who were not in it.',
       keyTakeaway: 'Always ask whether a model was tested in patients like yours.',
+      pauseAndReflect: 'For a score or tool you used this month, do you know which patients it was validated in? Where would you look to find out?',
       referenceIds: ['norori-2021', 'chen-2023'],
     },
     {

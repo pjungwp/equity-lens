@@ -2,9 +2,9 @@ import { Check, Copy, Download } from 'lucide-react'
 import { useState } from 'react'
 import { copyText, downloadFile } from '../../engines/exportEngine'
 
-export const btnBase = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:opacity-40'
-export const btnPrimary = `${btnBase} bg-apply text-white dark:text-[#0f1a22]`
-export const btnSecondary = `${btnBase} border border-line text-ink hover:bg-surface-muted`
+export const btnBase = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none'
+export const btnPrimary = `${btnBase} bg-brand text-on-accent shadow-soft transition hover:-translate-y-px hover:shadow-lift`
+export const btnSecondary = `${btnBase} border border-line bg-surface-raised text-ink transition hover:border-ink-muted`
 
 export function CopyButton({ text, label = 'Copy', className = btnSecondary }: { text: string; label?: string; className?: string }) {
   const [state, setState] = useState<'idle' | 'ok' | 'fail'>('idle')

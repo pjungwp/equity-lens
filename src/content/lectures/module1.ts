@@ -45,6 +45,7 @@ export const module1: LectureModule = {
       contentMarkdown:
         'The third current is the hardest to detect: **the blind spots of whoever designs, labels, and deploys the model.**\n\n- Who decides which problem is worth solving?\n- Who labels the training data, and with what assumptions?\n- Who decides where the tool is deployed, and who is watching it afterwards?\n\nThe popular story treats AI bias as "just a data problem" with a technical fix. It is not. Data, algorithm and human bias are three currents in one river. Diverse teams and lived experience are irreplaceable for catching what the other two miss.',
       keyTakeaway: 'Bias is not only in the data. It is also in the people and institutions around the model.',
+      pauseAndReflect: 'Think of a patient whose story first reached you secondhand. Which parts of the label you were given were observations, and which were someone’s interpretation?',
       referenceIds: ['norori-2021'],
     },
     {

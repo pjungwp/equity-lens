@@ -24,9 +24,14 @@ export default function LectureList() {
           const cta = done ? 'Review module' : lastIdx > 0 ? `Resume at screen ${lastIdx + 1}` : 'Start module'
           return (
             <li key={lec.id}>
-              <Card className="flex h-full flex-col">
+              <Card className="flex h-full flex-col transition duration-300 hover:shadow-lift">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-learn">Module {i + 1}</p>
+                  <p className="flex items-baseline gap-3">
+                    <span className="tabular font-serif text-5xl leading-none text-assess" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">Module {i + 1}</span>
+                  </p>
                   {done ? (
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-learn">
                       <CheckCircle2 className="size-4" aria-hidden="true" /> Completed
@@ -35,7 +40,7 @@ export default function LectureList() {
                     <DraftBadge status={lec.reviewStatus} />
                   )}
                 </div>
-                <h2 className="mt-1 text-lg font-semibold text-ink">{lec.title}</h2>
+                <h2 className="mt-4 text-2xl text-ink">{lec.title}</h2>
                 <p className="mt-2 text-sm text-ink-muted">{outline?.objective ?? lec.description}</p>
                 <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-ink-muted">
                   <Clock className="size-3.5" aria-hidden="true" /> About {lec.estimatedMinutes} minutes · {lec.screens.length} screens
@@ -43,7 +48,7 @@ export default function LectureList() {
                 <div className="mt-auto pt-4">
                   <Link
                     to={`/learn/${lec.id}/${startScreen}`}
-                    className="inline-flex min-h-11 items-center rounded-xl bg-learn px-4 text-sm font-semibold text-white dark:text-[#0f1a22]"
+                    className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-accent"
                   >
                     {cta}
                     <span className="sr-only">: {lec.title}</span>

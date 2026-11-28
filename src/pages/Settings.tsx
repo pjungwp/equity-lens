@@ -103,7 +103,7 @@ export default function Settings() {
                   setConfirming(false)
                   setResetDone(true)
                 }}
-                className="min-h-11 rounded-xl bg-navy px-4 text-sm font-semibold text-white dark:bg-[#9cc3e0] dark:text-[#0f1a22]"
+                className="min-h-11 rounded-full bg-assess px-5 text-sm font-semibold text-on-accent"
               >
                 Yes, erase
               </button>

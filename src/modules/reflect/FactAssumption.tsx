@@ -43,7 +43,7 @@ export function FactAssumption() {
                 ))}
               </div>
               {a && (
-                <p className={`mt-3 flex gap-2 text-sm ${a === item.answer ? 'text-learn' : 'text-apply'}`}>
+                <p className={`mt-3 flex gap-2 text-sm ${a === item.answer ? 'text-learn' : 'text-assess'}`}>
                   {a === item.answer ? <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" /> : <XCircle className="size-4 shrink-0" aria-hidden="true" />}
                   <span className="text-ink">
                     <span className="font-semibold">Suggested: {item.answer === 'fact' ? 'Fact' : 'Assumption'}. </span>

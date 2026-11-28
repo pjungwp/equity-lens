@@ -39,7 +39,7 @@ export function ActionPlanner() {
         {horizons.map((h) => {
           const items = plan.items.filter((i) => i.horizon === h.id)
           return (
-            <section key={h.id} aria-labelledby={`h-${h.id}`} className="flex flex-col rounded-2xl border border-line bg-surface p-4">
+            <section key={h.id} aria-labelledby={`h-${h.id}`} className="flex flex-col rounded-(--radius-card) border border-line bg-surface shadow-soft p-4">
               <h3 id={`h-${h.id}`} className="font-semibold text-ink">
                 {h.label}
               </h3>

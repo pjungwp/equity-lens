@@ -46,7 +46,7 @@ export function Checklist({ title, sections }: { title: string; sections: Checkl
         <input className={inputClass} value={tool} onChange={(e) => setTool(e.target.value)} placeholder="e.g. sepsis early-warning model" />
       </Field>
       {sections.map((sec) => (
-        <section key={sec.id} aria-labelledby={`sec-${sec.id}`} className="rounded-2xl border border-line bg-surface p-4">
+        <section key={sec.id} aria-labelledby={`sec-${sec.id}`} className="rounded-(--radius-card) border border-line bg-surface shadow-soft p-4">
           <h3 id={`sec-${sec.id}`} className="font-semibold text-ink">
             {sec.title}
           </h3>

@@ -90,7 +90,7 @@ export function Segmented<T extends string>({
             type="button"
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
-            className={`min-h-10 rounded-lg px-4 text-sm font-medium ${value === o.value ? 'bg-learn text-white dark:text-[#0f1a22]' : 'text-ink-muted hover:text-ink'}`}
+            className={`min-h-10 rounded-lg px-4 text-sm font-medium ${value === o.value ? 'bg-learn text-on-accent' : 'text-ink-muted hover:text-ink'}`}
           >
             {o.label}
           </button>
@@ -117,7 +117,7 @@ export function SourceBadge({ kind }: { kind: 'rule' | 'curated' | 'simulation' 
 
 export function Panel({ title, children }: { title?: string; children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+    <div className="rounded-(--radius-card) border border-line bg-surface shadow-soft p-4 sm:p-5">
       {title && <h3 className="mb-3 font-semibold text-ink">{title}</h3>}
       {children}
     </div>

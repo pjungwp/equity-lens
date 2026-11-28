@@ -21,6 +21,7 @@ export const module5: LectureModule = {
       contentMarkdown:
         'Start where you stand:\n\n- **Get fluent, not fearful.** You can’t audit what you won’t touch.\n- **Ask the validation question:** "Was this tested in patients who look like mine?"\n- **Use your anti-bias toolkit:** the Question, Reflect, Connect and Teach habits.\n- **Take one course.** The lecture suggests the AMA’s AI in Health Care CME as a starting point.\n\nFluency is the price of admission to every conversation that follows.',
       keyTakeaway: 'Make the validation question as routine as checking drug interactions.',
+      pauseAndReflect: 'What is one question you could ask this week before trusting an AI-generated recommendation?',
       referenceIds: [],
     },
     {

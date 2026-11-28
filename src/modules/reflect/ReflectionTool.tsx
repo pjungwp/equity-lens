@@ -66,7 +66,7 @@ export function ReflectionTool() {
           </li>
         ))}
       </ol>
-      <div className="rounded-2xl border border-line bg-surface p-4">
+      <div className="rounded-(--radius-card) border border-line bg-surface shadow-soft p-4">
         <TextArea
           label={`${step + 1}. ${current.title}: ${current.prompt}`}
           value={answers[current.id] ?? ''}

@@ -9,7 +9,8 @@ describe('app shell', () => {
   it('renders the home page with progress and quick access', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { name: 'See beyond the assumption.' })).toBeInTheDocument()
-    expect(screen.getByText('0 of 5 modules')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Modules completed' })).toHaveAttribute('aria-valuenow', '0')
+    expect(screen.getAllByText(/v0\.1\.0/).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: /Question/ })[0]).toHaveAttribute('href', '/apply/question')
   })
 

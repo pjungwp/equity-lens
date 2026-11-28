@@ -7,7 +7,7 @@ export function Resources() {
       <p className="text-sm text-ink-muted">You don’t have to start a movement. Show up for the ones already underway.</p>
       <ul className="grid gap-4 md:grid-cols-2">
         {organizations.map((o) => (
-          <li key={o.name} className="rounded-2xl border border-line bg-surface p-4">
+          <li key={o.name} className="rounded-(--radius-card) border border-line bg-surface shadow-soft p-4">
             <h3 className="font-semibold text-ink">{o.name}</h3>
             <p className="mt-1 text-sm text-ink">{o.what}</p>
             <p className="mt-2 text-sm text-ink">

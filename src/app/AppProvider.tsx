@@ -6,6 +6,7 @@ import {
   type UserProgress,
 } from '../types/schemas'
 import { clearAllStored, readStored, writeStored } from '../utils/storage'
+import { UpdateProvider } from './UpdateContext'
 
 export const defaultPreferences: Preferences = { theme: 'system', textSize: 'normal' }
 
@@ -83,7 +84,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [preferences, setPreferences, progress, updateProgress, resetLocalData],
   )
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>
+  return (
+    <AppContext.Provider value={value}>
+      <UpdateProvider>{children}</UpdateProvider>
+    </AppContext.Provider>
+  )
 }
 
 export function useApp(): AppState {

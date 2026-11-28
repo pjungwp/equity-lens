@@ -22,7 +22,7 @@ export function VendorQuestions() {
         <input className={inputClass} value={tool} onChange={(e) => setTool(e.target.value)} />
       </Field>
       {vendorQuestionBank.map((t) => (
-        <fieldset key={t.topic} className="rounded-2xl border border-line bg-surface p-4">
+        <fieldset key={t.topic} className="rounded-(--radius-card) border border-line bg-surface shadow-soft p-4">
           <legend className="px-1 font-semibold text-ink">{t.topic}</legend>
           <div className="mt-1 space-y-1">
             {t.questions.map((q) => (

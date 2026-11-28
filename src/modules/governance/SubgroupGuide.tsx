@@ -28,7 +28,7 @@ export function SubgroupGuide() {
   const mb = metrics(b)
 
   const inputs = (label: string, c: Counts, set: (c: Counts) => void) => (
-    <fieldset className="rounded-2xl border border-line bg-surface p-4">
+    <fieldset className="rounded-(--radius-card) border border-line bg-surface shadow-soft p-4">
       <legend className="px-1 font-semibold text-ink">{label}</legend>
       <div className="grid grid-cols-2 gap-3">
         {(

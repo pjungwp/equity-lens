@@ -53,6 +53,7 @@ export const module3: LectureModule = {
       contentMarkdown:
         'Before accepting a difference in care, ask the **counterfactual question**:\n\n> Would this diagnosis or plan change if the patient were a different race, and is that difference actually evidence-based?\n\n- A **justified** difference rests on a specific, measured factor with evidence behind it.\n- An **unsupported** difference rests on habit, a race "correction" with no clear mechanism, or an assumption about behavior.\n\nSome examples are settled (race-corrected eGFR is retired). Others, such as revisions to VBAC calculators, are more recent and still debated.',
       keyTakeaway: 'Ask whether race is doing clinical work, or just habit.',
+      pauseAndReflect: 'Name one place in your practice where race or ethnicity enters a calculation or decision. What specific factor is it standing in for?',
       referenceIds: ['inker-2021'],
     },
     {

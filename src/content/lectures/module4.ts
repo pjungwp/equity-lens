@@ -37,6 +37,7 @@ export const module4: LectureModule = {
       contentMarkdown:
         '**The gap.** Race-based shortcuts are still built into medicine. Corrected eGFR, pulse oximetry thresholds and VBAC calculators once did this by design.\n\n**The strategy.** Before finalizing a diagnosis or treatment plan, pause and ask whether race is doing clinical work, or just habit.\n\n**Starter prompt.**\n\n> Would this diagnosis or treatment plan change if the patient were a different race, and is that difference actually evidence-based?\n\nSome race-based adjustments are justified. Much of what we inherited is not.',
       keyTakeaway: 'Pause and ask the counterfactual question.',
+      pauseAndReflect: 'Recall a plan you made recently. Would it have changed if the patient’s insurance, language or neighborhood had been different?',
       referenceIds: ['inker-2021'],
     },
     {

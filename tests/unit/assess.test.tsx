@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { lectures, questions } from '../../src/content'
@@ -76,8 +76,23 @@ describe('quiz player', () => {
       await userEvent.click(screen.getByRole('button', { name: /Next question|See results/ }))
     }
     expect(screen.getByText(/of 3 correct/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Mastery by learning objective' })).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: /Module 3 objective/ })).toBeInTheDocument()
     const saved = JSON.parse(localStorage.getItem('equity-lens:progress')!)
     expect(saved.data.assessmentAttempts).toHaveLength(3)
+  })
+
+  it('lets learners jump between questions with the navigator', async () => {
+    renderAt('/assess/quiz/recognize-harm')
+    const nav = await screen.findByRole('navigation', { name: 'Question navigator' })
+    const buttons = within(nav).getAllByRole('button')
+    expect(buttons).toHaveLength(3)
+    expect(buttons[0]).toHaveAttribute('aria-current', 'step')
+    await userEvent.click(buttons[2])
+    expect(within(nav).getByRole('button', { name: /Question 3/ })).toHaveAttribute('aria-current', 'step')
+    await userEvent.click(screen.getAllByRole('radio')[0])
+    await userEvent.click(screen.getByRole('button', { name: 'Submit answer' }))
+    expect(within(nav).getByRole('button', { name: /Question 3, (correct|incorrect)/ })).toBeInTheDocument()
   })
 
   it('bookmarks a question', async () => {

@@ -18,6 +18,8 @@ export const LectureScreenSchema = z.object({
   illustrationId: z.string().optional(),
   interactiveComponentId: z.string().optional(),
   keyTakeaway: z.string().optional(),
+  /** A short reflective question shown as a "Pause and reflect" callout. */
+  pauseAndReflect: z.string().optional(),
   referenceIds: z.array(id),
 })
 export type LectureScreen = z.infer<typeof LectureScreenSchema>

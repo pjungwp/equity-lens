@@ -109,7 +109,7 @@ export function CaseBuilder() {
             </select>
           </Field>
         </div>
-        <button type="button" className="inline-flex min-h-11 items-center rounded-xl bg-apply px-4 text-sm font-semibold text-white dark:text-[#0f1a22]" onClick={() => setVersions(varyField(c, values, varyId))}>
+        <button type="button" className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-accent" onClick={() => setVersions(varyField(c, values, varyId))}>
           Generate versions
         </button>
       </div>

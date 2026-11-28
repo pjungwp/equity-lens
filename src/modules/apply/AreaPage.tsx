@@ -1,7 +1,7 @@
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
 import { InDevelopment } from '../../components/shared/Notice'
-import { PageHeader } from '../../components/shared/PageHeader'
 import { toolAreas } from '../../content'
+import { areaArt } from '../../components/illustrations/Illustrations'
 import { toolRegistry } from './registry'
 
 export default function AreaPage() {
@@ -21,9 +21,26 @@ export default function AreaPage() {
         <span className="text-ink-muted"> / </span>
         <span className="text-ink">{area.title}</span>
       </nav>
-      <PageHeader eyebrow={area.title} title={tool ? tool.title : area.title}>
-        {tool ? tool.description : area.tagline}
-      </PageHeader>
+      {(() => {
+        const Art = areaArt[area.id]
+        const lab = area.id === 'bias-lab'
+        return (
+          <div
+            className={`mb-8 grid items-center gap-6 rounded-(--radius-hero) p-6 sm:grid-cols-[1fr_auto] sm:p-8 ${lab ? 'bg-hero text-hero-ink' : 'bg-surface-raised shadow-soft'}`}
+          >
+            <header className="animate-rise">
+              <p className={`mb-2 text-xs font-semibold uppercase tracking-[0.16em] ${lab ? 'text-hero-accent' : 'text-assess'}`}>
+                {area.title} · {area.tagline}
+              </p>
+              <h1 className={`text-3xl sm:text-[2.4rem] sm:leading-tight ${lab ? '' : 'text-ink'}`}>{tool ? tool.title : area.title}</h1>
+              <p className={`mt-3 max-w-2xl text-lg leading-relaxed ${lab ? 'opacity-90' : 'text-ink-muted'}`}>
+                {tool ? tool.description : area.tagline}
+              </p>
+            </header>
+            <Art className="hidden w-44 sm:block lg:w-52" />
+          </div>
+        )
+      })()}
       {tools.length === 0 ? (
         <InDevelopment phase={area.phase} />
       ) : (
@@ -36,7 +53,7 @@ export default function AreaPage() {
                     to={`/apply/${area.id}/${t.id}`}
                     className={() => {
                       const active = tool.id === t.id || (!toolId && i === 0)
-                      return `flex min-h-11 items-center rounded-xl px-3 text-sm font-medium ${active ? 'bg-apply-soft text-ink' : 'text-ink-muted hover:bg-surface-muted hover:text-ink'}`
+                      return `flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors ${active ? 'bg-brand text-on-accent' : 'border border-line bg-surface-raised text-ink-muted hover:text-ink lg:border-transparent lg:bg-transparent'}`
                     }}
                     aria-current={tool.id === t.id ? 'page' : undefined}
                   >
@@ -46,7 +63,7 @@ export default function AreaPage() {
               ))}
             </ul>
           </nav>
-          <div className="min-w-0" key={tool.id}>
+          <div className="min-w-0 animate-rise" key={tool.id}>
             {tool.render()}
           </div>
         </div>

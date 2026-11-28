@@ -159,7 +159,7 @@ export function ActionPlanLink() {
       <p className="text-ink">Write your three commitments and keep them in this browser.</p>
       <Link
         to="/apply/governance/action-plan"
-        className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-learn px-4 font-semibold text-white dark:text-[#0f1a22]"
+        className="mt-3 inline-flex min-h-11 items-center rounded-full bg-brand px-5 font-semibold text-on-accent"
       >
         Open the Personal action planner
       </Link>

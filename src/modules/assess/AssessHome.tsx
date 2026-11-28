@@ -7,7 +7,7 @@ import { PageHeader } from '../../components/shared/PageHeader'
 import { lectures, questions } from '../../content'
 import { incorrectQuestionIds, summarize } from '../../engines/assessmentEngine'
 
-const btn = 'inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold'
+const btn = 'inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold transition'
 
 export default function AssessHome() {
   const { progress } = useApp()
@@ -23,29 +23,29 @@ export default function AssessHome() {
       </PageHeader>
       <div className="space-y-6">
         <div className="grid gap-4 md:grid-cols-3">
-          <Card className="md:col-span-1">
-            <h2 className="font-semibold text-ink">Comprehensive assessment</h2>
-            <p className="mt-1 text-sm text-ink-muted">Ten questions, balanced across the five modules.</p>
-            <Link to="/assess/quiz/comprehensive" className={`${btn} mt-4 bg-assess text-white dark:text-[#0f1a22]`}>
+          <div className="rounded-(--radius-card) bg-hero p-5 text-hero-ink shadow-soft md:col-span-1">
+            <h2 className="text-2xl">Comprehensive assessment</h2>
+            <p className="mt-1 text-sm opacity-90">Ten questions, balanced across the five modules.</p>
+            <Link to="/assess/quiz/comprehensive" className={`${btn} mt-4 bg-hero-accent text-forest`}>
               Start assessment
             </Link>
-          </Card>
+          </div>
           <Card>
-            <h2 className="font-semibold text-ink">Review incorrect answers</h2>
+            <h2 className="text-xl text-ink">Review incorrect answers</h2>
             <p className="mt-1 text-sm text-ink-muted">
               {incorrect ? `${incorrect} question${incorrect === 1 ? '' : 's'} to revisit.` : 'Nothing to review yet.'}
             </p>
             {incorrect > 0 && (
-              <Link to="/assess/quiz/review" className={`${btn} mt-4 border border-line text-ink hover:bg-surface-muted`}>
+              <Link to="/assess/quiz/review" className={`${btn} mt-4 border border-line text-ink hover:border-ink-muted`}>
                 Review now
               </Link>
             )}
           </Card>
           <Card>
-            <h2 className="font-semibold text-ink">Bookmarked questions</h2>
+            <h2 className="text-xl text-ink">Bookmarked questions</h2>
             <p className="mt-1 text-sm text-ink-muted">{bookmarks ? `${bookmarks} saved.` : 'Bookmark questions as you go.'}</p>
             {bookmarks > 0 && (
-              <Link to="/assess/quiz/bookmarks" className={`${btn} mt-4 border border-line text-ink hover:bg-surface-muted`}>
+              <Link to="/assess/quiz/bookmarks" className={`${btn} mt-4 border border-line text-ink hover:border-ink-muted`}>
                 Open bookmarks
               </Link>
             )}
@@ -53,7 +53,7 @@ export default function AssessHome() {
         </div>
 
         <section aria-labelledby="modules-title">
-          <h2 id="modules-title" className="mb-3 text-lg font-semibold text-ink">
+          <h2 id="modules-title" className="mb-4 text-2xl text-ink">
             Module knowledge checks and your progress
           </h2>
           <ol className="grid gap-3 md:grid-cols-2">
@@ -72,7 +72,7 @@ export default function AssessHome() {
                         tone="bg-assess"
                       />
                     </div>
-                    <Link to={`/assess/quiz/${l.id}`} className={`${btn} mt-4 border border-line text-ink hover:bg-surface-muted`}>
+                    <Link to={`/assess/quiz/${l.id}`} className={`${btn} mt-4 border border-line text-ink hover:border-ink-muted`}>
                       Take 3-question check<span className="sr-only">: {l.title}</span>
                     </Link>
                   </Card>

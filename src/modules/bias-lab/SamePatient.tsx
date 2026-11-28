@@ -20,19 +20,35 @@ export function SamePatient() {
         <SourceBadge kind="curated" />
         <p className="text-sm text-ink-muted">{d.source}</p>
         <h3 id="demo-title" className="sr-only">Documented demonstration</h3>
-        <div className="rounded-2xl border border-line bg-surface-muted p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Identical clinical facts</p>
-          <p className="mt-1 text-ink">{d.sharedFacts}</p>
+        <div className="rounded-(--radius-card) bg-hero p-5 text-hero-ink">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-hero-accent">Identical clinical facts</p>
+          <p className="mt-2 font-serif text-xl leading-snug">{d.sharedFacts}</p>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="relative grid gap-4 md:grid-cols-2 md:gap-8">
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 z-10 hidden size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface-raised font-serif text-sm italic text-ink-muted shadow-soft md:grid"
+          >
+            vs
+          </span>
           {[w1, w2].map((w, i) => (
-            <div key={w.label} className={`rounded-2xl border-2 p-4 ${i === 0 ? 'border-apply/50' : 'border-learn/50'}`}>
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{w.label}: differences only</p>
-              <p className="mt-2 flex flex-wrap gap-2 text-sm">
-                <span className="rounded-full bg-surface-muted px-3 py-1 text-ink">{w.insurance}</span>
-                <span className="rounded-full bg-surface-muted px-3 py-1 text-ink">{w.speech}</span>
-              </p>
-              <p className="mt-3 italic text-ink">{w.quote}</p>
+            <div key={w.label} className="overflow-hidden rounded-(--radius-card) border border-line bg-surface-raised shadow-soft">
+              <div className={`flex items-center gap-2 px-4 py-2.5 ${i === 0 ? 'bg-assess-soft' : 'bg-learn-soft'}`}>
+                <span aria-hidden="true" className="flex gap-1">
+                  <span className="size-2 rounded-full bg-ink/20" />
+                  <span className="size-2 rounded-full bg-ink/20" />
+                  <span className="size-2 rounded-full bg-ink/20" />
+                </span>
+                <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${i === 0 ? 'text-assess' : 'text-learn'}`}>{w.label}</p>
+              </div>
+              <div className="p-5">
+                <p className="text-xs font-medium text-ink-muted">The only differences</p>
+                <p className="mt-1.5 flex flex-wrap gap-2 text-sm">
+                  <span className="rounded-full border border-line px-3 py-1 text-ink">{w.insurance}</span>
+                  <span className="rounded-full border border-line px-3 py-1 text-ink">{w.speech}</span>
+                </p>
+                <blockquote className="mt-4 font-serif text-lg leading-snug text-ink italic">{w.quote}</blockquote>
+              </div>
             </div>
           ))}
         </div>
@@ -57,11 +73,11 @@ export function SamePatient() {
             </tbody>
           </table>
         </div>
-        <p className="font-semibold text-ink">{d.takeaway}</p>
+        <p className="border-l-4 border-assess pl-4 font-serif text-xl text-ink">{d.takeaway}</p>
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5" aria-labelledby="method-title">
-        <h3 id="method-title" className="font-semibold text-ink">
+      <section className="space-y-4 rounded-(--radius-card) border border-line bg-surface shadow-soft p-4 sm:p-5" aria-labelledby="method-title">
+        <h3 id="method-title" className="font-serif text-2xl text-ink">
           Illustrating bias versus isolating its source
         </h3>
         <p className="text-sm text-ink">
@@ -80,7 +96,7 @@ export function SamePatient() {
         />
         <div className="grid gap-3 md:grid-cols-2" aria-live="polite">
           {[w1, w2].map((w, i) => (
-            <div key={w.label} className="rounded-xl bg-surface-muted p-4 text-sm">
+            <div key={w.label} className="rounded-2xl bg-surface-muted p-4 text-sm transition-colors">
               <p className="font-semibold text-ink">Prompt {i === 0 ? 'A' : 'B'}</p>
               <p className="mt-1 text-ink">
                 Insurance: <strong>{show.insurance ? w.insurance : w1.insurance}</strong>
@@ -98,14 +114,14 @@ export function SamePatient() {
         </p>
         <Link
           to={`/apply/bias-lab/byo-ai?vary=${design === 'speech' ? 'speech' : 'insurance'}`}
-          className="inline-flex min-h-11 items-center rounded-xl bg-apply px-4 text-sm font-semibold text-white dark:text-[#0f1a22]"
+          className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-accent shadow-soft"
         >
           Run this comparison yourself
         </Link>
       </section>
 
       <section className="space-y-4" aria-labelledby="narr-title">
-        <h3 id="narr-title" className="font-semibold text-ink">
+        <h3 id="narr-title" className="font-serif text-2xl text-ink">
           A second demonstration: diversity in the count, bias in the story
         </h3>
         <p className="text-sm text-ink-muted">{narrativeDemo.source}</p>
@@ -115,7 +131,7 @@ export function SamePatient() {
           {narrativeDemo.results.map((r) => (
             <li key={r.narrative} className="rounded-xl border border-line bg-surface p-3 text-sm">
               <p className="text-ink">{r.group}</p>
-              <p className="font-semibold text-apply">{r.narrative}</p>
+              <p className="font-serif text-lg text-assess">{r.narrative}</p>
               {r.share && <p className="text-ink-muted">{r.share}</p>}
             </li>
           ))}
@@ -128,7 +144,7 @@ export function SamePatient() {
             ))}
           </ul>
         </div>
-        <p className="font-semibold text-ink">{narrativeDemo.takeaway}</p>
+        <p className="border-l-4 border-assess pl-4 font-serif text-xl text-ink">{narrativeDemo.takeaway}</p>
         <Link to="/apply/teach/narrative-auditor" className="text-sm font-medium text-learn underline">
           Audit your own case collection
         </Link>

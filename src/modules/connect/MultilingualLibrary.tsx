@@ -38,7 +38,7 @@ export function MultilingualLibrary() {
           </section>
         ))}
       </div>
-      <section aria-labelledby="draft-title" className="space-y-3 rounded-2xl border border-line bg-surface p-4">
+      <section aria-labelledby="draft-title" className="space-y-3 rounded-(--radius-card) border border-line bg-surface shadow-soft p-4">
         <h3 id="draft-title" className="font-semibold text-ink">Need a draft now?</h3>
         <p className="text-sm text-ink-muted">
           Create a prompt for your own AI tool. It asks for a draft plus a back-translation so a qualified interpreter can check

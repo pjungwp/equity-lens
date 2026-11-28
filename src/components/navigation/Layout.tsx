@@ -1,14 +1,15 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { Logo } from './Logo'
+import { UpdateBanner, VersionBadge } from './UpdateBanner'
 import { primaryNav, secondaryNav, type NavItem } from './navItems'
 
 const sideLink = ({ isActive }: { isActive: boolean }) =>
   [
-    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium',
+    'flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-colors',
     isActive
-      ? 'bg-learn-soft text-ink'
-      : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
+      ? 'bg-brand text-on-accent shadow-soft'
+      : 'text-ink-muted hover:bg-surface hover:text-ink',
   ].join(' ')
 
 function SideItem({ item }: { item: NavItem }) {
@@ -42,12 +43,13 @@ export function Layout() {
       </a>
 
       {/* Desktop and tablet sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-line bg-surface md:flex md:sticky md:top-0 md:h-dvh">
-        <div className="px-5 py-5">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-line bg-surface-muted md:flex md:sticky md:top-0 md:h-dvh">
+        <header className="px-5 pb-6 pt-6">
           <NavLink to="/" aria-label="Equity Lens home">
             <Logo />
           </NavLink>
-        </div>
+          <VersionBadge className="mt-3" />
+        </header>
         <nav aria-label="Main" className="flex flex-1 flex-col gap-1 px-3">
           {primaryNav.map((item) => (
             <SideItem key={item.to} item={item} />
@@ -57,15 +59,18 @@ export function Layout() {
             <SideItem key={item.to} item={item} />
           ))}
         </nav>
-        <p className="px-5 py-4 text-xs text-ink-muted">Free · Educational · Evidence-informed</p>
+        <p className="px-5 py-5 font-serif text-sm italic text-ink-muted">Free · Educational · Evidence-informed</p>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile top bar */}
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-surface/95 px-4 py-3 backdrop-blur md:hidden">
-          <NavLink to="/" aria-label="Equity Lens home">
-            <Logo compact />
-          </NavLink>
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-line bg-surface-muted/95 px-4 py-3 backdrop-blur md:hidden">
+          <span className="flex min-w-0 items-center gap-2">
+            <NavLink to="/" aria-label="Equity Lens home">
+              <Logo compact />
+            </NavLink>
+            <VersionBadge />
+          </span>
           <nav aria-label="Secondary" className="flex gap-1">
             {secondaryNav.map((item) => {
               const Icon = item.icon
@@ -75,7 +80,7 @@ export function Layout() {
                   to={item.to}
                   aria-label={item.label}
                   className={({ isActive }) =>
-                    `grid size-11 place-items-center rounded-lg ${isActive ? 'bg-learn-soft text-ink' : 'text-ink-muted hover:bg-surface-muted'}`
+                    `grid size-11 place-items-center rounded-lg ${isActive ? 'bg-brand-soft text-ink' : 'text-ink-muted hover:bg-surface'}`
                   }
                 >
                   <Icon className="size-5" aria-hidden="true" />
@@ -85,6 +90,7 @@ export function Layout() {
           </nav>
         </header>
 
+        <UpdateBanner />
         <main
           id="main"
           ref={mainRef}

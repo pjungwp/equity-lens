@@ -4,7 +4,7 @@
   "description": "AI, systemic bias and health equity: learn, assess, apply.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#14334A",
+  "background_color": "#FAF5EC",
+  "theme_color": "#163D37",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
