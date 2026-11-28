@@ -1,0 +1,10 @@
+{
+  "name": "Equity Lens",
+  "short_name": "Equity Lens",
+  "description": "AI, systemic bias and health equity: learn, assess, apply.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14334A",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

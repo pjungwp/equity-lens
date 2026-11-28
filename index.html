@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Equity Lens: a free educational app on AI, systemic bias and health equity." />
+    <meta name="theme-color" content="#14334A" />
+    <title>Equity Lens</title>
+    <script>
+      // Apply saved theme and text size before first paint to avoid a flash.
+      (function () {
+        try {
+          var raw = localStorage.getItem('equity-lens:preferences');
+          var p = raw ? JSON.parse(raw) : {};
+          var theme = p.theme || 'system';
+          var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.documentElement.dataset.textSize = p.textSize || 'normal';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
