@@ -1,5 +1,8 @@
 import { CheckCircle2, XCircle } from 'lucide-react'
 import { useState } from 'react'
+import { AiPromptPanel } from '../../components/shared/AiPromptPanel'
+import { promptTemplates } from '../../content/prompts/templates'
+import { buildPrompt, defaultValues } from '../../engines/promptBuilder'
 import { btnSecondary } from '../../components/shared/Actions'
 import { SourceBadge } from '../../components/shared/Controls'
 import { factAssumptionItems, reflectionScenarios, type StatementKind } from '../../content/toolkit/reflect'
@@ -52,6 +55,14 @@ export function FactAssumption() {
           )
         })}
       </ul>
+      <AiPromptPanel
+        label="Create prompt to sort facts in my own case"
+        description="Paste a de-identified case summary after the prompt and your AI tool will separate facts from assumptions."
+        build={() => {
+          const t = promptTemplates.find((x) => x.id === 'assumption-audit')!
+          return buildPrompt(t, defaultValues(t))
+        }}
+      />
       {answered > 0 && (
         <button type="button" className={btnSecondary} onClick={() => setAnswers({})}>
           Start over

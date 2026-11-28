@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { AiPromptPanel } from '../../components/shared/AiPromptPanel'
+import { promptTemplates } from '../../content/prompts/templates'
+import { buildPrompt, defaultValues } from '../../engines/promptBuilder'
 import { CopyButton, PrivacyReminder, TextArea } from '../../components/shared/Actions'
 import { SourceBadge } from '../../components/shared/Controls'
 import { mcqChecklist } from '../../content/toolkit/connectTeach'
@@ -36,7 +39,16 @@ export function McqChecklist() {
           </li>
         ))}
       </ul>
-      <CopyButton text={summary} label="Copy review" />
+      <div className="flex flex-wrap gap-2">
+        <CopyButton text={summary} label="Copy review" />
+      </div>
+      <AiPromptPanel
+        label="Create prompt for an AI item review"
+        build={() => {
+          const t = promptTemplates.find((x) => x.id === 'mcq-audit')!
+          return buildPrompt(t, { ...defaultValues(t), text: item })
+        }}
+      />
     </div>
   )
 }

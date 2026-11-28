@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { AiPromptPanel } from '../../components/shared/AiPromptPanel'
 import { CopyButton, DownloadButton, PrivacyReminder, TextArea, btnSecondary } from '../../components/shared/Actions'
 import { SourceBadge } from '../../components/shared/Controls'
 import { groupByCategory, scanText, segment, type LexiconMatch } from '../../engines/lexiconEngine'
@@ -29,7 +30,12 @@ export function LanguageAuditor({ mode = 'general' }: { mode?: 'general' | 'eval
   const groups = useMemo(() => groupByCategory(matches), [matches])
   const shown = filter ? matches.filter((m) => m.entry.category === filter) : matches
   const auditTemplate = promptTemplates.find((t) => t.id === 'evaluation-audit')!
-  const auditPrompt = buildPrompt(auditTemplate, { ...defaultValues(auditTemplate), text })
+  const auditPrompt = () => {
+    const base = buildPrompt(auditTemplate, { ...defaultValues(auditTemplate), docType: mode === 'evaluation' ? 'narrative evaluation' : 'recommendation letter', text })
+    return matches.length
+      ? `${base}\n\nA rule-based scan flagged these words for review (not proof of bias): ${[...new Set(matches.map((m) => m.text))].join(', ')}.`
+      : base
+  }
 
   const report = () =>
     [
@@ -142,8 +148,12 @@ export function LanguageAuditor({ mode = 'general' }: { mode?: 'general' | 'eval
           <div className="flex flex-wrap gap-2">
             <CopyButton text={revised} label="Copy revised text" />
             <DownloadButton filename="language-review.txt" content={report} label="Download review" />
-            <CopyButton text={auditPrompt} label="Copy contextual audit prompt" />
           </div>
+          <AiPromptPanel
+            label="Create prompt for a contextual AI review"
+            description="Rules catch individual words. An AI model can review context and suggest full rewrites, which you then check."
+            build={auditPrompt}
+          />
         </section>
       )}
       <p className="text-xs text-ink-muted">

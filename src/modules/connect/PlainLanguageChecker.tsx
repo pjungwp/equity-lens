@@ -1,4 +1,7 @@
 import { useMemo, useState } from 'react'
+import { AiPromptPanel } from '../../components/shared/AiPromptPanel'
+import { promptTemplates } from '../../content/prompts/templates'
+import { buildPrompt, defaultValues } from '../../engines/promptBuilder'
 import { CopyButton, DownloadButton, PrivacyReminder, TextArea, btnSecondary } from '../../components/shared/Actions'
 import { SourceBadge } from '../../components/shared/Controls'
 import { analyzeReadability, findJargon, readingLevelLabel } from '../../engines/readabilityEngine'
@@ -97,6 +100,15 @@ export function PlainLanguageChecker() {
               </div>
             </div>
           )}
+          <AiPromptPanel
+            label="Create prompt for a plain-language rewrite"
+            description="Word swaps can break grammar. An AI rewrite can restructure sentences; check that every instruction is preserved."
+            build={() => {
+              const t = promptTemplates.find((x) => x.id === 'plain-language')!
+              const flagged = jargon.map((j) => `${j.found} → ${j.plain}`).join('; ')
+              return `${buildPrompt(t, { ...defaultValues(t), text })}${flagged ? `\n\nTerms flagged by a jargon check: ${flagged}` : ''}`
+            }}
+          />
           <p className="text-xs text-ink-muted">
             Vocabulary substitutions require review in context to preserve clinical meaning and grammar.
           </p>

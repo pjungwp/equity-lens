@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { AiPromptPanel } from '../../components/shared/AiPromptPanel'
+import { promptTemplates } from '../../content/prompts/templates'
+import { buildPrompt, defaultValues } from '../../engines/promptBuilder'
 import { CopyButton, DownloadButton, Field, PrivacyReminder, TextArea, btnSecondary, inputClass } from '../../components/shared/Actions'
 import { SourceBadge } from '../../components/shared/Controls'
 import { neutralDocumentation, reflectionScenarios, reflectionSteps, structuralBarriers } from '../../content/toolkit/reflect'
@@ -102,6 +105,15 @@ export function ReflectionTool() {
         <CopyButton text={text()} label="Copy reflection" />
         <DownloadButton filename="reflection.txt" content={text} />
       </div>
+
+      <AiPromptPanel
+        label="Create prompt for reflective feedback"
+        description="Ask your AI tool to act as a reflective colleague on your answers. It will not make the clinical decision."
+        build={() => {
+          const t = promptTemplates.find((x) => x.id === 'assumption-audit')!
+          return `${buildPrompt(t, { ...defaultValues(t), summary })}\n\nMY REFLECTION SO FAR\n${reflectionSteps.map((s) => `${s.title}: ${answers[s.id] || '(blank)'}`).join('\n')}\nStructural factors I am considering: ${barriers.join('; ') || 'none yet'}`
+        }}
+      />
 
       <details className="rounded-xl border border-line bg-surface">
         <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-ink">Neutral documentation templates</summary>

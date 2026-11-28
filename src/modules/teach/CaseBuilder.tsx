@@ -1,5 +1,8 @@
 import { Lock } from 'lucide-react'
 import { useState } from 'react'
+import { AiPromptPanel } from '../../components/shared/AiPromptPanel'
+import { promptTemplates } from '../../content/prompts/templates'
+import { buildPrompt, defaultValues } from '../../engines/promptBuilder'
 import { CopyButton, DownloadButton, Field, inputClass } from '../../components/shared/Actions'
 import { SourceBadge } from '../../components/shared/Controls'
 import { DraftBadge } from '../../components/shared/Notice'
@@ -123,6 +126,15 @@ export function CaseBuilder() {
           ))}
         </ol>
       )}
+      <AiPromptPanel
+        label="Create prompt for richer case narratives"
+        description="Templates keep facts locked. An AI tool can write fuller narratives; the prompt tells it not to tie behaviors to demographics."
+        build={() => {
+          const t = promptTemplates.find((x) => x.id === 'diverse-cases')!
+          const facts = Object.entries(c.clinicalFacts).map(([k, v]) => `${k}: ${v}`).join('\n')
+          return `${buildPrompt(t, { ...defaultValues(t), topic: c.clinicalTopic, vary: demographic.map((f) => f.label.toLowerCase()).join(', ') })}\n\nLOCKED CLINICAL FACTS (do not change)\n${facts}\n\nHOLD THESE CONTEXT DETAILS CONSTANT ACROSS VERSIONS\n${context.map((f) => `${f.label}: ${values[f.id]}`).join('\n')}`
+        }}
+      />
       <div className="flex flex-wrap gap-2">
         <CopyButton text={versions.length ? exportText() : current} label={versions.length ? 'Copy all versions' : 'Copy case'} />
         <DownloadButton filename={`${c.id}-cases.txt`} content={exportText} label="Download text" />

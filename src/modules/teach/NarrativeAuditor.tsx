@@ -1,5 +1,8 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { AiPromptPanel } from '../../components/shared/AiPromptPanel'
+import { promptTemplates } from '../../content/prompts/templates'
+import { buildPrompt, defaultValues } from '../../engines/promptBuilder'
 import { DownloadButton, btnSecondary, inputClass } from '../../components/shared/Actions'
 import { Meter, SourceBadge } from '../../components/shared/Controls'
 import { toCSV } from '../../engines/exportEngine'
@@ -184,6 +187,14 @@ export function NarrativeAuditor({ view = 'narrative' }: { view?: 'representatio
         </section>
       )}
 
+      <AiPromptPanel
+        label="Create prompt to tag a case collection"
+        description="Tagging by hand is reliable but slow. Paste your de-identified cases after this prompt; your AI tool returns tags you can check and enter above."
+        build={() => {
+          const t = promptTemplates.find((x) => x.id === 'narrative-review')!
+          return `${buildPrompt(t, defaultValues(t))}\n\nReturn a table with one row per case: case label, patient group (${groups.join(', ')}), and yes/no for each of: ${narratives.join(', ')}.`
+        }}
+      />
       {cases.length > 0 && <DownloadButton filename="narrative-audit.csv" mime="text/csv" content={csv} label="Download CSV" />}
     </div>
   )

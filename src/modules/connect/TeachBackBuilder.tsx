@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { AiPromptPanel } from '../../components/shared/AiPromptPanel'
+import { promptTemplates } from '../../content/prompts/templates'
+import { buildPrompt, defaultValues } from '../../engines/promptBuilder'
 import { CopyButton, DownloadButton, Field, btnSecondary, inputClass } from '../../components/shared/Actions'
 import { SourceBadge } from '../../components/shared/Controls'
 import { teachBackStarters } from '../../content/toolkit/connectTeach'
@@ -53,6 +56,13 @@ export function TeachBackBuilder() {
         </button>
       </div>
       <pre className="whitespace-pre-wrap rounded-xl border border-line bg-surface-muted p-4 text-sm text-ink">{text}</pre>
+      <AiPromptPanel
+        label="Create prompt for topic-specific teach-back questions"
+        build={() => {
+          const t = promptTemplates.find((x) => x.id === 'teach-back')!
+          return buildPrompt(t, { ...defaultValues(t), topic })
+        }}
+      />
       <div className="flex flex-wrap gap-2">
         <CopyButton text={text} label="Copy questions" />
         <DownloadButton filename="teach-back.txt" content={text} />

@@ -141,7 +141,7 @@ export const toolAreas: ToolArea[] = [
     id: 'governance',
     title: 'Governance',
     tagline: 'Adopt AI responsibly.',
-    tools: ['AI adoption checklist', 'Vendor evaluation questions', 'Personal action planner'],
+    tools: ['AI adoption checklist', 'Vendor evaluation questions', 'Subgroup evaluation guide', 'Monitoring checklist', 'Personal action planner', 'Organizations and resources'],
     phase: 5,
   },
 ]
