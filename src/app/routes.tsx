@@ -1,7 +1,8 @@
 import type { RouteObject } from 'react-router-dom'
 import { Layout } from '../components/navigation/Layout'
 import About from '../pages/About'
-import Apply from '../pages/Apply'
+import ApplyHub from '../modules/apply/ApplyHub'
+import AreaPage from '../modules/apply/AreaPage'
 import AssessHome from '../modules/assess/AssessHome'
 import QuizPlayer from '../modules/assess/QuizPlayer'
 import Evidence from '../pages/Evidence'
@@ -21,7 +22,9 @@ export const routes: RouteObject[] = [
       { path: 'learn/:moduleId/:screenId', element: <LecturePlayer /> },
       { path: 'assess', element: <AssessHome /> },
       { path: 'assess/quiz/:quizId', element: <QuizPlayer /> },
-      { path: 'apply', element: <Apply /> },
+      { path: 'apply', element: <ApplyHub /> },
+      { path: 'apply/:areaId', element: <AreaPage /> },
+      { path: 'apply/:areaId/:toolId', element: <AreaPage /> },
       { path: 'evidence', element: <Evidence /> },
       { path: 'about', element: <About /> },
       { path: 'settings', element: <Settings /> },

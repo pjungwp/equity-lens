@@ -10,7 +10,7 @@ describe('app shell', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { name: 'See beyond the assumption.' })).toBeInTheDocument()
     expect(screen.getByText('0 of 5 modules')).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: /Question/ })[0]).toHaveAttribute('href', '/apply#question')
+    expect(screen.getAllByRole('link', { name: /Question/ })[0]).toHaveAttribute('href', '/apply/question')
   })
 
   it.each([

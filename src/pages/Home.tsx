@@ -84,7 +84,7 @@ export default function Home() {
             return (
               <li key={area.id}>
                 <Link
-                  to={`/apply#${area.id}`}
+                  to={`/apply/${area.id}`}
                   className="flex h-full min-h-20 flex-col gap-2 rounded-2xl border border-line bg-surface-raised p-4 hover:border-ink-muted"
                 >
                   <Icon className="size-5 text-apply" aria-hidden="true" />
