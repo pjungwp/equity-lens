@@ -13,14 +13,24 @@ Learn to recognize bias. Assess your understanding. Apply strategies that promot
 
 ## Status
 
+Version 0.9.0: all six build phases are implemented. Content is marked draft until faculty review; version 1.0.0 follows that review.
+
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1. Foundation | Repository, navigation, design system, responsive layout, shared schemas | Done |
-| 2. Learn | Five mini-lectures | Not started |
-| 3. Assess | 50-question bank, feedback, progress | Not started |
-| 4. Core toolkit | Question, Reflect, Connect, Teach, PROVE prompt builder | Not started |
-| 5. Bias Lab and Governance | Five experiments, governance checklist | Not started |
-| 6. Publication release | Faculty review, testing, accessibility, docs | Not started |
+| 2. Learn | Five mini-lectures with interactive demonstrations | Done (draft content) |
+| 3. Assess | 50-question bank, feedback, navigator, mastery by objective | Done (draft content) |
+| 4. Core toolkit | Question, Reflect, Connect, Teach, PROVE prompt builder | Done |
+| 5. Bias Lab and Governance | Same Patient Different Story, three simulators, Bring Your Own AI, governance toolkit | Done |
+| 6. Release prep | Evidence cards, code splitting, accessibility checks, end-to-end tests, docs | Done; faculty review pending |
+
+## AI without an AI API
+
+Wherever a task benefits from AI, the tool has a **Create prompt** button. It builds a ready-to-copy prompt from the user's inputs (with the PROVE safeguards) that they paste into their own AI tool. The app itself never calls an AI service.
+
+## Versions and updates
+
+The version is shown in the header. Each build writes `/version.json` (package version plus a unique build id). The app fetches it with `cache: 'no-store'` on load, when the tab becomes visible again, and every 15 minutes; when a newer build is deployed it shows an "update available" bar with a Reload button. `netlify.toml` serves `index.html` and `version.json` uncached and the hashed `/assets/*` files as immutable, so a reload always gets the new release. To release, bump `version` in `package.json`.
 
 ## Development
 
@@ -29,9 +39,10 @@ npm install
 npm run dev        # local dev server
 npm test           # unit tests (Vitest)
 npm run build      # type check and production build into dist/
+npm run e2e        # Playwright smoke and axe accessibility tests against the build
 ```
 
-Stack: React, TypeScript, Vite, Tailwind CSS, React Router, Lucide icons, Zod. Deploys to Netlify (`netlify.toml` handles single-page routing).
+Stack: React, TypeScript, Vite, Tailwind CSS, React Router, Lucide icons, Zod, self-hosted Fraunces and Plus Jakarta Sans fonts. Deploys to Netlify (`netlify.toml` handles single-page routing).
 
 ## Project layout
 
@@ -40,10 +51,13 @@ src/
   app/          App shell, routes, preferences and progress store
   pages/        One component per top-level page
   components/   Navigation, cards and shared UI
-  content/      Curriculum outline, references (validated with Zod at load)
+  content/      Lectures, questions, lexicons, prompts, cases, references (Zod-validated)
+  engines/      Deterministic logic: assessment, simulations, lexicon, readability, prompts, diff
+  modules/      Learn, Assess and Apply sections and their tools
   types/        Content schemas (build plan section 18)
   utils/        Local storage helpers
   styles/       Design tokens, light and dark themes, text sizes
 tests/unit/     Vitest + Testing Library
+e2e/            Playwright + axe-core
 docs/           Privacy notes, content guidelines, changelog
 ```

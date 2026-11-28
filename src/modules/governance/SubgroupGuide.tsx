@@ -58,7 +58,7 @@ export function SubgroupGuide() {
         {inputs('Subgroup 1', a, setA)}
         {inputs('Subgroup 2', b, setB)}
       </div>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
         <table className="w-full min-w-[30rem] text-left text-sm" aria-live="polite">
           <thead>
             <tr className="border-b border-line text-ink-muted">

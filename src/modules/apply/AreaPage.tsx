@@ -15,7 +15,7 @@ export default function AreaPage() {
   return (
     <>
       <nav aria-label="Breadcrumb" className="mb-4 text-sm">
-        <Link to="/apply" className="text-ink-muted hover:text-ink">
+        <Link to="/apply" className="text-ink-muted underline underline-offset-2 hover:text-ink">
           Apply
         </Link>
         <span className="text-ink-muted"> / </span>

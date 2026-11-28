@@ -44,7 +44,7 @@ export default function LecturePlayer() {
   return (
     <article aria-labelledby="screen-title" className="mx-auto max-w-3xl">
       <nav aria-label="Breadcrumb" className="mb-4 text-sm">
-        <Link to="/learn" className="text-ink-muted hover:text-ink">
+        <Link to="/learn" className="text-ink-muted underline underline-offset-2 hover:text-ink">
           Learn
         </Link>
         <span className="text-ink-muted"> / </span>
@@ -60,7 +60,7 @@ export default function LecturePlayer() {
           </span>
           <DraftBadge status={lecture.reviewStatus} />
         </div>
-        <ol
+        <div
           className="mt-2 flex gap-1.5"
           role="progressbar"
           aria-label="Module progress"
@@ -69,12 +69,12 @@ export default function LecturePlayer() {
           aria-valuenow={index + 1}
         >
           {lecture.screens.map((s, i) => (
-            <li
+            <span
               key={s.id}
               className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= index ? 'bg-learn' : 'bg-line'}`}
             />
           ))}
-        </ol>
+        </div>
       </div>
 
       <div key={screen.id} className="animate-rise">

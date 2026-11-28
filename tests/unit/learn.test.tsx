@@ -6,7 +6,7 @@ import { renderAt, setupBrowser } from './helpers'
 import { demos } from '../../src/modules/learn/demos'
 
 describe('lecture content', () => {
-  it('has five modules of 5–7 screens with unique screen ids', () => {
+  it('has five modules of 5–7 screens with unique screen ids', async () => {
     expect(lectures).toHaveLength(5)
     for (const l of lectures) {
       expect(l.screens.length).toBeGreaterThanOrEqual(5)
@@ -28,7 +28,7 @@ describe('lecture player', () => {
   beforeEach(setupBrowser)
 
   it('navigates forward and back and remembers the last screen', async () => {
-    const router = renderAt('/learn/understand-ai-bias')
+    const router = await renderAt('/learn/understand-ai-bias')
     expect(await screen.findByRole('heading', { level: 1, name: 'Why AI bias matters in healthcare' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /Next/ }))
     expect(screen.getByRole('heading', { level: 1, name: 'Data-driven bias' })).toBeInTheDocument()
@@ -40,7 +40,7 @@ describe('lecture player', () => {
   })
 
   it('marks a module complete on the last screen', async () => {
-    renderAt('/learn/take-action/summary')
+    await renderAt('/learn/take-action/summary')
     await userEvent.click(await screen.findByRole('button', { name: /Mark module complete/ }))
     expect(screen.getByText('Module completed')).toBeInTheDocument()
     const saved = JSON.parse(localStorage.getItem('equity-lens:progress')!)
@@ -52,7 +52,7 @@ describe('lecture player', () => {
       'equity-lens:progress',
       JSON.stringify({ v: 1, data: { completedModules: [], lastVisitedScreen: { 'recognize-harm': 'pulse-oximetry' }, assessmentAttempts: [], bookmarkedQuestions: [], bookmarkedReferences: [] } }),
     )
-    renderAt('/learn')
+    await renderAt('/learn')
     expect(await screen.findByRole('link', { name: /Resume at screen 2/ })).toHaveAttribute('href', '/learn/recognize-harm/pulse-oximetry')
   })
 })

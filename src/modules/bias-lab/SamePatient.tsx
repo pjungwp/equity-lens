@@ -52,7 +52,7 @@ export function SamePatient() {
             </div>
           ))}
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
           <table className="w-full min-w-[32rem] text-left text-sm">
             <caption className="mb-2 text-left font-semibold text-ink">What the model assumed (not in the clinical facts)</caption>
             <thead>

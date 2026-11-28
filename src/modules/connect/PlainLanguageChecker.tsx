@@ -63,7 +63,7 @@ export function PlainLanguageChecker() {
           <div>
             <h3 className="text-sm font-semibold text-ink">Suggested vocabulary alternatives</h3>
             {jargon.length ? (
-              <div className="mt-2 overflow-x-auto">
+              <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
                 <table className="w-full text-left text-sm">
                   <thead>
                     <tr className="border-b border-line text-ink-muted">

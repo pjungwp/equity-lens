@@ -84,7 +84,7 @@ export function NarrativeAuditor({ view = 'narrative' }: { view?: 'representatio
       )}
 
       {cases.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-line">
+        <div className="overflow-x-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label="Scrollable table">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="sr-only">Tagged cases</caption>
             <thead className="bg-surface-muted text-ink-muted">
@@ -145,7 +145,7 @@ export function NarrativeAuditor({ view = 'narrative' }: { view?: 'representatio
       {cases.length > 0 && view === 'narrative' && (
         <section aria-labelledby="xt-title" className="space-y-3">
           <h3 id="xt-title" className="font-semibold text-ink">Narratives by group</h3>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-line text-ink-muted">

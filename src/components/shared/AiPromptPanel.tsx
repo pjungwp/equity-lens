@@ -21,7 +21,7 @@ export function AiPromptPanel({
   return (
     <div className="rounded-2xl border border-dashed border-apply/50 bg-apply-soft/40 p-4">
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" className={btnPrimary} onClick={() => setPrompt(build())} aria-controls={id}>
+        <button type="button" className={btnPrimary} onClick={() => setPrompt(build())} aria-controls={prompt ? id : undefined} aria-expanded={!!prompt}>
           <Sparkles className="size-4" aria-hidden="true" /> {prompt ? 'Update prompt' : label}
         </button>
         {prompt && (

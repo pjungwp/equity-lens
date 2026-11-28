@@ -215,7 +215,7 @@ function Quiz({ mode }: { mode: Mode }) {
   return (
     <div className="mx-auto max-w-3xl">
       <nav aria-label="Breadcrumb" className="mb-4 text-sm">
-        <Link to="/assess" className="text-ink-muted hover:text-ink">
+        <Link to="/assess" className="text-ink-muted underline underline-offset-2 hover:text-ink">
           Assess
         </Link>
         <span className="text-ink-muted"> / </span>

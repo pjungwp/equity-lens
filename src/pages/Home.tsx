@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Quote } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../app/AppProvider'
 import { HeroArt, areaArt } from '../components/illustrations/Illustrations'
-import { modules, toolAreas } from '../content'
+import { modules, toolAreas } from '../content/curriculum'
 import { stages } from '../content/stageStyles'
 
 const tile =

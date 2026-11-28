@@ -12,16 +12,16 @@ import {
 import { renderAt, setupBrowser } from './helpers'
 
 describe('question bank', () => {
-  it('has 50 questions, 10 per module, with unique ids', () => {
+  it('has 50 questions, 10 per module, with unique ids', async () => {
     expect(questions).toHaveLength(50)
     expect(new Set(questions.map((q) => q.id)).size).toBe(50)
     for (const l of lectures) expect(questions.filter((q) => q.moduleId === l.id)).toHaveLength(10)
   })
-  it('follows the 20/30/50 cognitive blueprint', () => {
+  it('follows the 20/30/50 cognitive blueprint', async () => {
     const count = (lvl: string) => questions.filter((q) => q.cognitiveLevel === lvl).length
     expect([count('recall'), count('understand'), count('apply')]).toEqual([10, 15, 25])
   })
-  it('links every question to a real remediation screen', () => {
+  it('links every question to a real remediation screen', async () => {
     for (const q of questions) {
       const lec = lectures.find((l) => l.id === q.moduleId)!
       expect(lec.screens.map((s) => s.id), q.id).toContain(q.remediationScreenId)
@@ -33,19 +33,19 @@ describe('assessment engine', () => {
   const pool = questions.filter((q) => q.moduleId === 'understand-ai-bias')
   const ts = (n: number) => new Date(2026, 0, 1, 0, n).toISOString()
 
-  it('prefers unseen, then incorrect, questions on retakes', () => {
+  it('prefers unseen, then incorrect, questions on retakes', async () => {
     const attempts = pool.slice(0, 8).map((q, i) => ({ questionId: q.id, selectedOptionId: 'a', correct: i !== 0, timestamp: ts(i) }))
     const picked = selectQuestions(pool, 3, attempts, () => 0.3).map((q) => q.id)
     expect(picked).toEqual(expect.arrayContaining([pool[8].id, pool[9].id, pool[0].id]))
   })
 
-  it('balances the comprehensive assessment across modules', () => {
+  it('balances the comprehensive assessment across modules', async () => {
     const picked = selectComprehensive(questions, lectures.map((l) => l.id), 10, [], () => 0.5)
     expect(picked).toHaveLength(10)
     for (const l of lectures) expect(picked.filter((q) => q.moduleId === l.id)).toHaveLength(2)
   })
 
-  it('uses the latest attempt for review and summary', () => {
+  it('uses the latest attempt for review and summary', async () => {
     const id = pool[0].id
     const attempts = [
       { questionId: id, selectedOptionId: 'x', correct: false, timestamp: ts(1) },
@@ -56,7 +56,7 @@ describe('assessment engine', () => {
     expect(summarize(questions, ['understand-ai-bias'], attempts)[0]).toEqual({ moduleId: 'understand-ai-bias', attempted: 2, correct: 1, total: 10 })
   })
 
-  it('shuffles without losing options', () => {
+  it('shuffles without losing options', async () => {
     expect(seededShuffleCheck()).toBe(true)
   })
 })
@@ -65,7 +65,7 @@ describe('quiz player', () => {
   beforeEach(setupBrowser)
 
   it('runs a module check with feedback for every option and records attempts', async () => {
-    renderAt('/assess/quiz/reconsider-fairness')
+    await renderAt('/assess/quiz/reconsider-fairness')
     for (let i = 0; i < 3; i++) {
       const radios = await screen.findAllByRole('radio')
       expect(radios).toHaveLength(4)
@@ -83,7 +83,7 @@ describe('quiz player', () => {
   })
 
   it('lets learners jump between questions with the navigator', async () => {
-    renderAt('/assess/quiz/recognize-harm')
+    await renderAt('/assess/quiz/recognize-harm')
     const nav = await screen.findByRole('navigation', { name: 'Question navigator' })
     const buttons = within(nav).getAllByRole('button')
     expect(buttons).toHaveLength(3)
@@ -96,7 +96,7 @@ describe('quiz player', () => {
   })
 
   it('bookmarks a question', async () => {
-    renderAt('/assess/quiz/take-action')
+    await renderAt('/assess/quiz/take-action')
     await userEvent.click(await screen.findByRole('button', { name: 'Bookmark' }))
     expect(screen.getByRole('button', { name: 'Bookmarked' })).toHaveAttribute('aria-pressed', 'true')
     const saved = JSON.parse(localStorage.getItem('equity-lens:progress')!)
@@ -104,7 +104,7 @@ describe('quiz player', () => {
   })
 
   it('shows an empty review state', async () => {
-    renderAt('/assess/quiz/review')
+    await renderAt('/assess/quiz/review')
     expect(await screen.findByText('You have no incorrect answers to review.')).toBeInTheDocument()
   })
 })

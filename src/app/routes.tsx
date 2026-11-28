@@ -1,33 +1,31 @@
 import type { RouteObject } from 'react-router-dom'
 import { Layout } from '../components/navigation/Layout'
-import About from '../pages/About'
-import ApplyHub from '../modules/apply/ApplyHub'
-import AreaPage from '../modules/apply/AreaPage'
-import AssessHome from '../modules/assess/AssessHome'
-import QuizPlayer from '../modules/assess/QuizPlayer'
-import Evidence from '../pages/Evidence'
 import Home from '../pages/Home'
-import LectureList from '../modules/learn/LectureList'
-import LecturePlayer from '../modules/learn/LecturePlayer'
 import NotFound from '../pages/NotFound'
-import Settings from '../pages/Settings'
+
+/**
+ * Home and the app shell load immediately. Every other section is a separate
+ * chunk fetched on first visit, which keeps the first load small on phones.
+ */
+const page = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await load()).default })
 
 export const routes: RouteObject[] = [
   {
     element: <Layout />,
+    HydrateFallback: () => null,
     children: [
       { index: true, element: <Home /> },
-      { path: 'learn', element: <LectureList /> },
-      { path: 'learn/:moduleId', element: <LecturePlayer /> },
-      { path: 'learn/:moduleId/:screenId', element: <LecturePlayer /> },
-      { path: 'assess', element: <AssessHome /> },
-      { path: 'assess/quiz/:quizId', element: <QuizPlayer /> },
-      { path: 'apply', element: <ApplyHub /> },
-      { path: 'apply/:areaId', element: <AreaPage /> },
-      { path: 'apply/:areaId/:toolId', element: <AreaPage /> },
-      { path: 'evidence', element: <Evidence /> },
-      { path: 'about', element: <About /> },
-      { path: 'settings', element: <Settings /> },
+      { path: 'learn', lazy: page(() => import('../modules/learn/LectureList')) },
+      { path: 'learn/:moduleId', lazy: page(() => import('../modules/learn/LecturePlayer')) },
+      { path: 'learn/:moduleId/:screenId', lazy: page(() => import('../modules/learn/LecturePlayer')) },
+      { path: 'assess', lazy: page(() => import('../modules/assess/AssessHome')) },
+      { path: 'assess/quiz/:quizId', lazy: page(() => import('../modules/assess/QuizPlayer')) },
+      { path: 'apply', lazy: page(() => import('../modules/apply/ApplyHub')) },
+      { path: 'apply/:areaId', lazy: page(() => import('../modules/apply/AreaPage')) },
+      { path: 'apply/:areaId/:toolId', lazy: page(() => import('../modules/apply/AreaPage')) },
+      { path: 'evidence', lazy: page(() => import('../pages/Evidence')) },
+      { path: 'about', lazy: page(() => import('../pages/About')) },
+      { path: 'settings', lazy: page(() => import('../pages/Settings')) },
       { path: '*', element: <NotFound /> },
     ],
   },
