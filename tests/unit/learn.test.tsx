@@ -42,7 +42,8 @@ describe('lecture player', () => {
   it('marks a module complete on the last screen', async () => {
     await renderAt('/learn/take-action/summary')
     await userEvent.click(await screen.findByRole('button', { name: /Mark complete/ }))
-    expect(screen.getByText('Module completed')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Module 5 complete' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Take the knowledge check/ })).toHaveAttribute('href', '/assess/quiz/take-action')
     const saved = JSON.parse(localStorage.getItem('equity-lens:progress')!)
     expect(saved.data.completedModules).toContain('take-action')
   })

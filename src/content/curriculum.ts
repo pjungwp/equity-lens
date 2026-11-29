@@ -102,7 +102,7 @@ export const toolAreas: ToolArea[] = [
   {
     id: 'question',
     title: 'Question',
-    tagline: 'Review language',
+    tagline: 'Review biased language',
     tools: ['Language auditor', 'Narrative evaluation reviewer', 'Evaluation prompt builder'],
     phase: 4,
   },
@@ -128,7 +128,7 @@ export const toolAreas: ToolArea[] = [
   {
     id: 'teach',
     title: 'Teach',
-    tagline: 'Build inclusive cases',
+    tagline: 'Create inclusive cases',
     tools: [
       'Inclusive case builder',
       'Representation auditor',

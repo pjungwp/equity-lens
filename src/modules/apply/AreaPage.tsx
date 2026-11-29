@@ -1,9 +1,10 @@
-import { ChevronDown, Info } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, ChevronDown, Info } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { useApp } from '../../app/AppProvider'
 import { InDevelopment } from '../../components/shared/Notice'
 import { toolAreas } from '../../content'
-import { areaTone, toolIcons } from '../../content/stageStyles'
+import { areaTone, pillarIds, toolIcons } from '../../content/stageStyles'
 import { AiTip } from './AiTip'
 import { toolRegistry } from './registry'
 
@@ -28,13 +29,33 @@ export default function AreaPage() {
     }
   }
   const { areaId, toolId } = useParams()
+  const { updateProgress } = useApp()
   const area = toolAreas.find((a) => a.id === areaId)
+  const shownTool = area ? ((toolRegistry[area.id] ?? []).find((t) => t.id === toolId) ?? (toolRegistry[area.id] ?? [])[0]) : undefined
+  const visitKey = area && shownTool ? `${area.id}/${shownTool.id}` : null
+  // Remember tools opened, so the home screen can move the learner on from "Explore Practical Tools".
+  useEffect(() => {
+    if (!visitKey) return
+    updateProgress((p) => {
+      const seen = p.visitedTools ?? []
+      return seen.includes(visitKey) ? p : { ...p, visitedTools: [...seen, visitKey] }
+    })
+  }, [visitKey, updateProgress])
   if (!area) return <Navigate to="/apply" replace />
   const tools = toolRegistry[area.id] ?? []
   const tool = tools.find((t) => t.id === toolId) ?? tools[0]
   if (toolId && !tools.some((t) => t.id === toolId) && tools.length) return <Navigate to={`/apply/${area.id}`} replace />
   const Icon = toolIcons[area.id]
   const tone = areaTone[area.id]
+  // Next action: the next tool in this pillar, then the first tool of the next pillar.
+  const ti = tool ? tools.indexOf(tool) : -1
+  const nextArea = toolAreas.find((a) => a.id === pillarIds[pillarIds.indexOf(area.id as (typeof pillarIds)[number]) + 1])
+  const next =
+    ti >= 0 && ti < tools.length - 1
+      ? { to: `/apply/${area.id}/${tools[ti + 1].id}`, label: tools[ti + 1].title }
+      : nextArea
+        ? { to: `/apply/${nextArea.id}`, label: `${nextArea.title}: ${nextArea.tagline.toLowerCase()}` }
+        : null
 
   return (
     <div className="@container">
@@ -113,6 +134,20 @@ export default function AreaPage() {
           <div className="min-w-0" key={tool.id}>
             {tool.render()}
           </div>
+          <nav aria-label="Next" className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-sm">
+            <Link to="/apply" className="inline-flex min-h-11 items-center font-semibold text-ink-muted underline underline-offset-4 hover:text-ink">
+              All tools
+            </Link>
+            {next && (
+              <Link to={next.to} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-semibold text-on-accent ${tone.solid}`}>
+                <span>
+                  <span className="sr-only">Next: </span>
+                  {next.label}
+                </span>
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            )}
+          </nav>
         </>
       )}
     </div>

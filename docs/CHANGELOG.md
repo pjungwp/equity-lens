@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.0
+
+- First-visit experience: tagline "See beyond the assumption." with one line on why, and one dominant gold primary action that follows saved progress (Begin Learning, Continue Learning, Test Your Knowledge, Explore Practical Tools, Review & Explore).
+- Learn, Assess and Apply shown as Step 1 to 3 of "Your learning journey", with done checks and the current step highlighted; short action descriptions on every card. Practical tools stay one tap away under "Looking for a practical tool?".
+- Clear next step after every module (knowledge check, or continue to the next module), every quiz (next module, full Knowledge Check, or practical tools) and every tool (next tool or pillar).
+- Opening a tool is recorded locally (tool name only, never text) so the home action can move on.
+
 ## 0.17.0
 
 - Every pillar tool has a short, collapsible "How to use" panel (three steps), open by default; the choice is remembered on this device.

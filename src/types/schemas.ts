@@ -132,5 +132,7 @@ export const UserProgressSchema = z.object({
   ),
   bookmarkedQuestions: z.array(z.string()),
   bookmarkedReferences: z.array(z.string()),
+  /** Pillar tools opened at least once (`area/tool`), for the home screen's next step. */
+  visitedTools: z.array(z.string()).default([]),
 })
 export type UserProgress = z.infer<typeof UserProgressSchema>

@@ -122,37 +122,54 @@ export default function LecturePlayer() {
       </div>
 
       {isLast && (
-        <section className="mt-8 rounded-(--radius-card) border border-line bg-surface-raised p-5" aria-labelledby="finish-title">
-          <h2 id="finish-title" className="font-semibold text-ink">
-            {completed ? 'Module completed' : 'Finish module'}
-          </h2>
+        <section className="mt-8 rounded-(--radius-card) border border-line bg-surface-raised p-5" aria-labelledby="finish-title" aria-live="polite">
           {!completed ? (
-            <button type="button" onClick={complete} className={`${btn} mt-3 bg-primary text-on-accent`}>
-              <CheckCircle2 className="size-4" aria-hidden="true" /> Mark complete
-            </button>
+            <>
+              <h2 id="finish-title" className="font-semibold text-ink">
+                Finish module
+              </h2>
+              <button type="button" onClick={complete} className={`${btn} mt-3 bg-primary text-on-accent`}>
+                <CheckCircle2 className="size-4" aria-hidden="true" /> Mark complete
+              </button>
+            </>
           ) : (
-            <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-learn">
-              <CheckCircle2 className="size-4" aria-hidden="true" /> Saved in this browser.
-            </p>
-          )}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link to={`/assess/quiz/${lecture.id}`} className={`${btn} border border-line bg-surface-raised text-ink hover:border-assess`}>
-              Take quiz
-            </Link>
-            {lecture.relatedToolIds.map((tid) => {
-              const area = toolAreas.find((a) => a.id === tid)
-              return area ? (
-                <Link key={tid} to={`/apply/${tid}`} className={`${btn} border border-line bg-surface-raised text-ink hover:border-apply`}>
-                  Try {area.title}
+            <>
+              <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] text-learn uppercase">
+                <CheckCircle2 className="size-4" aria-hidden="true" /> Saved in this browser
+              </p>
+              <h2 id="finish-title" className="mt-1 text-xl font-bold text-ink">
+                Module {moduleNumber} complete
+              </h2>
+              <p className="text-ink-muted">{short}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link to={`/assess/quiz/${lecture.id}`} className={`${btn} bg-assess text-on-accent`}>
+                  Take the knowledge check <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
-              ) : null
-            })}
-            {nextModule && (
-              <Link to={`/learn/${nextModule.id}/${nextModule.screens[0].id}`} className={`${btn} border border-line bg-surface-raised text-ink hover:border-learn`}>
-                Next module
-              </Link>
-            )}
-          </div>
+                {nextModule ? (
+                  <Link to={`/learn/${nextModule.id}/${nextModule.screens[0].id}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+                    Or continue to Module {moduleNumber + 1}
+                  </Link>
+                ) : (
+                  <Link to="/assess/quiz/comprehensive" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+                    Or take the full Knowledge Check
+                  </Link>
+                )}
+              </div>
+              {lecture.relatedToolIds.length > 0 && (
+                <p className="mt-3 flex flex-wrap items-center gap-x-3 text-sm text-ink-muted">
+                  Practice it:
+                  {lecture.relatedToolIds.map((tid) => {
+                    const area = toolAreas.find((a) => a.id === tid)
+                    return area ? (
+                      <Link key={tid} to={`/apply/${tid}`} className="inline-flex min-h-11 items-center font-semibold text-apply underline underline-offset-4">
+                        {area.title}
+                      </Link>
+                    ) : null
+                  })}
+                </p>
+              )}
+            </>
+          )}
         </section>
       )}
 

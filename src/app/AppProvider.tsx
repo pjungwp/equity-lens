@@ -16,6 +16,7 @@ export const emptyProgress: UserProgress = {
   assessmentAttempts: [],
   bookmarkedQuestions: [],
   bookmarkedReferences: [],
+  visitedTools: [],
 }
 
 type AppState = {

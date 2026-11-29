@@ -86,6 +86,17 @@ function Quiz({ mode }: { mode: Mode }) {
   const results = set.map((q, i) => answers[i] != null && isCorrect(q, answers[i]!))
   if (finished) {
     const score = results.filter(Boolean).length
+    // One obvious next action after every quiz.
+    const modIdx = mode.kind === 'module' ? lectures.findIndex((l) => l.id === mode.moduleId) : -1
+    const nextLec = modIdx >= 0 ? lectures[modIdx + 1] : undefined
+    const next =
+      mode.kind === 'module'
+        ? nextLec
+          ? { to: `/learn/${nextLec.id}/${nextLec.screens[0].id}`, label: `Continue to Module ${modIdx + 2}`, tone: 'bg-learn' }
+          : { to: '/assess/quiz/comprehensive', label: 'Take the full Knowledge Check', tone: 'bg-assess' }
+        : mode.kind === 'comprehensive'
+          ? { to: '/apply', label: 'Explore practical tools', tone: 'bg-apply' }
+          : null
     const answered = answers.filter((a) => a != null).length
     const byObjective = modules
       .map((m) => {
@@ -152,7 +163,12 @@ function Quiz({ mode }: { mode: Mode }) {
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          {next && (
+            <Link to={next.to} className={`${btn} ${next.tone} text-on-accent`}>
+              {next.label} <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -162,7 +178,7 @@ function Quiz({ mode }: { mode: Mode }) {
               setAnswers([])
               setFinished(false)
             }}
-            className={`${btn} bg-primary text-on-accent`}
+            className={`${btn} border border-line bg-surface-raised text-ink hover:border-ink-muted`}
           >
             <RotateCcw className="size-4" aria-hidden="true" /> Retake with different questions
           </button>

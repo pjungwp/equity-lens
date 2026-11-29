@@ -21,7 +21,10 @@ describe('apply toolkit', () => {
     await renderAt('/apply/question/language-auditor')
     await userEvent.click(screen.getByRole('button', { name: 'Load example' }))
     expect(screen.getByText('Potential review points: 4')).toBeInTheDocument()
-    expect(localStorage.getItem('equity-lens:progress')).toBeNull()
+    // Only the fact that the tool was opened is saved; never the text.
+    const stored = localStorage.getItem('equity-lens:progress') ?? ''
+    expect(JSON.parse(stored).data.visitedTools).toEqual(['question/language-auditor'])
+    expect(Object.keys(localStorage).every((k) => !(localStorage.getItem(k) ?? '').toLowerCase().includes('hardworking'))).toBe(true)
   })
 
   it('narrative auditor shows review points for the sample collection', async () => {
