@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0
+
+- Final visual refinement to the author's mockup: Learn and Assess cards split about 40% illustration and 60% text, with Step labels left-aligned directly above larger titles and wider, aligned buttons. New subline: "Understand AI bias and learn how to interrupt it."
+- Apply heading reads Step 3, Apply, "Put learning into practice." The Done badge is gone (it showed after one tool visit), and "Continue Learning" no longer appears before any module is really started.
+- Pillar cards: one icon, title, short description and arrow. The (i) is back with one short paragraph on what the pillar does; it opens on mouse hover, keyboard focus or tap, and closes with Escape or a tap elsewhere. In-tool "How to use" panels are unchanged.
+- Phones: pillar icon sits beside the title so the description uses the full card width. Tall desktop windows keep the cards at their designed size, centred. Verified with no scrolling or clipped text from 320×568 to 1920×1080 and 1440×1300.
+
 ## 0.20.0
 
 - Consolidated Home (author's mockup): Learn and Assess as two large illustrated cards with their own buttons (Begin / Continue Learning with module progress; Take the Assessment), and Apply as the Step 3 section holding the four pillars, each opening its tool in one tap. The separate next-step banner, the Apply card and the "Looking for a practical tool?" heading are gone.

@@ -156,13 +156,15 @@ test.describe('responsive layout', () => {
   })
 })
 
-test('pillar (i) button opens how-to instructions, and tool instructions collapse', async ({ page }) => {
+test('pillar (i) shows a short description on tap and hover, and tool instructions collapse', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'How to use Connect' }).click()
-  const dialog = page.getByRole('dialog', { name: 'How to use Connect' })
-  await expect(dialog.getByText('Go further with AI.')).toBeVisible()
-  await expect(dialog.getByRole('link', { name: 'Teach-back builder' })).toBeVisible()
-  await dialog.getByRole('button', { name: 'Close' }).click()
+  const info = page.getByRole('button', { name: 'About Connect' })
+  await info.click()
+  await expect(page.getByRole('tooltip')).toContainText('reviewed multilingual materials')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('tooltip')).toHaveCount(0)
+  await page.getByRole('button', { name: 'About Teach' }).hover()
+  await expect(page.getByRole('tooltip')).toContainText('Build teaching materials')
   await page.goto('/apply/question')
   const how = page.locator('details', { hasText: 'How to use' })
   await expect(how).toHaveAttribute('open', '')

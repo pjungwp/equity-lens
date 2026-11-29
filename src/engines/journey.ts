@@ -31,7 +31,13 @@ export function nextStep(
   const answered = new Set(progress.assessmentAttempts.map((a) => a.questionId))
   const assessDone = questionIds.length > 0 && questionIds.every((id) => answered.has(id))
   const applyDone = (progress.visitedTools ?? []).length > 0
-  const started = done.size > 0 || Object.keys(progress.lastVisitedScreen).length > 0
+  // Opening the first screen of a module is not progress yet: keep "Begin" until the learner moves past it.
+  const started =
+    done.size > 0 ||
+    Object.entries(progress.lastVisitedScreen).some(([id, screen]) => {
+      const lec = lectures.find((l) => l.id === id)
+      return !!lec?.firstScreenId && screen !== lec.firstScreenId
+    })
   const base = { learnDone, assessDone, applyDone }
 
   if (!learnDone) {

@@ -17,6 +17,9 @@ describe('nextStep', () => {
     const j = nextStep(p({}), lecs, qs, t)
     expect([j.stage, j.label, j.to, j.currentStep]).toEqual(['start', 'Begin Learning', '/learn/a/a1', 1])
   })
+  it('keeps Begin Learning when only the first screen was opened', () => {
+    expect(nextStep(p({ lastVisitedScreen: { a: 'a1' } }), lecs, qs, t).label).toBe('Begin Learning')
+  })
   it('continues the first unfinished module at the last screen seen', () => {
     const j = nextStep(p({ completedModules: ['a'], lastVisitedScreen: { b: 'b3' } }), lecs, qs, t)
     expect([j.label, j.to, j.detail]).toEqual(['Continue Learning', '/learn/b/b3', 'Module 2 of 2: B'])

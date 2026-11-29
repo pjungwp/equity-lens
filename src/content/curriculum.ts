@@ -94,6 +94,8 @@ export type ToolArea = {
   id: 'question' | 'reflect' | 'connect' | 'teach'
   title: string
   tagline: string
+  /** One short paragraph for the (i) popover on the home pillar card. */
+  about: string
   tools: string[]
   phase: number
 }
@@ -103,6 +105,8 @@ export const toolAreas: ToolArea[] = [
     id: 'question',
     title: 'Question',
     tagline: 'Review biased language',
+    about:
+      'Check what you write for biased, vague or stigmatizing language. Paste a de-identified note, letter or evaluation to see flagged words with explanations and alternatives, check that evaluation comments rest on observed evidence, or build a prompt to review it with your own AI.',
     tools: ['Language auditor', 'Narrative evaluation reviewer', 'Evaluation prompt builder'],
     phase: 4,
   },
@@ -110,6 +114,8 @@ export const toolAreas: ToolArea[] = [
     id: 'reflect',
     title: 'Reflect',
     tagline: 'Challenge assumptions',
+    about:
+      'Slow down and test your reasoning about a patient. Work through guided reflection questions, sort documented facts from assumptions, and ask whether your plan would change if one characteristic of the patient changed.',
     tools: ['Clinical reflection tool', 'Fact versus assumption', 'Counterfactual prompt builder'],
     phase: 4,
   },
@@ -117,6 +123,8 @@ export const toolAreas: ToolArea[] = [
     id: 'connect',
     title: 'Connect',
     tagline: 'Improve communication',
+    about:
+      'Make patient communication clearer and easier to act on. Check reading level and medical jargon, build teach-back questions, find reviewed multilingual materials, and build prompts for plain-language drafts with your own AI.',
     tools: [
       'Readability checker',
       'Medical jargon detector',
@@ -129,6 +137,8 @@ export const toolAreas: ToolArea[] = [
     id: 'teach',
     title: 'Teach',
     tagline: 'Create inclusive cases',
+    about:
+      'Build teaching materials that represent patients fairly. Create synthetic case versions with locked clinical facts, count which groups your cases represent, spot narratives tied to particular groups, and check exam questions for unnecessary demographic cues.',
     tools: [
       'Inclusive case builder',
       'Representation auditor',
