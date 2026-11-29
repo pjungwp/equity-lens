@@ -59,10 +59,7 @@ export function HeaderControls() {
       <button type="button" className={headerBtn} aria-label="Share" title="Share" aria-haspopup="dialog" onClick={() => setDialog('share')}>
         <QrCode className="size-5" aria-hidden="true" />
       </button>
-      <Link to="/about" className={`${headerBtn} max-[379px]:hidden`} aria-label="About" title="About">
-        <img src={avatar} alt="" width={96} height={96} decoding="async" className="size-8 rounded-full ring-2 ring-white/70" />
-      </Link>
-      <Popover label="Text size" icon={<Type className="size-5" aria-hidden="true" />} className="max-[439px]:hidden">
+      <Popover label="Text size" icon={<Type className="size-5" aria-hidden="true" />} className="max-[439px]:hidden min-[640px]:max-[767px]:hidden">
         {() => <TextSizeChoice />}
       </Popover>
       <Popover label="More" icon={<MoreVertical className="size-5" aria-hidden="true" />}>
@@ -74,7 +71,7 @@ export function HeaderControls() {
               options={themes}
               onChange={(theme) => setPreferences({ theme })}
             />
-            <div className="min-[440px]:hidden">
+            <div className="min-[440px]:max-[639px]:hidden min-[768px]:hidden">
               <TextSizeChoice />
             </div>
             <nav aria-label="More">
@@ -107,6 +104,9 @@ export function HeaderControls() {
           </div>
         )}
       </Popover>
+      <Link to="/about" className={`${headerBtn} max-[379px]:hidden`} aria-label="About" title="About">
+        <img src={avatar} alt="" width={96} height={96} decoding="async" className="size-8 rounded-full ring-2 ring-white/70" />
+      </Link>
       <Suspense fallback={null}>
         {dialog === 'share' && <ShareDialog open onClose={() => setDialog(null)} />}
         {dialog === 'install' && <InstallDialog open onClose={() => setDialog(null)} />}

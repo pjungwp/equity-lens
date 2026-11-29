@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.2
+
+- Galaxy Z Fold inner screen: the Begin Learning and Take the Assessment buttons no longer run past the card edge. Buttons now size to the card (wide fixed width only from 1000px), and their text scales with the card. Checked with no clipped text at every width from 500 to 1000px and heights 640 to 1000px, at Normal and Large text.
+- Header: the full "Equity Lens" title and version show on tablets and the Fold. Between 640 and 1023px the Learn, Assess and Apply tabs drop their icons, and the Text size button moves into the More menu below 768px.
+- The avatar (About) button is now at the far right of the header.
+
 ## 0.21.1
 
 - The subline "Understand AI bias and learn how to interrupt it." now always shows, including on scaled Windows displays where the browser window is under 600 CSS pixels tall. Module progress and the knowledge-check note also stay visible down to 540px tall; cards and spacing shrink instead.

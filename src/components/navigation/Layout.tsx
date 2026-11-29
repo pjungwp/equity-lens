@@ -23,11 +23,11 @@ function Tabs({ className }: { className: string }) {
               const id = item.to.split('#')[1]
               if (id && pathname === '/') document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
             }}
-            className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors active:scale-[0.98] ${
+            className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold min-[1024px]:px-4 transition-colors active:scale-[0.98] ${
               active ? 'bg-highlight text-forest shadow-soft' : 'text-header-muted hover:bg-white/10 hover:text-header-ink'
             }`}
           >
-            <Icon className="size-4" aria-hidden="true" />
+            <Icon className="size-4 max-[1023px]:hidden" aria-hidden="true" />
             {item.label}
           </Link>
         )
@@ -68,15 +68,15 @@ export function Layout() {
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-xl font-extrabold tracking-tight max-[359px]:text-lg min-[600px]:text-2xl">Equity Lens</span>
               <span className="block truncate text-[0.72rem] font-medium text-header-muted">
-                AI &amp; Health Equity <span className="tabular opacity-80 max-[359px]:hidden">· v{APP_VERSION}</span>
+                AI &amp; Health Equity <span className="tabular opacity-80 max-[359px]:hidden min-[440px]:max-[479px]:hidden">· v{APP_VERSION}</span>
               </span>
             </span>
           </Link>
-          <Tabs className="ml-6 hidden gap-1.5 min-[600px]:flex" />
+          <Tabs className="ml-2 hidden gap-1 min-[640px]:flex min-[1024px]:ml-6 min-[1024px]:gap-1.5" />
           <HeaderControls />
         </div>
         {/* Home already leads with Learn, Assess and Apply, so the phone tab row is only shown on other pages. */}
-        {pathname !== '/' && <Tabs className="grid grid-cols-3 gap-1 border-t border-white/10 px-2 py-1 min-[600px]:hidden" />}
+        {pathname !== '/' && <Tabs className="grid grid-cols-3 gap-1 border-t border-white/10 px-2 py-1 min-[640px]:hidden" />}
       </header>
 
       <UpdateBanner />

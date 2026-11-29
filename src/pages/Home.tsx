@@ -121,7 +121,7 @@ export default function Home() {
                       {c.detail}
                     </span>
                     {c.key === 'learn' ? (
-                      <span className="flex max-w-64 items-center gap-2 [@media(max-height:540px)]:hidden [@media(max-height:600px)]:max-[619px]:hidden">
+                      <span className="flex max-w-64 items-center gap-2 [@media(max-height:540px)]:hidden [@media(max-height:600px)]:max-[619px]:hidden [@media(max-height:760px)]:@min-[480px]/home:@max-[619px]/home:hidden">
                         <span
                           className="h-1.5 flex-1 rounded-full bg-white/25"
                           role="progressbar"
@@ -137,10 +137,10 @@ export default function Home() {
                         </span>
                       </span>
                     ) : (
-                      <span className="text-[clamp(0.7rem,1.6dvh,0.9rem)] font-semibold opacity-90 [@media(max-height:540px)]:hidden [@media(max-height:600px)]:max-[619px]:hidden">10-question knowledge check</span>
+                      <span className="text-[clamp(0.7rem,1.6dvh,0.9rem)] font-semibold opacity-90 [@media(max-height:540px)]:hidden [@media(max-height:600px)]:max-[619px]:hidden [@media(max-height:760px)]:@min-[480px]/home:@max-[619px]/home:hidden">10-question knowledge check</span>
                     )}
                     <span
-                      className={`mt-[clamp(0rem,calc(1.2dvh-0.4rem),0.6rem)] inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full px-4 text-[clamp(0.85rem,1.9dvh,1rem)] font-bold whitespace-nowrap shadow-soft @min-[620px]/home:min-h-12 @min-[620px]/home:min-w-[13.5rem] @min-[620px]/home:px-6 @min-[620px]/home:text-[clamp(1rem,2.2dvh,1.125rem)] ${c.key === 'learn' ? 'bg-highlight text-forest' : 'bg-[#fbf7ee] text-forest'}`}
+                      className={`mt-[clamp(0rem,calc(1.2dvh-0.4rem),0.6rem)] inline-flex min-h-11 items-center justify-center gap-2 max-w-full self-start rounded-full px-4 text-[clamp(0.85rem,1.9dvh,1rem)] font-bold whitespace-nowrap shadow-soft @min-[620px]/home:min-h-12 @min-[620px]/home:px-5 @min-[620px]/home:text-[clamp(0.95rem,min(2.2dvh,1.75cqi),1.125rem)] @min-[1000px]/home:min-w-[13.5rem] @min-[1000px]/home:px-6 ${c.key === 'learn' ? 'bg-highlight text-forest' : 'bg-[#fbf7ee] text-forest'}`}
                     >
                       <span className="@max-[339px]/home:hidden">{st.cta}</span>
                       <span className="hidden @max-[339px]/home:inline">{st.short}</span>
