@@ -1,14 +1,17 @@
-import { BookOpen, ChevronRight, ClipboardCheck, Wrench, type LucideIcon } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../app/AppProvider'
 import { modules, toolAreas } from '../content/curriculum'
 import { areaTone, pillarIds, toolIcons } from '../content/stageStyles'
+import applyImg from '../assets/home/apply.webp'
+import assessImg from '../assets/home/assess.webp'
+import learnImg from '../assets/home/learn.webp'
 
-type Section = { to: string; title: string; detail: string; icon: LucideIcon; bg: string }
+type Section = { to: string; title: string; detail: string; img: string; bg: string }
 const sections: Section[] = [
-  { to: '/learn', title: 'Learn', detail: 'Explore AI bias', icon: BookOpen, bg: 'bg-learn' },
-  { to: '/assess', title: 'Assess', detail: 'Test yourself', icon: ClipboardCheck, bg: 'bg-assess' },
-  { to: '/apply', title: 'Apply', detail: 'Put it into practice', icon: Wrench, bg: 'bg-apply' },
+  { to: '/learn', title: 'Learn', detail: 'Explore AI bias', img: learnImg, bg: 'bg-learn' },
+  { to: '/assess', title: 'Assess', detail: 'Test yourself', img: assessImg, bg: 'bg-assess' },
+  { to: '/apply', title: 'Apply', detail: 'Put it into practice', img: applyImg, bg: 'bg-apply' },
 ]
 
 const press = 'transition duration-150 hover:brightness-[1.06] active:scale-[0.985]'
@@ -27,7 +30,6 @@ export default function Home() {
       <nav aria-label="Sections">
         <ul className="grid gap-3 @min-[620px]:grid-cols-3">
           {sections.map((s) => {
-            const Icon = s.icon
             const isLearn = s.to === '/learn'
             return (
               <li key={s.to}>
@@ -37,8 +39,8 @@ export default function Home() {
                 >
                   {/* Soft circle shape for depth; decorative. */}
                   <span aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-white/10" />
-                  <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-white/15 @min-[620px]:size-14">
-                    <Icon className="size-6 @min-[620px]:size-7" aria-hidden="true" />
+                  <span className="relative grid size-16 shrink-0 place-items-center rounded-2xl bg-white/90 p-1.5 shadow-sm @min-[620px]:size-24 @min-[620px]:p-2">
+                    <img src={s.img} alt="" width={320} height={320} decoding="async" className="size-full object-contain" />
                   </span>
                   <span className="relative min-w-0 flex-1 @min-[620px]:mt-auto @min-[620px]:w-full">
                     <span className="block text-xl font-extrabold tracking-tight @min-[620px]:text-2xl">{s.title}</span>

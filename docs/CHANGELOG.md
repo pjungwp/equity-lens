@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0
+
+- Home Learn, Assess and Apply cards use the author's illustrations (video over open book, clipboard checklist, browser with wrench), with transparent backgrounds, optimized as 320 px WebP (12 to 17 KB each).
+
 ## 0.13.0
 
 - Governance removed at the author's request; Apply is the four pillars (Question, Reflect, Connect, Teach). Module 5 still teaches institutional governance; its link to the action planner was removed.
