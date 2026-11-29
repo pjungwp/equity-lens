@@ -80,7 +80,7 @@ export default function Home() {
         </p>
       </header>
 
-      <nav aria-label="Learn and assess" className="min-h-0 flex-[1.32] @min-[620px]/home:max-h-[16.5rem] @min-[620px]/home:flex-[1.2]">
+      <nav aria-label="Learn and assess" className="min-h-0 flex-[1.32] @min-[620px]/home:max-h-[17.5rem] @min-[620px]/home:flex-[1.2] @min-[900px]/home:max-h-[16.5rem]">
         <ol className="grid h-full grid-rows-2 gap-2 @min-[620px]/home:grid-cols-2 @min-[620px]/home:grid-rows-1 @min-[620px]/home:gap-4 @min-[1000px]/home:gap-5">
           {cards.map((c) => {
             const st = status[c.key]
@@ -154,7 +154,7 @@ export default function Home() {
         </ol>
       </nav>
 
-      <section id="apply" aria-labelledby="apply-title" className="flex min-h-0 flex-1 scroll-mt-24 flex-col @min-[900px]/home:max-h-[10.5rem] @min-[900px]/home:flex-[0.75]">
+      <section id="apply" aria-labelledby="apply-title" className="flex min-h-0 flex-1 scroll-mt-24 flex-col @min-[620px]/home:max-h-[15rem] @min-[900px]/home:max-h-[10.5rem] @min-[900px]/home:flex-[0.75]">
         <div className="mb-1.5 flex shrink-0 flex-wrap items-center gap-x-2.5 gap-y-0.5 @min-[620px]/home:mb-3 @min-[620px]/home:gap-x-4">
           <Wrench className="size-[clamp(1.3rem,3.2dvh,2.2rem)] shrink-0 text-apply" aria-hidden="true" />
           <span className="text-[clamp(0.72rem,1.7dvh,0.95rem)] font-extrabold tracking-[0.12em] text-ink uppercase">Step 3</span>

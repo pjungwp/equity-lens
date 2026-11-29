@@ -5,6 +5,7 @@
 - Galaxy Z Fold inner screen: the Begin Learning and Take the Assessment buttons no longer run past the card edge. Buttons now size to the card (wide fixed width only from 1000px), and their text scales with the card. Checked with no clipped text at every width from 500 to 1000px and heights 640 to 1000px, at Normal and Large text.
 - Header: the full "Equity Lens" title and version show on tablets and the Fold. Between 640 and 1023px the Learn, Assess and Apply tabs drop their icons, and the Text size button moves into the More menu below 768px.
 - The avatar (About) button is now at the far right of the header.
+- Fold inner and tablets: Learn and Assess cards may grow a little taller (up to 17.5rem) and the Apply section is capped, so the pillar cards no longer balloon with empty space.
 
 ## 0.21.1
 
