@@ -36,7 +36,7 @@ export function AiPromptPanel({ build, description }: { build: () => string; des
             Hide
           </button>
         )}
-        <span className="text-sm text-ink-muted">For your own AI tool</span>
+        <span className="text-sm text-ink-muted">Go further with your own AI</span>
         {description && (
           <details className="w-full text-sm text-ink-muted">
             <summary className="inline-flex cursor-pointer items-center gap-1">

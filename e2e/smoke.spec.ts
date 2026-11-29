@@ -155,3 +155,17 @@ test.describe('responsive layout', () => {
     await expect(page.getByRole('progressbar', { name: 'Module progress' })).toHaveAttribute('aria-valuenow', '2')
   })
 })
+
+test('pillar (i) button opens how-to instructions, and tool instructions collapse', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'How to use Connect' }).click()
+  const dialog = page.getByRole('dialog', { name: 'How to use Connect' })
+  await expect(dialog.getByText('Go further with AI.')).toBeVisible()
+  await expect(dialog.getByRole('link', { name: 'Teach-back builder' })).toBeVisible()
+  await dialog.getByRole('button', { name: 'Close' }).click()
+  await page.goto('/apply/question')
+  const how = page.locator('details', { hasText: 'How to use' })
+  await expect(how).toHaveAttribute('open', '')
+  await how.locator('summary').click()
+  await expect(how).not.toHaveAttribute('open', '')
+})

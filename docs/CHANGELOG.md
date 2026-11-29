@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0
+
+- Every pillar tool has a short, collapsible "How to use" panel (three steps), open by default; the choice is remembered on this device.
+- A "Go further with AI" note explains that the built-in checks follow fixed rules and that Copy prompt with your own AI (such as ChatGPT or Claude) can weigh context and suggest rewrites.
+- An (i) button on each pillar card (home and toolkit) opens that pillar's instructions for all its tools in a popup.
+
 ## 0.16.0
 
 - Native-app density pass: Learn, Assess and Apply cards show the illustrations large and borderless (beside the text on phones, centered on wider screens), sized by viewport height as well as width; compact pillar cards (2 by 2 on phones, 4 across when wide); visible tagline removed; tighter header (56/60/64 px), page padding, gaps and card padding.

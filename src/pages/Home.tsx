@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useApp } from '../app/AppProvider'
 import { modules, toolAreas } from '../content/curriculum'
 import { areaTone, pillarIds, toolIcons } from '../content/stageStyles'
+import { PillarInfoButton } from '../modules/apply/PillarInfoButton'
 import applyImg from '../assets/home/apply.webp'
 import assessImg from '../assets/home/assess.webp'
 import learnImg from '../assets/home/learn.webp'
@@ -86,10 +87,10 @@ export default function Home() {
             const Icon = toolIcons[area.id]
             const t = areaTone[area.id]
             return (
-              <li key={area.id}>
+              <li key={area.id} className="relative">
                 <Link
                   to={`/apply/${area.id}`}
-                  className={`flex h-full min-h-16 items-center gap-2.5 rounded-2xl p-2.5 ${t.soft} ${press} @min-[620px]:min-h-24 @min-[620px]:gap-3 @min-[620px]:p-3.5`}
+                  className={`flex h-full min-h-16 items-center gap-2.5 rounded-2xl p-2.5 pr-9 ${t.soft} ${press} @min-[620px]:min-h-24 @min-[620px]:gap-3 @min-[620px]:p-3.5 @min-[620px]:pr-10`}
                 >
                   <span className={`grid size-10 shrink-0 place-items-center rounded-xl text-on-accent ${t.solid} @min-[620px]:size-12`}>
                     <Icon className="size-5 @min-[620px]:size-6" aria-hidden="true" />
@@ -99,6 +100,7 @@ export default function Home() {
                     <span className="block text-[0.8rem] leading-snug text-ink @min-[620px]:text-sm">{area.tagline}</span>
                   </span>
                 </Link>
+                <PillarInfoButton areaId={area.id} title={area.title} />
               </li>
             )
           })}
