@@ -188,7 +188,6 @@ export function NarrativeAuditor({ view = 'narrative' }: { view?: 'representatio
       )}
 
       <AiPromptPanel
-        label="Create prompt to tag a case collection"
         description="Tagging by hand is reliable but slow. Paste your de-identified cases after this prompt; your AI tool returns tags you can check and enter above."
         build={() => {
           const t = promptTemplates.find((x) => x.id === 'narrative-review')!

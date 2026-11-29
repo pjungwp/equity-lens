@@ -39,7 +39,6 @@ export function VendorQuestions() {
         <DownloadButton filename="vendor-questions.txt" content={text} />
       </div>
       <AiPromptPanel
-        label="Create prompt to review vendor documentation"
         description="Paste the vendor’s model card or documentation into your AI tool after this prompt to find gaps."
         build={() => buildPrompt(tpl, { tool: tool || 'clinical AI tool', text: '' })}
       />

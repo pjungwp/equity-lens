@@ -1,9 +1,11 @@
-import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
+import { Info } from 'lucide-react'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { InDevelopment } from '../../components/shared/Notice'
 import { toolAreas } from '../../content'
-import { areaArt } from '../../components/illustrations/Illustrations'
+import { toolIcons } from '../../content/stageStyles'
 import { toolRegistry } from './registry'
 
+/** Opens the area's first tool immediately; other tools are one tap away. */
 export default function AreaPage() {
   const { areaId, toolId } = useParams()
   const area = toolAreas.find((a) => a.id === areaId)
@@ -11,63 +13,59 @@ export default function AreaPage() {
   const tools = toolRegistry[area.id] ?? []
   const tool = tools.find((t) => t.id === toolId) ?? tools[0]
   if (toolId && !tools.some((t) => t.id === toolId) && tools.length) return <Navigate to={`/apply/${area.id}`} replace />
+  const Icon = toolIcons[area.id]
 
   return (
-    <>
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm">
-        <Link to="/apply" className="text-ink-muted underline underline-offset-2 hover:text-ink">
-          Apply
-        </Link>
-        <span className="text-ink-muted"> / </span>
-        <span className="text-ink">{area.title}</span>
+    <div className="@container">
+      <nav aria-label="Breadcrumb" className="mb-2 text-sm text-ink-muted">
+        <Link to="/apply" className="underline underline-offset-2 hover:text-ink">
+          Toolkit
+        </Link>{' '}
+        / <span className="text-ink">{area.title}</span>
       </nav>
-      {(() => {
-        const Art = areaArt[area.id]
-        const lab = area.id === 'bias-lab'
-        return (
-          <div
-            className={`mb-8 grid items-center gap-6 rounded-(--radius-hero) p-6 sm:grid-cols-[1fr_auto] sm:p-8 ${lab ? 'bg-hero text-hero-ink' : 'bg-surface-raised shadow-soft'}`}
-          >
-            <header className="animate-rise">
-              <p className={`mb-2 text-xs font-semibold uppercase tracking-[0.16em] ${lab ? 'text-hero-accent' : 'text-assess'}`}>
-                {area.title} · {area.tagline}
-              </p>
-              <h1 className={`text-3xl sm:text-[2.4rem] sm:leading-tight ${lab ? '' : 'text-ink'}`}>{tool ? tool.title : area.title}</h1>
-              <p className={`mt-3 max-w-2xl text-lg leading-relaxed ${lab ? 'opacity-90' : 'text-ink-muted'}`}>
-                {tool ? tool.description : area.tagline}
-              </p>
-            </header>
-            <Art className="hidden w-44 sm:block lg:w-52" />
-          </div>
-        )
-      })()}
       {tools.length === 0 ? (
         <InDevelopment phase={area.phase} />
       ) : (
-        <div className="lg:grid lg:grid-cols-[14rem_1fr] lg:gap-8">
-          <nav aria-label={`${area.title} tools`} className="-mx-4 mb-6 overflow-x-auto px-4 lg:mx-0 lg:mb-0 lg:px-0">
-            <ul className="flex gap-2 lg:flex-col">
-              {tools.map((t, i) => (
-                <li key={t.id} className="shrink-0">
-                  <NavLink
-                    to={`/apply/${area.id}/${t.id}`}
-                    className={() => {
-                      const active = tool.id === t.id || (!toolId && i === 0)
-                      return `flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors ${active ? 'bg-brand text-on-accent' : 'border border-line bg-surface-raised text-ink-muted hover:text-ink lg:border-transparent lg:bg-transparent'}`
-                    }}
-                    aria-current={tool.id === t.id ? 'page' : undefined}
-                  >
-                    {t.title}
-                  </NavLink>
-                </li>
-              ))}
+        <>
+          <nav aria-label={`${area.title} tools`} className="-mx-[var(--page-padding)] mb-4 overflow-x-auto px-[var(--page-padding)]">
+            <ul className="flex w-max gap-2">
+              {tools.map((t) => {
+                const active = tool.id === t.id
+                return (
+                  <li key={t.id}>
+                    <Link
+                      to={`/apply/${area.id}/${t.id}`}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex min-h-11 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors ${
+                        active ? 'bg-apply text-on-accent' : 'border border-line bg-surface-raised text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {t.title}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
-          <div className="min-w-0 animate-rise" key={tool.id}>
+          <header className="mb-4 flex items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-apply-soft text-apply">
+              <Icon className="size-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <h1 className="text-xl font-bold text-ink min-[600px]:text-2xl">{tool.title}</h1>
+              <details className="text-sm text-ink-muted">
+                <summary className="inline-flex min-h-8 cursor-pointer items-center gap-1">
+                  <Info className="size-4" aria-hidden="true" /> About this tool
+                </summary>
+                <p className="max-w-[70ch]">{tool.description}</p>
+              </details>
+            </div>
+          </header>
+          <div className="min-w-0" key={tool.id}>
             {tool.render()}
           </div>
-        </div>
+        </>
       )}
-    </>
+    </div>
   )
 }

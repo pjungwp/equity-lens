@@ -43,7 +43,7 @@ export function FactAssumption() {
                 ))}
               </div>
               {a && (
-                <p className={`mt-3 flex gap-2 text-sm ${a === item.answer ? 'text-learn' : 'text-assess'}`}>
+                <p className={`mt-3 flex gap-2 text-sm ${a === item.answer ? 'text-learn' : 'text-apply'}`}>
                   {a === item.answer ? <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" /> : <XCircle className="size-4 shrink-0" aria-hidden="true" />}
                   <span className="text-ink">
                     <span className="font-semibold">Suggested: {item.answer === 'fact' ? 'Fact' : 'Assumption'}. </span>
@@ -56,7 +56,6 @@ export function FactAssumption() {
         })}
       </ul>
       <AiPromptPanel
-        label="Create prompt to sort facts in my own case"
         description="Paste a de-identified case summary after the prompt and your AI tool will separate facts from assumptions."
         build={() => {
           const t = promptTemplates.find((x) => x.id === 'assumption-audit')!

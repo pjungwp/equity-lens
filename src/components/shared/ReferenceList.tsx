@@ -2,7 +2,7 @@ import { BookMarked } from 'lucide-react'
 import { getReference } from '../../content'
 
 /** Expandable citation panel (build plan 5.3). */
-export function ReferenceList({ ids, label = 'References' }: { ids: string[]; label?: string }) {
+export function ReferenceList({ ids, label = 'Evidence' }: { ids: string[]; label?: string }) {
   const refs = ids.map(getReference).filter((r) => r !== undefined)
   if (!refs.length) return null
   return (

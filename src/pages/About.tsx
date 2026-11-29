@@ -5,7 +5,7 @@ import { APP_VERSION } from '../content'
 export default function About() {
   return (
     <>
-      <PageHeader eyebrow="About" title="About Equity Lens">
+      <PageHeader title="About Equity Lens">
         A free, interactive educational app on artificial intelligence, systemic bias and health equity.
       </PageHeader>
       <div className="grid gap-4 md:grid-cols-2">
@@ -13,7 +13,7 @@ export default function About() {
           <h2 className="font-semibold text-ink">Source presentation</h2>
           <p className="mt-2 text-sm text-ink-muted">
             Adapted from “AI and Systemic Bias: From Bias Amplifier to Equity Tool,” presented at the 2026 National
-            Medical Association meeting. A companion editorial is planned; its link will appear here once published.
+            Medical Association meeting. A companion editorial is planned; it will appear under Article once published.
           </p>
         </Card>
         <Card>
@@ -24,7 +24,7 @@ export default function About() {
             Department of Obstetrics and Gynecology, Holy Name Medical Center, Teaneck, NJ
           </p>
         </Card>
-        <Card>
+        <Card id="privacy">
           <h2 className="font-semibold text-ink">Privacy</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-muted">
             <li>No account is needed and nothing is sent to a server.</li>

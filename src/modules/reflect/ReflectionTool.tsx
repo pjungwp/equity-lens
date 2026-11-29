@@ -107,7 +107,6 @@ export function ReflectionTool() {
       </div>
 
       <AiPromptPanel
-        label="Create prompt for reflective feedback"
         description="Ask your AI tool to act as a reflective colleague on your answers. It will not make the clinical decision."
         build={() => {
           const t = promptTemplates.find((x) => x.id === 'assumption-audit')!

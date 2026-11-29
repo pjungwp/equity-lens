@@ -9,19 +9,20 @@ describe('app shell', () => {
 
   it('renders the home page with progress and quick access', async () => {
     await renderAt('/')
-    expect(screen.getByRole('heading', { name: 'See beyond the assumption.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /Equity Lens/ })).toBeInTheDocument()
     expect(screen.getByRole('progressbar', { name: 'Modules completed' })).toHaveAttribute('aria-valuenow', '0')
-    expect(screen.getAllByText(`v${pkg.version}`).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(new RegExp(`v${pkg.version.replace(/\./g, '\\.')}`)).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: /Question/ })[0]).toHaveAttribute('href', '/apply/question')
   })
 
   it.each([
     ['/learn', 'Learn'],
     ['/assess', 'Assess'],
-    ['/apply', 'Apply'],
+    ['/apply', 'Equity Toolkit'],
+    ['/article', 'Article'],
     ['/evidence', 'References'],
     ['/about', 'About Equity Lens'],
-    ['/settings', 'Display and data'],
+    ['/settings', 'Settings'],
     ['/nowhere', 'Page not found'],
   ])('renders %s', async (path, heading) => {
     await renderAt(path)

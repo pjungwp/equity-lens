@@ -32,6 +32,11 @@
   --color-line: var(--el-line);
   --color-brand: var(--el-brand);
   --color-brand-soft: var(--el-brand-soft);
+  --color-primary: var(--el-primary);
+  --color-header: var(--el-header);
+  --color-header-ink: var(--el-header-ink);
+  --color-header-muted: var(--el-header-muted);
+  --color-highlight: var(--el-highlight);
   --color-on-accent: var(--el-on-accent);
   --color-hero: var(--el-hero);
   --color-hero-ink: var(--el-hero-ink);
@@ -45,10 +50,10 @@
   --color-warn-soft: var(--el-warn-soft);
   --color-warn-ink: var(--el-warn-ink);
 
-  --radius-card: 1.25rem;
-  --radius-hero: 2rem;
-  --shadow-soft: 0 1px 2px rgb(22 61 55 / 0.05), 0 8px 24px -12px rgb(22 61 55 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(22 61 55 / 0.06), 0 18px 40px -18px rgb(22 61 55 / 0.3);
+  --radius-card: 0.75rem;
+  --radius-hero: 1rem;
+  --shadow-soft: 0 1px 2px rgb(22 61 55 / 0.06);
+  --shadow-lift: 0 2px 8px -2px rgb(22 61 55 / 0.14);
 
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-rise: rise 420ms var(--ease-gentle) both;
@@ -73,16 +78,21 @@
   --el-line: #e6ddcb;
   --el-brand: #163d37;
   --el-brand-soft: #e3efea;
+  --el-primary: #24695a;
+  --el-header: #163d37;
+  --el-header-ink: #faf5ec;
+  --el-header-muted: #c9d8cf;
+  --el-highlight: #ebd8a7;
   --el-on-accent: #ffffff;
   --el-hero: #163d37;
   --el-hero-ink: #faf5ec;
   --el-hero-accent: #ebd8a7;
   --el-learn: #24695a;
-  --el-assess: #a3503a;
-  --el-apply: #85621a;
+  --el-assess: #3e6283;
+  --el-apply: #a3503a;
   --el-learn-soft: #e3efea;
-  --el-assess-soft: #f6e5de;
-  --el-apply-soft: #f5ecd3;
+  --el-assess-soft: #e7eef5;
+  --el-apply-soft: #f6e5de;
   --el-warn-soft: #fbf0d9;
   --el-warn-ink: #6b4a00;
   /* Illustration palette */
@@ -104,16 +114,21 @@
   --el-line: #2c3f3a;
   --el-brand: #ebd8a7;
   --el-brand-soft: #173a32;
+  --el-primary: #6cc2a8;
+  --el-header: #0b1412;
+  --el-header-ink: #f1ebdd;
+  --el-header-muted: #bdb7a8;
+  --el-highlight: #c9b27a;
   --el-on-accent: #0e1816;
   --el-hero: #173a32;
   --el-hero-ink: #f1ebdd;
   --el-hero-accent: #ebd8a7;
   --el-learn: #6cc2a8;
-  --el-assess: #e59a80;
-  --el-apply: #e3c77f;
+  --el-assess: #9db8d9;
+  --el-apply: #e59a80;
   --el-learn-soft: #173a32;
-  --el-assess-soft: #3a231c;
-  --el-apply-soft: #352d17;
+  --el-assess-soft: #1c2a38;
+  --el-apply-soft: #3a231c;
   --el-warn-soft: #33290f;
   --el-warn-ink: #f2d48a;
   --el-ill-bg: #1e332e;
@@ -141,27 +156,37 @@ body {
 
 body {
   font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   font-feature-settings: 'tnum' 0;
 }
 
 @layer base {
   h1,
-  h2 {
-    font-family: var(--font-serif);
-    font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
     text-wrap: balance;
-  }
-  h1 {
-    font-weight: 560;
-  }
-  h2 {
-    font-weight: 540;
   }
   p {
     text-wrap: pretty;
   }
+  button,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+}
+
+/* Fluid layout tokens (MedEdLab shell). */
+:root {
+  --header-height: 56px;
+  --page-padding: clamp(12px, 2.5vw, 28px);
+}
+
+/* Lecture reading text uses the editorial serif sparingly. */
+.prose-serif {
+  font-family: var(--font-serif);
 }
 
 /* Numbers in data displays line up. */

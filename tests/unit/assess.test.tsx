@@ -72,7 +72,8 @@ describe('quiz player', () => {
       await userEvent.click(radios[0])
       await userEvent.click(screen.getByRole('button', { name: 'Submit answer' }))
       expect(screen.getByText(/Teaching pearl/)).toBeInTheDocument()
-      expect(screen.getByText(/Correct answer\./)).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Explanation' })).toBeInTheDocument()
+      expect(screen.getByText('Why not the others')).toBeInTheDocument()
       await userEvent.click(screen.getByRole('button', { name: /Next question|See results/ }))
     }
     expect(screen.getByText(/of 3 correct/)).toBeInTheDocument()

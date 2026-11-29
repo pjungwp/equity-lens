@@ -49,7 +49,7 @@ export default function Settings() {
 
   return (
     <>
-      <PageHeader eyebrow="Settings" title="Display and data" />
+      <PageHeader title="Settings" />
       <div className="space-y-4">
         <Card>
           <Choice<Preferences['theme']>
@@ -103,7 +103,7 @@ export default function Settings() {
                   setConfirming(false)
                   setResetDone(true)
                 }}
-                className="min-h-11 rounded-full bg-assess px-5 text-sm font-semibold text-on-accent"
+                className="min-h-11 rounded-full bg-apply px-5 text-sm font-semibold text-on-accent"
               >
                 Yes, erase
               </button>

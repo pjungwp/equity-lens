@@ -43,7 +43,6 @@ export function McqChecklist() {
         <CopyButton text={summary} label="Copy review" />
       </div>
       <AiPromptPanel
-        label="Create prompt for an AI item review"
         build={() => {
           const t = promptTemplates.find((x) => x.id === 'mcq-audit')!
           return buildPrompt(t, { ...defaultValues(t), text: item })

@@ -10,6 +10,9 @@ export type ModuleOutline = {
   title: string
   objective: string
   keyMessage?: string
+  /** Short navigation label (two or three words) and one-line subtitle. */
+  short: string
+  tagline: string
   topics: string[]
   phase: number
 }
@@ -17,6 +20,8 @@ export type ModuleOutline = {
 export const modules: ModuleOutline[] = [
   {
     id: 'understand-ai-bias',
+    short: 'Understand Bias',
+    tagline: 'Sources of AI bias',
     number: 1,
     title: 'Understand AI Bias',
     objective: 'Explain how bias develops and becomes embedded in AI systems.',
@@ -26,6 +31,8 @@ export const modules: ModuleOutline[] = [
   },
   {
     id: 'recognize-harm',
+    short: 'Recognize Harm',
+    tagline: 'Real-world evidence',
     number: 2,
     title: 'Recognize the Harm',
     objective:
@@ -40,6 +47,8 @@ export const modules: ModuleOutline[] = [
   },
   {
     id: 'reconsider-fairness',
+    short: 'Rethink Fairness',
+    tagline: 'Race and hidden proxies',
     number: 3,
     title: 'Reconsider Fairness',
     objective:
@@ -56,6 +65,8 @@ export const modules: ModuleOutline[] = [
   },
   {
     id: 'interrupt-bias',
+    short: 'Interrupt Bias',
+    tagline: 'Four practical pillars',
     number: 4,
     title: 'Interrupt Bias',
     objective: 'Apply practical AI-assisted strategies to clinical practice and medical education.',
@@ -64,6 +75,8 @@ export const modules: ModuleOutline[] = [
   },
   {
     id: 'take-action',
+    short: 'Take Action',
+    tagline: 'Clinical and institutional practice',
     number: 5,
     title: 'Take Action',
     objective: 'Identify opportunities for responsible AI implementation and advocacy.',
@@ -78,7 +91,7 @@ export const modules: ModuleOutline[] = [
 ]
 
 export type ToolArea = {
-  id: 'question' | 'reflect' | 'connect' | 'teach' | 'bias-lab' | 'governance'
+  id: 'question' | 'reflect' | 'connect' | 'teach' | 'governance'
   title: string
   tagline: string
   tools: string[]
@@ -89,21 +102,21 @@ export const toolAreas: ToolArea[] = [
   {
     id: 'question',
     title: 'Question',
-    tagline: 'Examine the language we use.',
+    tagline: 'Review language',
     tools: ['Language auditor', 'Narrative evaluation reviewer', 'Evaluation prompt builder'],
     phase: 4,
   },
   {
     id: 'reflect',
     title: 'Reflect',
-    tagline: 'Question the assumptions we make.',
+    tagline: 'Examine assumptions',
     tools: ['Clinical reflection tool', 'Fact versus assumption', 'Counterfactual prompt builder'],
     phase: 4,
   },
   {
     id: 'connect',
     title: 'Connect',
-    tagline: 'Make care understandable.',
+    tagline: 'Improve communication',
     tools: [
       'Readability checker',
       'Medical jargon detector',
@@ -115,7 +128,7 @@ export const toolAreas: ToolArea[] = [
   {
     id: 'teach',
     title: 'Teach',
-    tagline: 'Expand the stories we teach.',
+    tagline: 'Build inclusive cases',
     tools: [
       'Inclusive case builder',
       'Representation auditor',
@@ -125,22 +138,9 @@ export const toolAreas: ToolArea[] = [
     phase: 4,
   },
   {
-    id: 'bias-lab',
-    title: 'Bias Lab',
-    tagline: 'See how bias works, hands on.',
-    tools: [
-      'Same Patient, Different Story',
-      'Representation simulator',
-      'Hidden proxy simulator',
-      'Measurement bias simulator',
-      'Bring Your Own AI experiment',
-    ],
-    phase: 5,
-  },
-  {
     id: 'governance',
     title: 'Governance',
-    tagline: 'Adopt AI responsibly.',
+    tagline: 'Evaluate AI tools',
     tools: ['AI adoption checklist', 'Vendor evaluation questions', 'Subgroup evaluation guide', 'Monitoring checklist', 'Personal action planner', 'Organizations and resources'],
     phase: 5,
   },

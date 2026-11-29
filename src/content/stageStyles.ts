@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardCheck, FlaskConical, HelpCircle, Landmark, MessagesSquare, Brain, GraduationCap, Wrench, type LucideIcon } from 'lucide-react'
+import { BookOpen, ClipboardCheck, HelpCircle, Landmark, MessagesSquare, Brain, GraduationCap, Wrench, type LucideIcon } from 'lucide-react'
 import type { ToolArea } from './curriculum'
 
 export const stages = [
@@ -12,6 +12,5 @@ export const toolIcons: Record<ToolArea['id'], LucideIcon> = {
   reflect: Brain,
   connect: MessagesSquare,
   teach: GraduationCap,
-  'bias-lab': FlaskConical,
   governance: Landmark,
 }

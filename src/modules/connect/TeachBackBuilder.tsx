@@ -57,7 +57,6 @@ export function TeachBackBuilder() {
       </div>
       <pre className="whitespace-pre-wrap rounded-xl border border-line bg-surface-muted p-4 text-sm text-ink">{text}</pre>
       <AiPromptPanel
-        label="Create prompt for topic-specific teach-back questions"
         build={() => {
           const t = promptTemplates.find((x) => x.id === 'teach-back')!
           return buildPrompt(t, { ...defaultValues(t), topic })

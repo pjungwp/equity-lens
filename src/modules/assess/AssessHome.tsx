@@ -1,13 +1,9 @@
+import { Bookmark, ChevronRight, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../../app/AppProvider'
-import { Card } from '../../components/cards/Card'
-import { Meter } from '../../components/shared/Controls'
-import { SafetyNote } from '../../components/shared/Notice'
 import { PageHeader } from '../../components/shared/PageHeader'
-import { lectures, questions } from '../../content'
+import { lectures, modules, questions } from '../../content'
 import { incorrectQuestionIds, summarize } from '../../engines/assessmentEngine'
-
-const btn = 'inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold transition'
 
 export default function AssessHome() {
   const { progress } = useApp()
@@ -17,75 +13,67 @@ export default function AssessHome() {
 
   return (
     <>
-      <PageHeader eyebrow="Stage 02" title="Assess">
-        Formative multiple-choice questions with an explanation for every answer option. Take a three-question check for
-        any module, or a ten-question assessment across all five.
-      </PageHeader>
-      <div className="space-y-6">
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-(--radius-card) bg-hero p-5 text-hero-ink shadow-soft md:col-span-1">
-            <h2 className="text-2xl">Comprehensive assessment</h2>
-            <p className="mt-1 text-sm opacity-90">Ten questions, balanced across the five modules.</p>
-            <Link to="/assess/quiz/comprehensive" className={`${btn} mt-4 bg-hero-accent text-forest`}>
-              Start assessment
-            </Link>
-          </div>
-          <Card>
-            <h2 className="text-xl text-ink">Review incorrect answers</h2>
-            <p className="mt-1 text-sm text-ink-muted">
-              {incorrect ? `${incorrect} question${incorrect === 1 ? '' : 's'} to revisit.` : 'Nothing to review yet.'}
-            </p>
-            {incorrect > 0 && (
-              <Link to="/assess/quiz/review" className={`${btn} mt-4 border border-line text-ink hover:border-ink-muted`}>
-                Review now
-              </Link>
-            )}
-          </Card>
-          <Card>
-            <h2 className="text-xl text-ink">Bookmarked questions</h2>
-            <p className="mt-1 text-sm text-ink-muted">{bookmarks ? `${bookmarks} saved.` : 'Bookmark questions as you go.'}</p>
-            {bookmarks > 0 && (
-              <Link to="/assess/quiz/bookmarks" className={`${btn} mt-4 border border-line text-ink hover:border-ink-muted`}>
-                Open bookmarks
-              </Link>
-            )}
-          </Card>
-        </div>
+      <PageHeader title="Assess" />
+      <div className="@container space-y-6">
+        <Link
+          to="/assess/quiz/comprehensive"
+          className="flex min-h-20 items-center gap-4 rounded-(--radius-card) bg-assess p-5 text-on-accent transition-opacity hover:opacity-95"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-bold">Knowledge Check</span>
+            <span className="block text-sm opacity-90">10 questions across all modules</span>
+          </span>
+          <ChevronRight className="size-6 shrink-0" aria-hidden="true" />
+        </Link>
 
-        <section aria-labelledby="modules-title">
-          <h2 id="modules-title" className="mb-4 text-2xl text-ink">
-            Module knowledge checks and your progress
+        <section aria-labelledby="modq">
+          <h2 id="modq" className="mb-3 text-sm font-semibold uppercase tracking-wider text-ink-muted">
+            Module quizzes
           </h2>
-          <ol className="grid gap-3 md:grid-cols-2">
+          <ol className="grid gap-3 @min-[620px]:grid-cols-2">
             {lectures.map((l, i) => {
               const s = summary[i]
+              const short = modules.find((m) => m.id === l.id)?.short ?? l.title
               return (
                 <li key={l.id}>
-                  <Card className="h-full">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-assess">Module {i + 1}</p>
-                    <h3 className="mt-1 font-semibold text-ink">{l.title}</h3>
-                    <div className="mt-3">
-                      <Meter
-                        label={`${s.attempted} of ${s.total} questions answered`}
-                        value={s.attempted ? s.correct / s.attempted : 0}
-                        display={s.attempted ? `${s.correct} correct` : '—'}
-                        tone="bg-assess"
-                      />
-                    </div>
-                    <Link to={`/assess/quiz/${l.id}`} className={`${btn} mt-4 border border-line text-ink hover:border-ink-muted`}>
-                      Take 3-question check<span className="sr-only">: {l.title}</span>
-                    </Link>
-                  </Card>
+                  <Link
+                    to={`/assess/quiz/${l.id}`}
+                    className="flex min-h-16 items-center gap-4 rounded-(--radius-card) border border-line bg-surface-raised p-4 transition-colors hover:border-assess"
+                  >
+                    <span className="tabular grid size-10 shrink-0 place-items-center rounded-full bg-assess-soft font-bold text-assess">{i + 1}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-ink">{short}</span>
+                      <span className="tabular block text-sm text-ink-muted">
+                        3 questions{s.attempted ? ` · ${s.correct}/${s.attempted} correct so far` : ''}
+                      </span>
+                    </span>
+                    <ChevronRight className="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
+                  </Link>
                 </li>
               )
             })}
           </ol>
         </section>
 
-        <SafetyNote>
-          Scores are for your own learning and stay in this browser. They are not a certification of AI competence or a
-          validated measure of bias awareness. All questions are drafts awaiting faculty review.
-        </SafetyNote>
+        {(incorrect > 0 || bookmarks > 0) && (
+          <div className="flex flex-wrap gap-2">
+            {incorrect > 0 && (
+              <Link to="/assess/quiz/review" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface-raised px-4 text-sm font-semibold text-ink hover:border-ink-muted">
+                <RotateCcw className="size-4" aria-hidden="true" /> Review incorrect ({incorrect})
+              </Link>
+            )}
+            {bookmarks > 0 && (
+              <Link to="/assess/quiz/bookmarks" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface-raised px-4 text-sm font-semibold text-ink hover:border-ink-muted">
+                <Bookmark className="size-4" aria-hidden="true" /> Bookmarks ({bookmarks})
+              </Link>
+            )}
+          </div>
+        )}
+
+        <p className="text-xs text-ink-muted">
+          Formative only, saved in this browser. Not a certification or a validated measure of bias awareness. Questions are drafts
+          awaiting faculty review.
+        </p>
       </div>
     </>
   )

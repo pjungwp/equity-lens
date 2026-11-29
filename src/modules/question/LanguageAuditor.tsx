@@ -55,7 +55,9 @@ export function LanguageAuditor({ mode = 'general' }: { mode?: 'general' | 'eval
     ].join('\n')
 
   return (
-    <div className="space-y-5">
+    <div className="@container space-y-4">
+      <div className="grid gap-5 @min-[760px]:grid-cols-2 @min-[760px]:items-start">
+      <div className="space-y-4">
       <SourceBadge kind="rule" />
       <PrivacyReminder />
       <TextArea
@@ -75,7 +77,10 @@ export function LanguageAuditor({ mode = 'general' }: { mode?: 'general' | 'eval
           </button>
         )}
       </div>
+      </div>
 
+      <div className="min-w-0 space-y-4">
+      {!text && <p className="rounded-(--radius-card) border border-dashed border-line p-6 text-center text-sm text-ink-muted">Review points appear here.</p>}
       {text && (
         <section aria-labelledby="findings-title" className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -150,12 +155,13 @@ export function LanguageAuditor({ mode = 'general' }: { mode?: 'general' | 'eval
             <DownloadButton filename="language-review.txt" content={report} label="Download review" />
           </div>
           <AiPromptPanel
-            label="Create prompt for a contextual AI review"
             description="Rules catch individual words. An AI model can review context and suggest full rewrites, which you then check."
             build={auditPrompt}
           />
         </section>
       )}
+      </div>
+      </div>
       <p className="text-xs text-ink-muted">
         Flagged terms are not proof of bias. Contextual human review remains necessary. No score is calculated, because
         counting words does not establish that a text is biased.

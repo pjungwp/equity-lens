@@ -78,9 +78,7 @@
       "understand-ai-bias",
       "recognize-harm"
     ],
-    "relatedToolIds": [
-      "bias-lab"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {
@@ -101,9 +99,7 @@
       "recognize-harm",
       "reconsider-fairness"
     ],
-    "relatedToolIds": [
-      "bias-lab"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {
@@ -121,9 +117,7 @@
     "relatedModuleIds": [
       "recognize-harm"
     ],
-    "relatedToolIds": [
-      "bias-lab"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {
@@ -219,9 +213,7 @@
     "relatedModuleIds": [
       "reconsider-fairness"
     ],
-    "relatedToolIds": [
-      "bias-lab"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {

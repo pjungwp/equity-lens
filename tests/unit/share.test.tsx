@@ -30,14 +30,14 @@ describe('header share and download buttons', () => {
   beforeEach(setupBrowser)
   it('opens a share dialog with a QR code of the app link', async () => {
     await renderAt('/')
-    await userEvent.click(screen.getAllByRole('button', { name: /^Share/ })[0])
+    await userEvent.click(screen.getAllByRole('button', { name: 'Share' })[0])
     expect(await screen.findByRole('img', { name: /QR code for http/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Download QR code' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument()
   })
   it('opens install instructions from the download button', async () => {
     await renderAt('/')
-    await userEvent.click(screen.getAllByRole('button', { name: /Download app|Download the app/ })[0])
+    await userEvent.click(screen.getAllByRole('button', { name: 'Download' })[0])
     expect(await screen.findByRole('heading', { name: 'Download the app' })).toBeInTheDocument()
     expect(screen.getByRole('dialog')).toHaveTextContent(/Add to Home Screen|Install app|Install Equity Lens|Add to Dock/)
   })

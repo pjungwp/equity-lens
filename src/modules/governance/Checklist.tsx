@@ -96,7 +96,6 @@ export function Checklist({ title, sections }: { title: string; sections: Checkl
         </button>
       </div>
       <AiPromptPanel
-        label="Create prompt to prepare committee questions"
         description="Paste vendor documentation after the prompt to find what it does and does not say."
         build={() => {
           const t = promptTemplates.find((x) => x.id === 'vendor-review')!

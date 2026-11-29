@@ -127,7 +127,6 @@ export function CaseBuilder() {
         </ol>
       )}
       <AiPromptPanel
-        label="Create prompt for richer case narratives"
         description="Templates keep facts locked. An AI tool can write fuller narratives; the prompt tells it not to tie behaviors to demographics."
         build={() => {
           const t = promptTemplates.find((x) => x.id === 'diverse-cases')!

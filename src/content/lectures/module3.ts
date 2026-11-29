@@ -12,7 +12,7 @@ export const module3: LectureModule = {
   version: '0.1.0',
   reviewStatus: 'draft',
   quizQuestionIds: [],
-  relatedToolIds: ['reflect', 'bias-lab'],
+  relatedToolIds: ['reflect'],
   referenceIds: ['angwin-2016', 'chen-2023', 'obermeyer-2019', 'inker-2021'],
   screens: [
     {

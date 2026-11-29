@@ -24,6 +24,7 @@ export const routes: RouteObject[] = [
       { path: 'apply/:areaId', lazy: page(() => import('../modules/apply/AreaPage')) },
       { path: 'apply/:areaId/:toolId', lazy: page(() => import('../modules/apply/AreaPage')) },
       { path: 'evidence', lazy: page(() => import('../pages/Evidence')) },
+      { path: 'article', lazy: page(() => import('../pages/Article')) },
       { path: 'about', lazy: page(() => import('../pages/About')) },
       { path: 'settings', lazy: page(() => import('../pages/Settings')) },
       { path: '*', element: <NotFound /> },

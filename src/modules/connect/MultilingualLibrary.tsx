@@ -52,7 +52,6 @@ export function MultilingualLibrary() {
         </Field>
         <TextArea label="English text (optional)" value={text} onChange={setText} rows={4} />
         <AiPromptPanel
-          label="Create translation-draft prompt"
           build={() => {
             const t = promptTemplates.find((x) => x.id === 'multilingual')!
             return buildPrompt(t, { ...defaultValues(t), language, context: 'none stated', text })

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.0
+
+- Simplified, MedEdLab-style shell: one universal header (Equity Lens, AI & Health Equity, version; Learn, Assess, Apply; Download, Share, Text size, More). Sidebar and bottom bar removed. References, Article, About, Privacy and Settings live under More.
+- Home shows only the three sections, a compact progress bar and quick tools. Fewer words throughout; tool descriptions moved behind "About this tool".
+- Colors by role: forest header, jade actions and Learn, muted blue Assess, terracotta Apply. Sans-serif interface, serif kept for lecture headings and takeaways.
+- Split layouts by available width (container queries): lecture text beside key points, quiz question beside explanation (distractor rationales in "Why not the others"), language auditor input beside findings, prompt settings beside the prompt, references list beside details. State is kept when folding, rotating or resizing.
+- Bias Lab removed at the author's request. Apply has five tools: Question, Reflect, Connect, Teach, Governance.
+- "Copy prompt" builds, copies and shows the prompt in one step.
+- Article page placeholder for the companion editorial.
+- Tested at 320, 360, 390, 412, 600, 720, 768, 900, 1024, 1280 and 1920 px for horizontal overflow.
+
 ## 0.10.0
 
 - Share button in the header: a QR code generated on the device (no external service), copy link, download the QR as a PNG, and the phone's share sheet where available. Option to link to the current page.

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { copyText, downloadFile } from '../../engines/exportEngine'
 
 export const btnBase = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none'
-export const btnPrimary = `${btnBase} bg-brand text-on-accent shadow-soft transition hover:-translate-y-px hover:shadow-lift`
+export const btnPrimary = `${btnBase} bg-primary text-on-accent transition-opacity hover:opacity-90`
 export const btnSecondary = `${btnBase} border border-line bg-surface-raised text-ink transition hover:border-ink-muted`
 
 export function CopyButton({ text, label = 'Copy', className = btnSecondary }: { text: string; label?: string; className?: string }) {

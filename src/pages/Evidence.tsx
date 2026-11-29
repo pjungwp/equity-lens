@@ -1,118 +1,140 @@
-import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { SafetyNote } from '../components/shared/Notice'
 import { PageHeader } from '../components/shared/PageHeader'
 import { modules, references, toolAreas } from '../content'
+import type { EvidenceReference } from '../types/schemas'
 
 /**
- * Evidence library. Each card shows the concept a source supports, how the lecture uses it,
- * any recorded limitations, and where to learn about it and put it into practice in the app.
- * Nothing here is newly authored evidence: summaries describe the lecture's use of each source.
+ * References. Narrow screens: a compact expandable list. Wide screens (foldable inner
+ * display and up): the list beside the selected source's details. One selection state
+ * drives both, so folding or resizing keeps the open item.
+ * Summaries describe how the lecture uses each source; nothing here is newly authored evidence.
  */
+function Detail({ r }: { r: EvidenceReference }) {
+  const mods = modules.filter((m) => r.relatedModuleIds.includes(m.id))
+  const tools = toolAreas.filter((t) => r.relatedToolIds.includes(t.id))
+  return (
+    <div className="space-y-3 text-sm">
+      <p className="text-xs font-semibold uppercase tracking-wider text-apply">{r.clinicalRelevance}</p>
+      <p className="tabular text-ink-muted">
+        {r.authors.join(', ')} · {r.year}
+        {r.journal ? ` · ${r.journal}` : ''}
+      </p>
+      <div>
+        <h3 className="font-semibold text-ink">Why it matters here</h3>
+        <p className="mt-1 text-ink">{r.summary}</p>
+      </div>
+      {r.limitations.length > 0 && (
+        <div>
+          <h3 className="font-semibold text-ink">Limitations</h3>
+          <ul className="mt-1 list-disc pl-5 text-ink">
+            {r.limitations.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {(mods.length > 0 || tools.length > 0) && (
+        <ul className="flex flex-wrap gap-2" aria-label="Related modules and tools">
+          {mods.map((m) => (
+            <li key={m.id}>
+              <Link to={`/learn/${m.id}`} className="inline-flex min-h-9 items-center rounded-full bg-learn-soft px-3 text-ink">
+                {m.short}
+              </Link>
+            </li>
+          ))}
+          {tools.map((t) => (
+            <li key={t.id}>
+              <Link to={`/apply/${t.id}`} className="inline-flex min-h-9 items-center gap-1 rounded-full bg-apply-soft px-3 text-ink">
+                {t.title} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {r.url && (
+        <a href={r.url} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1 font-medium text-primary underline-offset-2 hover:underline">
+          Visit source <ExternalLink className="size-3.5" aria-hidden="true" />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      )}
+    </div>
+  )
+}
+
 export default function Evidence() {
-  const [moduleFilter, setModuleFilter] = useState<string>('all')
+  const [moduleFilter, setModuleFilter] = useState('all')
   const sorted = [...references]
     .sort((a, b) => a.authors[0].localeCompare(b.authors[0]))
     .filter((r) => moduleFilter === 'all' || r.relatedModuleIds.includes(moduleFilter))
+  const [selected, setSelected] = useState<string | null>(null)
+  const current = sorted.find((r) => r.id === selected) ?? null
 
   return (
     <>
-      <PageHeader eyebrow="Evidence library" title="References">
-        The foundation of the library is the bibliography of the original NMA lecture. Each card links to the modules that
-        teach the idea and the tools that put it into practice.
-      </PageHeader>
-      <div className="space-y-6">
-        <SafetyNote>
-          Summaries describe how the lecture uses each source. They are drafts awaiting faculty review, and publication
-          details will be verified before release.
-        </SafetyNote>
-
-        <div>
-          <label htmlFor="ev-filter" className="text-sm font-medium text-ink">
-            Show sources for
-          </label>
-          <select
-            id="ev-filter"
-            value={moduleFilter}
-            onChange={(e) => setModuleFilter(e.target.value)}
-            className="mt-1 block min-h-11 w-full max-w-sm rounded-xl border border-line bg-surface-raised px-3 text-ink"
-          >
-            <option value="all">All modules</option>
-            {modules.map((m) => (
-              <option key={m.id} value={m.id}>
-                Module {m.number}: {m.title}
-              </option>
-            ))}
-          </select>
-          <p className="mt-2 text-sm text-ink-muted" role="status">
-            {sorted.length} source{sorted.length === 1 ? '' : 's'}
-          </p>
-        </div>
-
-        <ul className="grid gap-4 md:grid-cols-2">
-          {sorted.map((r) => {
-            const mods = modules.filter((m) => r.relatedModuleIds.includes(m.id))
-            const tools = toolAreas.filter((t) => r.relatedToolIds.includes(t.id))
-            return (
-              <li key={r.id}>
-                <article className="flex h-full flex-col rounded-(--radius-card) border border-line bg-surface-raised p-5 shadow-soft">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-assess">Main concept · {r.clinicalRelevance}</p>
-                  <h2 className="mt-2 text-xl leading-snug text-ink">{r.title}</h2>
-                  <p className="tabular mt-1 text-sm text-ink-muted">
-                    {r.authors.join(', ')} · {r.year}
-                    {r.journal ? ` · ${r.journal}` : ''}
-                  </p>
-                  <h3 className="mt-4 text-sm font-semibold text-ink">Why it matters here</h3>
-                  <p className="mt-1 text-sm text-ink">{r.summary}</p>
-                  {r.limitations.length > 0 && (
-                    <>
-                      <h3 className="mt-3 text-sm font-semibold text-ink">Limitations</h3>
-                      <ul className="mt-1 list-disc pl-5 text-sm text-ink">
-                        {r.limitations.map((l) => (
-                          <li key={l}>{l}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {(mods.length > 0 || tools.length > 0) && (
-                    <>
-                      <h3 className="mt-4 text-sm font-semibold text-ink">Learn it and put it into practice</h3>
-                      <ul className="mt-2 flex flex-wrap gap-2">
-                        {mods.map((m) => (
-                          <li key={m.id}>
-                            <Link to={`/learn/${m.id}`} className="inline-flex min-h-9 items-center gap-1 rounded-full bg-learn-soft px-3 text-sm text-ink">
-                              Module {m.number}: {m.title}
-                            </Link>
-                          </li>
-                        ))}
-                        {tools.map((t) => (
-                          <li key={t.id}>
-                            <Link to={`/apply/${t.id}`} className="inline-flex min-h-9 items-center gap-1 rounded-full bg-apply-soft px-3 text-sm text-ink">
-                              {t.title} tools <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {r.url && (
-                    <a
-                      href={r.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-learn underline-offset-2 hover:underline"
-                    >
-                      Visit source <ExternalLink className="size-3.5" aria-hidden="true" />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
-                </article>
-              </li>
-            )
-          })}
-        </ul>
+      <PageHeader title="References" meta={`${sorted.length} sources`} />
+      <div className="mb-4">
+        <label htmlFor="ev-filter" className="sr-only">
+          Filter by module
+        </label>
+        <select
+          id="ev-filter"
+          value={moduleFilter}
+          onChange={(e) => setModuleFilter(e.target.value)}
+          className="min-h-11 w-full max-w-xs rounded-xl border border-line bg-surface-raised px-3 text-sm text-ink"
+        >
+          <option value="all">All modules</option>
+          {modules.map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.number}. {m.short}
+            </option>
+          ))}
+        </select>
       </div>
+      <div className="@container">
+        <div className="grid gap-4 @min-[720px]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @min-[720px]:items-start">
+          <ul className="divide-y divide-line overflow-hidden rounded-(--radius-card) border border-line bg-surface-raised">
+            {sorted.map((r) => {
+              const open = selected === r.id
+              return (
+                <li key={r.id}>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setSelected(open ? null : r.id)}
+                    className={`flex w-full items-start gap-3 p-4 text-left transition-colors hover:bg-surface-muted ${open ? 'bg-surface-muted' : ''}`}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium text-ink">{r.title}</span>
+                      <span className="tabular block text-sm text-ink-muted">
+                        {r.authors[0].split(',')[0]} · {r.year}
+                      </span>
+                    </span>
+                    <ChevronDown className={`mt-1 size-4 shrink-0 text-ink-muted transition-transform @min-[720px]:-rotate-90 ${open ? 'rotate-180 @min-[720px]:rotate-0' : ''}`} aria-hidden="true" />
+                  </button>
+                  {open && (
+                    <div className="px-4 pb-4 @min-[720px]:hidden">
+                      <Detail r={r} />
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+          <aside aria-label="Selected reference" className="hidden rounded-(--radius-card) border border-line bg-surface-raised p-5 @min-[720px]:sticky @min-[720px]:top-24 @min-[720px]:block">
+            {current ? (
+              <>
+                <h2 className="mb-3 text-lg font-semibold text-ink">{current.title}</h2>
+                <Detail r={current} />
+              </>
+            ) : (
+              <p className="text-sm text-ink-muted">Select a source to see details.</p>
+            )}
+          </aside>
+        </div>
+      </div>
+      <p className="mt-4 text-xs text-ink-muted">Summaries describe how the lecture uses each source. Drafts awaiting faculty review.</p>
     </>
   )
 }

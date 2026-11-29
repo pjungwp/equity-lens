@@ -5,7 +5,7 @@ import { useApp } from '../../app/AppProvider'
 import { Markdown } from '../../components/shared/Markdown'
 import { DraftBadge } from '../../components/shared/Notice'
 import { ReferenceList } from '../../components/shared/ReferenceList'
-import { getLecture, lectures, toolAreas } from '../../content'
+import { getLecture, lectures, modules, toolAreas } from '../../content'
 import { demos } from './demos'
 
 const btn =
@@ -41,27 +41,27 @@ export default function LecturePlayer() {
     if (!completed) updateProgress((p) => ({ ...p, completedModules: [...p.completedModules, lecture.id] }))
   }
 
-  return (
-    <article aria-labelledby="screen-title" className="mx-auto max-w-3xl">
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm">
-        <Link to="/learn" className="text-ink-muted underline underline-offset-2 hover:text-ink">
-          Learn
-        </Link>
-        <span className="text-ink-muted"> / </span>
-        <span className="text-ink">
-          Module {moduleNumber}: {lecture.title}
-        </span>
-      </nav>
+  const short = modules.find((m) => m.id === lecture.id)?.short ?? lecture.title
+  const aside = screen.keyTakeaway || screen.pauseAndReflect || screen.referenceIds.length > 0
 
-      <div className="mb-8">
-        <div className="flex items-center justify-between gap-3 text-xs text-ink-muted">
-          <span className="tabular">
-            Screen {index + 1} of {total}
+  return (
+    <article aria-labelledby="screen-title" className="@container">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <nav aria-label="Breadcrumb">
+          <Link to="/learn" className="text-ink-muted underline underline-offset-2 hover:text-ink">
+            Learn
+          </Link>
+          <span className="text-ink-muted"> / </span>
+          <span className="text-ink">
+            {moduleNumber}. {short}
           </span>
-          <DraftBadge status={lecture.reviewStatus} />
-        </div>
+        </nav>
+        <DraftBadge status={lecture.reviewStatus} />
+      </div>
+
+      <div className="mb-6 flex items-center gap-3">
         <div
-          className="mt-2 flex gap-1.5"
+          className="flex flex-1 gap-1"
           role="progressbar"
           aria-label="Module progress"
           aria-valuemin={1}
@@ -69,80 +69,66 @@ export default function LecturePlayer() {
           aria-valuenow={index + 1}
         >
           {lecture.screens.map((s, i) => (
-            <span
-              key={s.id}
-              className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= index ? 'bg-learn' : 'bg-line'}`}
-            />
+            <span key={s.id} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= index ? 'bg-learn' : 'bg-line'}`} />
           ))}
         </div>
+        <span className="tabular text-xs text-ink-muted">
+          {index + 1} / {total}
+        </span>
       </div>
 
-      <div key={screen.id} className="animate-rise">
-        {index === 0 && (
-          <header className="mb-8 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-end">
-            <span className="tabular font-serif text-7xl leading-none text-assess sm:text-8xl" aria-hidden="true">
-              {String(moduleNumber).padStart(2, '0')}
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">Module {moduleNumber}</p>
-              <p className="font-serif text-2xl text-ink">{lecture.title}</p>
-              <p className="mt-1 text-ink-muted">{lecture.description}</p>
+      <div key={screen.id} className={`grid animate-fade gap-6 ${aside ? '@min-[820px]:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]' : ''}`}>
+        <div className="min-w-0 max-w-[70ch]">
+          <h1 id="screen-title" className="prose-serif text-2xl leading-tight font-semibold text-ink min-[600px]:text-3xl">
+            {screen.title}
+          </h1>
+          {index === 0 && (
+            <details className="mt-3 rounded-(--radius-card) bg-learn-soft px-4 py-2 text-sm">
+              <summary className="min-h-9 cursor-pointer content-center font-semibold text-learn">Objectives</summary>
+              <ul className="mt-1 mb-2 list-disc space-y-1 pl-5 text-ink">
+                {lecture.learningObjectives.map((o) => (
+                  <li key={o}>{o}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <Markdown source={screen.contentMarkdown} className="mt-4 text-[1.05rem] leading-relaxed text-ink" />
+          {Demo && (
+            <div className="mt-6">
+              <Demo />
             </div>
-          </header>
-        )}
+          )}
+        </div>
 
-        {index === 0 && (
-          <div className="mb-8 rounded-(--radius-card) bg-learn-soft p-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-learn">Learning objectives</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-ink">
-              {lecture.learningObjectives.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <h1 id="screen-title" className="text-3xl leading-tight text-ink sm:text-4xl">
-          {screen.title}
-        </h1>
-        <Markdown source={screen.contentMarkdown} className="mt-5 text-lg leading-relaxed text-ink" />
-
-        {Demo && (
-          <div className="mt-8">
-            <Demo />
-          </div>
-        )}
-
-        {screen.pauseAndReflect && (
-          <aside className="mt-8 rounded-(--radius-card) border-l-4 border-assess bg-assess-soft p-5" aria-label="Pause and reflect">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-assess">
-              <PauseCircle className="size-4" aria-hidden="true" /> Pause and reflect
-            </p>
-            <p className="mt-2 font-serif text-xl leading-snug text-ink">{screen.pauseAndReflect}</p>
-            <p className="mt-2 text-sm text-ink-muted">Take a moment before you continue. Nothing you think here is recorded.</p>
+        {aside && (
+          <aside className="min-w-0 space-y-4 @min-[820px]:sticky @min-[820px]:top-24 @min-[820px]:self-start" aria-label="Key points">
+            {screen.keyTakeaway && (
+              <figure className="rounded-(--radius-card) border-l-4 border-learn bg-surface-raised p-4" aria-label="Key takeaway">
+                <p className="text-xs font-semibold uppercase tracking-wider text-learn">Key takeaway</p>
+                <blockquote className="prose-serif mt-1.5 text-lg leading-snug text-ink">{screen.keyTakeaway}</blockquote>
+              </figure>
+            )}
+            {screen.pauseAndReflect && (
+              <div className="rounded-(--radius-card) border-l-4 border-highlight bg-apply-soft/50 p-4" aria-label="Pause and reflect" role="note">
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-apply">
+                  <PauseCircle className="size-4" aria-hidden="true" /> Pause and reflect
+                </p>
+                <p className="mt-1.5 text-ink">{screen.pauseAndReflect}</p>
+              </div>
+            )}
+            {screen.referenceIds.length > 0 && <ReferenceList ids={screen.referenceIds} />}
           </aside>
         )}
-
-        {screen.keyTakeaway && (
-          <figure className="mt-8 border-y border-line py-6" aria-label="Key takeaway">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-learn">Key takeaway</p>
-            <blockquote className="mt-2 font-serif text-2xl leading-snug text-ink italic">{screen.keyTakeaway}</blockquote>
-          </figure>
-        )}
-      </div>
-
-      <div className="mt-6">
-        <ReferenceList ids={screen.referenceIds} />
       </div>
 
       {isLast && (
-        <section className="mt-8 rounded-(--radius-card) border border-line bg-surface shadow-soft p-5" aria-labelledby="finish-title">
+        <section className="mt-8 rounded-(--radius-card) border border-line bg-surface-raised p-5" aria-labelledby="finish-title">
           <h2 id="finish-title" className="font-semibold text-ink">
-            {completed ? 'Module completed' : 'Finish this module'}
+            {completed ? 'Module completed' : 'Finish module'}
           </h2>
           {!completed ? (
-            <button type="button" onClick={complete} className={`${btn} mt-3 bg-learn text-on-accent`}>
-              <CheckCircle2 className="size-4" aria-hidden="true" /> Mark module complete
+            <button type="button" onClick={complete} className={`${btn} mt-3 bg-primary text-on-accent`}>
+              <CheckCircle2 className="size-4" aria-hidden="true" /> Mark complete
             </button>
           ) : (
             <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-learn">
@@ -150,40 +136,32 @@ export default function LecturePlayer() {
             </p>
           )}
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link to={`/assess/quiz/${lecture.id}`} className={`${btn} border border-line bg-surface-raised text-ink hover:border-ink-muted`}>
-              Take the knowledge check
+            <Link to={`/assess/quiz/${lecture.id}`} className={`${btn} border border-line bg-surface-raised text-ink hover:border-assess`}>
+              Take quiz
             </Link>
             {lecture.relatedToolIds.map((tid) => {
               const area = toolAreas.find((a) => a.id === tid)
               return area ? (
-                <Link key={tid} to={`/apply/${tid}`} className={`${btn} border border-line bg-surface-raised text-ink hover:border-ink-muted`}>
+                <Link key={tid} to={`/apply/${tid}`} className={`${btn} border border-line bg-surface-raised text-ink hover:border-apply`}>
                   Try {area.title}
                 </Link>
               ) : null
             })}
             {nextModule && (
-              <Link
-                to={`/learn/${nextModule.id}/${nextModule.screens[0].id}`}
-                className={`${btn} border border-line bg-surface-raised text-ink hover:border-ink-muted`}
-              >
-                Next: {nextModule.title}
+              <Link to={`/learn/${nextModule.id}/${nextModule.screens[0].id}`} className={`${btn} border border-line bg-surface-raised text-ink hover:border-learn`}>
+                Next module
               </Link>
             )}
           </div>
         </section>
       )}
 
-      <nav aria-label="Screen navigation" className="mt-8 flex justify-between gap-3 border-t border-line pt-5">
-        <button
-          type="button"
-          onClick={() => go(index - 1)}
-          disabled={index === 0}
-          className={`${btn} border border-line bg-surface-raised text-ink hover:border-ink-muted`}
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" /> Back
+      <nav aria-label="Screen navigation" className="mt-8 flex justify-between gap-3 border-t border-line pt-4">
+        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} className={`${btn} border border-line bg-surface-raised text-ink hover:border-ink-muted`}>
+          <ArrowLeft className="size-4" aria-hidden="true" /> Previous
         </button>
         {!isLast && (
-          <button type="button" onClick={() => go(index + 1)} className={`${btn} bg-learn text-on-accent`}>
+          <button type="button" onClick={() => go(index + 1)} className={`${btn} bg-primary text-on-accent`}>
             Next <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         )}

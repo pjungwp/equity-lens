@@ -101,7 +101,6 @@ export function PlainLanguageChecker() {
             </div>
           )}
           <AiPromptPanel
-            label="Create prompt for a plain-language rewrite"
             description="Word swaps can break grammar. An AI rewrite can restructure sentences; check that every instruction is preserved."
             build={() => {
               const t = promptTemplates.find((x) => x.id === 'plain-language')!

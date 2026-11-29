@@ -11,12 +11,17 @@ export function PromptBuilderTool({ templates, initialValues }: { templates: Pro
   const prompt = useMemo(() => buildPrompt(template, values), [template, values])
 
   return (
-    <div className="space-y-5">
+    <div className="@container">
+     <div className="grid gap-6 @min-[760px]:grid-cols-2 @min-[760px]:items-start">
+     <div className="min-w-0 space-y-5">
       <SourceBadge kind="rule" />
-      <p className="text-sm text-ink-muted">
-        Builds a structured prompt using the PROVE framework (Purpose, Role, Output, Verification, Evidence) plus standard
-        safeguards. Copy it into the AI platform of your choice. Equity Lens does not send it anywhere.
-      </p>
+      <details className="text-sm text-ink-muted">
+        <summary className="cursor-pointer font-medium text-ink">About PROVE</summary>
+        <p className="mt-1">
+          Purpose, Role, Output, Verification, Evidence, plus standard safeguards. Copy the prompt into the AI tool of your
+          choice. Equity Lens does not send it anywhere.
+        </p>
+      </details>
       {templates.length > 1 && (
         <Field label="Template">
           <select
@@ -37,10 +42,10 @@ export function PromptBuilderTool({ templates, initialValues }: { templates: Pro
         </Field>
       )}
       <p className="text-sm text-ink">{template.description}</p>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 @min-[480px]:grid-cols-2 @min-[760px]:grid-cols-1 @min-[1100px]:grid-cols-2">
         {template.fields.map((f) =>
           f.type === 'textarea' ? (
-            <div key={f.id} className="md:col-span-2">
+            <div key={f.id} className="@min-[480px]:col-span-2 @min-[760px]:col-span-1 @min-[1100px]:col-span-2">
               <TextArea
                 label={f.label}
                 value={values[f.id] ?? ''}
@@ -70,6 +75,8 @@ export function PromptBuilderTool({ templates, initialValues }: { templates: Pro
         )}
       </div>
       {template.inputFieldId && <PrivacyReminder />}
+     </div>
+     <div className="min-w-0 space-y-4 @min-[760px]:sticky @min-[760px]:top-24">
       <div>
         <h3 className="text-sm font-semibold text-ink">Your prompt</h3>
         <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-surface-muted p-4 text-sm text-ink">
@@ -84,6 +91,8 @@ export function PromptBuilderTool({ templates, initialValues }: { templates: Pro
         When you paste this prompt into an external AI service, the text leaves Equity Lens and is handled under that
         service’s policies. Review every response before using it.
       </p>
+     </div>
+     </div>
     </div>
   )
 }

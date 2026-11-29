@@ -35,13 +35,13 @@ describe('lecture player', () => {
     expect(router.state.location.pathname).toBe('/learn/understand-ai-bias/data-driven-bias')
     const saved = JSON.parse(localStorage.getItem('equity-lens:progress')!)
     expect(saved.data.lastVisitedScreen['understand-ai-bias']).toBe('data-driven-bias')
-    await userEvent.click(screen.getByRole('button', { name: /Back/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Previous/ }))
     expect(screen.getByRole('heading', { level: 1, name: 'Why AI bias matters in healthcare' })).toBeInTheDocument()
   })
 
   it('marks a module complete on the last screen', async () => {
     await renderAt('/learn/take-action/summary')
-    await userEvent.click(await screen.findByRole('button', { name: /Mark module complete/ }))
+    await userEvent.click(await screen.findByRole('button', { name: /Mark complete/ }))
     expect(screen.getByText('Module completed')).toBeInTheDocument()
     const saved = JSON.parse(localStorage.getItem('equity-lens:progress')!)
     expect(saved.data.completedModules).toContain('take-action')
@@ -53,6 +53,7 @@ describe('lecture player', () => {
       JSON.stringify({ v: 1, data: { completedModules: [], lastVisitedScreen: { 'recognize-harm': 'pulse-oximetry' }, assessmentAttempts: [], bookmarkedQuestions: [], bookmarkedReferences: [] } }),
     )
     await renderAt('/learn')
-    expect(await screen.findByRole('link', { name: /Resume at screen 2/ })).toHaveAttribute('href', '/learn/recognize-harm/pulse-oximetry')
+    expect(await screen.findByLabelText('In progress, screen 2')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Recognize Harm/ })).toHaveAttribute('href', '/learn/recognize-harm/pulse-oximetry')
   })
 })

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const pages = ['/', '/learn', '/learn/understand-ai-bias', '/assess', '/assess/quiz/recognize-harm', '/apply', '/apply/bias-lab', '/apply/governance', '/evidence', '/about', '/settings']
+const pages = ['/', '/learn', '/learn/understand-ai-bias', '/assess', '/assess/quiz/recognize-harm', '/apply', '/apply/question', '/apply/governance', '/article', '/evidence', '/about', '/settings']
 
 for (const path of pages) {
   test(`${path} renders with no serious accessibility violations`, async ({ page }) => {
@@ -13,9 +13,9 @@ for (const path of pages) {
   })
 }
 
-test('dark theme has no contrast violations on the home page and Bias Lab', async ({ page }) => {
+test('dark theme has no contrast violations on key pages', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
-  for (const path of ['/', '/apply/bias-lab']) {
+  for (const path of ['/', '/learn/understand-ai-bias', '/apply/question']) {
     await page.goto(path)
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
     const results = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze()
@@ -25,7 +25,7 @@ test('dark theme has no contrast violations on the home page and Bias Lab', asyn
 
 test('shows the version in the header', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText(/^v\d+\.\d+\.\d+$/).filter({ visible: true })).toHaveCount(1)
+  await expect(page.getByRole('banner').getByText(/v\d+\.\d+\.\d+/)).toBeVisible()
 })
 
 test('offers a reload when a newer build is deployed', async ({ page }) => {
@@ -58,8 +58,8 @@ test('AI prompt button creates a copyable prompt and the app makes no AI calls',
     if (u.hostname !== 'localhost') external.push(u.hostname)
   })
   await page.goto('/apply/reflect/reflection')
-  await page.getByRole('button', { name: /^Create prompt/ }).first().click()
-  await expect(page.getByRole('textbox', { name: /Copy this into/ })).toHaveValue(/.{50,}/)
+  await page.getByRole('button', { name: 'Copy prompt' }).first().click()
+  await expect(page.getByRole('textbox', { name: /^Prompt/ })).toHaveValue(/.{50,}/)
   expect(external).toEqual([])
 })
 
@@ -69,7 +69,7 @@ test('share dialog shows a locally generated QR code and makes no external reque
     if (new URL(r.url()).hostname !== 'localhost') external.push(r.url())
   })
   await page.goto('/')
-  await page.locator('button:visible', { hasText: /^Share$/ }).or(page.getByRole('button', { name: 'Share (QR code)' })).first().click()
+  await page.getByRole('button', { name: 'Share' }).click()
   const dialog = page.getByRole('dialog', { name: 'Share Equity Lens' })
   await expect(dialog.getByRole('img', { name: /QR code for http:\/\/localhost:4174\// })).toBeVisible()
   const download = page.waitForEvent('download')
@@ -84,7 +84,7 @@ test('share dialog shows a locally generated QR code and makes no external reque
 
 test('download button offers to install the app', async ({ page }) => {
   await page.goto('/')
-  await page.locator('button:visible', { hasText: /^Download app$/ }).or(page.getByRole('button', { name: 'Download the app' })).first().click()
+  await page.getByRole('button', { name: 'Download' }).click()
   await expect(page.getByRole('dialog', { name: 'Download the app' })).toBeVisible()
 })
 
@@ -93,4 +93,56 @@ test('manifest is installable: PNG icons at 192 and 512', async ({ request }) =>
   const sizes = m.icons.map((i: { sizes: string }) => i.sizes)
   expect(sizes).toEqual(expect.arrayContaining(['192x192', '512x512']))
   for (const i of m.icons) expect((await request.get(i.src)).ok()).toBe(true)
+})
+
+const widths = [320, 360, 390, 412, 600, 720, 768, 900, 1024, 1280, 1920]
+const auditPages = ['/', '/learn', '/learn/recognize-harm/pulse-oximetry', '/assess', '/assess/quiz/comprehensive', '/apply', '/apply/question', '/apply/reflect/prompt-builder', '/apply/teach/narrative-auditor', '/apply/governance/subgroup-guide', '/evidence', '/about', '/settings']
+
+test.describe('responsive layout', () => {
+  test.skip(({ isMobile }) => isMobile, 'viewport widths are set explicitly')
+  for (const width of widths) {
+    test(`no horizontal overflow at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      const overflowing: string[] = []
+      for (const path of auditPages) {
+        await page.goto(path)
+        await page.locator('main h1, main legend').first().waitFor()
+        const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+        if (over > 0) overflowing.push(`${path} (+${over}px)`)
+      }
+      expect(overflowing).toEqual([])
+    })
+  }
+
+  test('header keeps title, Download, Share and More visible at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 })
+    await page.goto('/')
+    const header = page.getByRole('banner')
+    for (const name of ['Download', 'Share', 'More']) await expect(header.getByRole('button', { name })).toBeVisible()
+    await expect(header.getByText('Equity Lens', { exact: true })).toBeVisible()
+    await header.getByRole('button', { name: 'More' }).click()
+    await expect(page.getByRole('group', { name: 'Text size' })).toBeVisible()
+  })
+
+  test('folding or unfolding keeps typed text, selected answers and lecture position', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 780 })
+    await page.goto('/apply/question/language-auditor')
+    await page.getByRole('textbox', { name: 'Text to review' }).fill('She is quiet and pleasant.')
+    await page.setViewportSize({ width: 884, height: 1000 })
+    await expect(page.getByRole('textbox', { name: 'Text to review' })).toHaveValue('She is quiet and pleasant.')
+    await expect(page.getByText(/Potential review points/)).toBeVisible()
+
+    await page.goto('/assess/quiz/take-action')
+    await page.getByRole('radio').nth(1).check()
+    await page.setViewportSize({ width: 360, height: 780 })
+    await expect(page.getByRole('radio').nth(1)).toBeChecked()
+    await page.getByRole('button', { name: 'Submit answer' }).click()
+    await page.setViewportSize({ width: 884, height: 1000 })
+    await expect(page.getByRole('heading', { name: 'Explanation' })).toBeVisible()
+
+    await page.goto('/learn/recognize-harm/pulse-oximetry')
+    await page.setViewportSize({ width: 360, height: 780 })
+    await expect(page).toHaveURL(/pulse-oximetry/)
+    await expect(page.getByRole('progressbar', { name: 'Module progress' })).toHaveAttribute('aria-valuenow', '2')
+  })
 })
