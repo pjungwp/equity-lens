@@ -2,7 +2,7 @@ import { Info } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { InDevelopment } from '../../components/shared/Notice'
 import { toolAreas } from '../../content'
-import { toolIcons } from '../../content/stageStyles'
+import { areaTone, toolIcons } from '../../content/stageStyles'
 import { toolRegistry } from './registry'
 
 /** Opens the area's first tool immediately; other tools are one tap away. */
@@ -14,6 +14,7 @@ export default function AreaPage() {
   const tool = tools.find((t) => t.id === toolId) ?? tools[0]
   if (toolId && !tools.some((t) => t.id === toolId) && tools.length) return <Navigate to={`/apply/${area.id}`} replace />
   const Icon = toolIcons[area.id]
+  const tone = areaTone[area.id]
 
   return (
     <div className="@container">
@@ -37,7 +38,7 @@ export default function AreaPage() {
                       to={`/apply/${area.id}/${t.id}`}
                       aria-current={active ? 'page' : undefined}
                       className={`flex min-h-11 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors ${
-                        active ? 'bg-apply text-on-accent' : 'border border-line bg-surface-raised text-ink-muted hover:text-ink'
+                        active ? `${tone.solid} text-on-accent` : 'border border-line bg-surface-raised text-ink-muted hover:text-ink'
                       }`}
                     >
                       {t.title}
@@ -48,7 +49,7 @@ export default function AreaPage() {
             </ul>
           </nav>
           <header className="mb-4 flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-apply-soft text-apply">
+            <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${tone.soft} ${tone.text}`}>
               <Icon className="size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">

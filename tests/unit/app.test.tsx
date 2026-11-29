@@ -11,7 +11,7 @@ describe('app shell', () => {
     await renderAt('/')
     expect(screen.getByRole('heading', { level: 1, name: /Equity Lens/ })).toBeInTheDocument()
     expect(screen.getByRole('progressbar', { name: 'Modules completed' })).toHaveAttribute('aria-valuenow', '0')
-    expect(screen.getAllByText(new RegExp(`v${pkg.version.replace(/\./g, '\\.')}`)).length).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: /Learn.*0 \/ 5 modules/ })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /Question/ })[0]).toHaveAttribute('href', '/apply/question')
   })
 
@@ -27,6 +27,11 @@ describe('app shell', () => {
   ])('renders %s', async (path, heading) => {
     await renderAt(path)
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument()
+  })
+
+  it('shows the version on the About page and in the More menu', async () => {
+    await renderAt('/about')
+    expect(screen.getByText(new RegExp(`Version ${pkg.version.replace(/\./g, '\\.')}`))).toBeInTheDocument()
   })
 
   it('saves theme and text size, and applies them to the page', async () => {

@@ -109,7 +109,7 @@ export const toolAreas: ToolArea[] = [
   {
     id: 'reflect',
     title: 'Reflect',
-    tagline: 'Examine assumptions',
+    tagline: 'Challenge assumptions',
     tools: ['Clinical reflection tool', 'Fact versus assumption', 'Counterfactual prompt builder'],
     phase: 4,
   },
@@ -140,7 +140,7 @@ export const toolAreas: ToolArea[] = [
   {
     id: 'governance',
     title: 'Governance',
-    tagline: 'Evaluate AI tools',
+    tagline: 'Evaluate AI',
     tools: ['AI adoption checklist', 'Vendor evaluation questions', 'Subgroup evaluation guide', 'Monitoring checklist', 'Personal action planner', 'Organizations and resources'],
     phase: 5,
   },

@@ -13,7 +13,7 @@ Learn to recognize bias. Assess your understanding. Apply strategies that promot
 
 ## Status
 
-Version 0.11.0: all build phases are implemented; the interface was simplified in 0.11.0 and the Bias Lab removed at the author's request. Content is marked draft until faculty review; version 1.0.0 follows that review.
+Version 0.12.0: all build phases are implemented; the interface was simplified in 0.11.0 and refined in 0.12.0, and the Bias Lab removed at the author's request. Content is marked draft until faculty review; version 1.0.0 follows that review.
 
 | Phase | Scope | Status |
 | --- | --- | --- |

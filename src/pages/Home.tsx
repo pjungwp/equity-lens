@@ -1,42 +1,69 @@
-import { BookOpen, ChevronRight, ClipboardCheck, Wrench } from 'lucide-react'
+import { BookOpen, ChevronRight, ClipboardCheck, Wrench, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../app/AppProvider'
 import { modules, toolAreas } from '../content/curriculum'
-import { toolIcons } from '../content/stageStyles'
+import { areaTone, pillarIds, toolIcons } from '../content/stageStyles'
 
-const sections = [
-  { to: '/learn', title: 'Learn', detail: '5 mini-lectures', icon: BookOpen, tone: 'bg-learn', soft: 'bg-learn-soft text-learn' },
-  { to: '/assess', title: 'Assess', detail: 'Test your knowledge', icon: ClipboardCheck, tone: 'bg-assess', soft: 'bg-assess-soft text-assess' },
-  { to: '/apply', title: 'Apply', detail: 'Practical equity tools', icon: Wrench, tone: 'bg-apply', soft: 'bg-apply-soft text-apply' },
+type Section = { to: string; title: string; detail: string; icon: LucideIcon; bg: string }
+const sections: Section[] = [
+  { to: '/learn', title: 'Learn', detail: 'Explore AI bias', icon: BookOpen, bg: 'bg-learn' },
+  { to: '/assess', title: 'Assess', detail: 'Test yourself', icon: ClipboardCheck, bg: 'bg-assess' },
+  { to: '/apply', title: 'Apply', detail: 'Put it into practice', icon: Wrench, bg: 'bg-apply' },
 ]
+
+const press = 'transition duration-150 hover:brightness-[1.06] active:scale-[0.985]'
 
 export default function Home() {
   const { progress } = useApp()
   const done = progress.completedModules.filter((id) => modules.some((m) => m.id === id)).length
+  const pillars = pillarIds.map((id) => toolAreas.find((a) => a.id === id)!)
+  const governance = toolAreas.find((a) => a.id === 'governance')!
+  const GovIcon = toolIcons.governance
 
   return (
-    <div className="@container space-y-6">
-      <h1 className="sr-only">Equity Lens: AI and health equity</h1>
+    <div className="@container space-y-7">
+      <h1 className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+        <span className="sr-only">Equity Lens: </span>Learn. Question. Make a difference.
+      </h1>
 
       <nav aria-label="Sections">
-        <ul className="grid gap-3 @min-[600px]:grid-cols-3">
+        <ul className="grid gap-3 @min-[620px]:grid-cols-3">
           {sections.map((s) => {
             const Icon = s.icon
+            const isLearn = s.to === '/learn'
             return (
               <li key={s.to}>
                 <Link
                   to={s.to}
-                  className="group relative flex min-h-20 items-center gap-4 overflow-hidden rounded-(--radius-card) border border-line bg-surface-raised p-4 shadow-soft transition-colors hover:border-ink-muted @min-[600px]:min-h-36 @min-[600px]:flex-col @min-[600px]:items-start @min-[600px]:justify-between"
+                  className={`relative flex h-full items-center gap-4 overflow-hidden rounded-2xl p-4 text-on-accent shadow-soft ${s.bg} ${press} @min-[620px]:min-h-44 @min-[620px]:flex-col @min-[620px]:items-start @min-[620px]:p-5`}
                 >
-                  <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1 ${s.tone} @min-[600px]:inset-x-0 @min-[600px]:top-0 @min-[600px]:bottom-auto @min-[600px]:h-1 @min-[600px]:w-auto`} />
-                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${s.soft}`}>
-                    <Icon className="size-5" aria-hidden="true" />
+                  {/* Soft circle shape for depth; decorative. */}
+                  <span aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-white/10" />
+                  <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-white/15 @min-[620px]:size-14">
+                    <Icon className="size-6 @min-[620px]:size-7" aria-hidden="true" />
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-lg font-bold text-ink">{s.title}</span>
-                    <span className="block text-sm text-ink-muted">{s.detail}</span>
+                  <span className="relative min-w-0 flex-1 @min-[620px]:mt-auto @min-[620px]:w-full">
+                    <span className="block text-xl font-extrabold tracking-tight @min-[620px]:text-2xl">{s.title}</span>
+                    <span className="block text-sm opacity-90">{s.detail}</span>
+                    {isLearn && (
+                      <span className="mt-2 flex items-center gap-2">
+                        <span
+                          className="h-1.5 flex-1 rounded-full bg-white/25"
+                          role="progressbar"
+                          aria-label="Modules completed"
+                          aria-valuemin={0}
+                          aria-valuemax={modules.length}
+                          aria-valuenow={done}
+                        >
+                          <span className="block h-1.5 rounded-full bg-highlight" style={{ width: `${(done / modules.length) * 100}%` }} />
+                        </span>
+                        <span className="tabular text-xs font-semibold">
+                          {done} / {modules.length} modules
+                        </span>
+                      </span>
+                    )}
                   </span>
-                  <ChevronRight className="size-5 text-ink-muted @min-[600px]:hidden" aria-hidden="true" />
+                  <ChevronRight className="relative size-5 shrink-0 opacity-80 @min-[620px]:hidden" aria-hidden="true" />
                 </Link>
               </li>
             )
@@ -44,39 +71,25 @@ export default function Home() {
         </ul>
       </nav>
 
-      <Link to="/learn" className="flex items-center gap-3 rounded-(--radius-card) border border-line bg-surface-raised px-4 py-3 hover:border-ink-muted">
-        <span className="text-sm font-semibold text-ink">Your progress</span>
-        <span
-          className="h-2 flex-1 rounded-full bg-surface-muted"
-          role="progressbar"
-          aria-label="Modules completed"
-          aria-valuemin={0}
-          aria-valuemax={modules.length}
-          aria-valuenow={done}
-        >
-          <span className="block h-2 rounded-full bg-learn" style={{ width: `${(done / modules.length) * 100}%` }} />
-        </span>
-        <span className="tabular text-sm text-ink-muted">
-          {done} / {modules.length} modules
-        </span>
-      </Link>
-
-      <section aria-labelledby="tools-title">
-        <h2 id="tools-title" className="mb-3 text-sm font-semibold uppercase tracking-wider text-ink-muted">
-          Quick tools
-        </h2>
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(140px,100%),1fr))] gap-3">
-          {toolAreas.map((area) => {
+      <section aria-labelledby="pillars-title">
+        <div className="mb-3 flex items-baseline justify-between gap-3">
+          <h2 id="pillars-title" className="text-lg font-bold text-ink">
+            Four pillars
+          </h2>
+          <span className="text-sm text-ink-muted">Your equity toolkit</span>
+        </div>
+        <ul className="grid grid-cols-2 gap-3 @min-[760px]:grid-cols-4">
+          {pillars.map((area) => {
             const Icon = toolIcons[area.id]
+            const t = areaTone[area.id]
             return (
               <li key={area.id}>
-                <Link
-                  to={`/apply/${area.id}`}
-                  className="flex h-full min-h-24 flex-col gap-2 rounded-(--radius-card) border border-line bg-surface-raised p-4 transition-colors hover:border-apply"
-                >
-                  <Icon className="size-5 text-apply" aria-hidden="true" />
-                  <span className="font-semibold text-ink">{area.title}</span>
-                  <span className="text-sm text-ink-muted">{area.tagline}</span>
+                <Link to={`/apply/${area.id}`} className={`flex h-full min-h-28 flex-col gap-2 rounded-2xl p-4 ${t.soft} ${press}`}>
+                  <span className={`grid size-11 place-items-center rounded-xl bg-surface-raised ${t.text}`}>
+                    <Icon className="size-6" aria-hidden="true" />
+                  </span>
+                  <span className={`text-base font-bold ${t.text}`}>{area.title}</span>
+                  <span className="-mt-1.5 text-sm text-ink">{area.tagline}</span>
                 </Link>
               </li>
             )
@@ -84,13 +97,32 @@ export default function Home() {
         </ul>
       </section>
 
-      <nav aria-label="More" className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      <section aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title" className="mb-3 text-sm font-bold tracking-wider text-ink-muted uppercase">
+          Additional tools
+        </h2>
+        <Link
+          to="/apply/governance"
+          className={`flex items-center gap-3 rounded-2xl border border-line bg-surface-raised p-3 pr-4 @min-[620px]:max-w-md ${press}`}
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-ink">
+            <GovIcon className="size-5" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold text-ink">{governance.title}</span>
+            <span className="block text-sm text-ink-muted">{governance.tagline}</span>
+          </span>
+          <ChevronRight className="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
+        </Link>
+      </section>
+
+      <nav aria-label="More" className="flex flex-wrap gap-x-5 border-t border-line pt-2 text-sm">
         {[
           ['/evidence', 'References'],
           ['/article', 'Article'],
           ['/about', 'About'],
         ].map(([to, label]) => (
-          <Link key={to} to={to} className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">
+          <Link key={to} to={to} className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline">
             {label}
           </Link>
         ))}

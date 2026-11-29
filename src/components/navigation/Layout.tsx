@@ -1,18 +1,11 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
-import { APP_VERSION } from '../../content/curriculum'
 import { HeaderControls } from './HeaderControls'
 import { LogoMark } from './Logo'
 import { primaryNav } from './navItems'
 import { UpdateBanner } from './UpdateBanner'
 
-const sectionTone: Record<string, string> = {
-  '/learn': 'bg-learn',
-  '/assess': 'bg-assess',
-  '/apply': 'bg-apply',
-}
-
-function Tabs({ className, mobile = false }: { className: string; mobile?: boolean }) {
+function Tabs({ className }: { className: string }) {
   return (
     <nav aria-label="Main" className={className}>
       {primaryNav.map((item) => {
@@ -22,21 +15,13 @@ function Tabs({ className, mobile = false }: { className: string; mobile?: boole
             key={item.to}
             to={item.to}
             className={({ isActive }) =>
-              `relative flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors ${
-                isActive ? 'bg-white/12 text-header-ink' : 'text-header-muted hover:bg-white/8 hover:text-header-ink'
+              `flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors active:scale-[0.98] ${
+                isActive ? 'bg-highlight text-forest shadow-soft' : 'text-header-muted hover:bg-white/10 hover:text-header-ink'
               }`
             }
           >
-            {({ isActive }) => (
-              <>
-                <Icon className="size-4" aria-hidden="true" />
-                {item.label}
-                {isActive && (
-                  <span aria-hidden="true" className={`absolute inset-x-3 ${mobile ? 'bottom-0' : '-bottom-[7px]'} h-0.5 rounded-full bg-highlight`} />
-                )}
-                <span aria-hidden="true" className={`size-1.5 rounded-full ${sectionTone[item.to]} opacity-80`} />
-              </>
-            )}
+            <Icon className="size-4" aria-hidden="true" />
+            {item.label}
           </NavLink>
         )
       })}
@@ -66,20 +51,18 @@ export function Layout() {
 
       {/* Universal MedEdLab header */}
       <header className="sticky top-0 z-30 bg-header pt-[env(safe-area-inset-top)] text-header-ink">
-        <div className="mx-auto flex h-14 w-full max-w-[1280px] items-center gap-1 pr-[max(var(--page-padding),env(safe-area-inset-right))] pl-[max(var(--page-padding),env(safe-area-inset-left))]">
+        <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-1 pr-[max(var(--page-padding),env(safe-area-inset-right))] pl-[max(var(--page-padding),env(safe-area-inset-left))]">
           <Link to="/" aria-label="Equity Lens home" className="flex min-w-0 items-center gap-2.5 rounded-lg py-1 pr-2">
-            <LogoMark className="size-8" />
+            <LogoMark className="size-9" />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[1.05rem] font-bold tracking-tight">Equity Lens</span>
-              <span className="block truncate text-[0.7rem] text-header-muted">
-                AI &amp; Health Equity <span className="tabular">· v{APP_VERSION}</span>
-              </span>
+              <span className="block truncate text-lg font-extrabold tracking-tight min-[600px]:text-xl">Equity Lens</span>
+              <span className="block truncate text-[0.72rem] font-medium text-header-muted">AI &amp; Health Equity</span>
             </span>
           </Link>
-          <Tabs className="ml-4 hidden gap-1 min-[600px]:flex" />
+          <Tabs className="ml-6 hidden gap-1.5 min-[600px]:flex" />
           <HeaderControls />
         </div>
-        <Tabs mobile className="grid grid-cols-3 gap-1 border-t border-white/10 px-2 pb-1 pt-1 min-[600px]:hidden" />
+        <Tabs className="grid grid-cols-3 gap-1 border-t border-white/10 px-2 py-1.5 min-[600px]:hidden" />
       </header>
 
       <UpdateBanner />
@@ -88,7 +71,7 @@ export function Layout() {
         id="main"
         ref={mainRef}
         tabIndex={-1}
-        className="mx-auto w-full max-w-[1280px] flex-1 pt-5 pr-[max(var(--page-padding),env(safe-area-inset-right))] pb-[max(2.5rem,env(safe-area-inset-bottom))] pl-[max(var(--page-padding),env(safe-area-inset-left))] outline-none min-[600px]:pt-7"
+        className="mx-auto w-full max-w-[1200px] flex-1 pt-5 pr-[max(var(--page-padding),env(safe-area-inset-right))] pb-[max(2.5rem,env(safe-area-inset-bottom))] pl-[max(var(--page-padding),env(safe-area-inset-left))] outline-none min-[600px]:pt-7"
       >
         <Outlet />
       </main>

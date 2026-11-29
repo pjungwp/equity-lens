@@ -23,9 +23,11 @@ test('dark theme has no contrast violations on key pages', async ({ page }) => {
   }
 })
 
-test('shows the version in the header', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.getByRole('banner').getByText(/v\d+\.\d+\.\d+/)).toBeVisible()
+test('shows the version in About and the More menu', async ({ page }) => {
+  await page.goto('/about')
+  await expect(page.getByText(/Version \d+\.\d+\.\d+/).first()).toBeVisible()
+  await page.getByRole('banner').getByRole('button', { name: 'More' }).click()
+  await expect(page.getByRole('banner').getByText(/Version \d+\.\d+\.\d+/)).toBeVisible()
 })
 
 test('offers a reload when a newer build is deployed', async ({ page }) => {

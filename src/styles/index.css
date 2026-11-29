@@ -47,6 +47,8 @@
   --color-learn-soft: var(--el-learn-soft);
   --color-assess-soft: var(--el-assess-soft);
   --color-apply-soft: var(--el-apply-soft);
+  --color-teach: var(--el-teach);
+  --color-teach-soft: var(--el-teach-soft);
   --color-warn-soft: var(--el-warn-soft);
   --color-warn-ink: var(--el-warn-ink);
 
@@ -71,28 +73,30 @@
 
 :root {
   --el-surface: #ffffff;
-  --el-surface-muted: #faf5ec;
+  --el-surface-muted: #f7f5ef;
   --el-surface-raised: #ffffff;
   --el-ink: #203d36;
   --el-ink-muted: #4d5f59;
-  --el-line: #e6ddcb;
+  --el-line: #e5e0d4;
   --el-brand: #163d37;
   --el-brand-soft: #e3efea;
   --el-primary: #24695a;
   --el-header: #163d37;
   --el-header-ink: #faf5ec;
   --el-header-muted: #c9d8cf;
-  --el-highlight: #ebd8a7;
+  --el-highlight: #dcc48b;
   --el-on-accent: #ffffff;
   --el-hero: #163d37;
   --el-hero-ink: #faf5ec;
   --el-hero-accent: #ebd8a7;
   --el-learn: #24695a;
-  --el-assess: #3e6283;
-  --el-apply: #a3503a;
-  --el-learn-soft: #e3efea;
-  --el-assess-soft: #e7eef5;
-  --el-apply-soft: #f6e5de;
+  --el-assess: #355b85;
+  --el-apply: #a34f35;
+  --el-teach: #73578d;
+  --el-learn-soft: #e3f0ea;
+  --el-assess-soft: #e8eef6;
+  --el-apply-soft: #f8e8e1;
+  --el-teach-soft: #efe9f5;
   --el-warn-soft: #fbf0d9;
   --el-warn-ink: #6b4a00;
   /* Illustration palette */
@@ -126,9 +130,11 @@
   --el-learn: #6cc2a8;
   --el-assess: #9db8d9;
   --el-apply: #e59a80;
+  --el-teach: #b9a4d6;
   --el-learn-soft: #173a32;
   --el-assess-soft: #1c2a38;
   --el-apply-soft: #3a231c;
+  --el-teach-soft: #2a2236;
   --el-warn-soft: #33290f;
   --el-warn-ink: #f2d48a;
   --el-ill-bg: #1e332e;

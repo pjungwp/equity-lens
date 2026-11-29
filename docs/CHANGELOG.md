@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+
+- Visual refinement: full-color Learn (jade), Assess (blue #355B85) and Apply (terracotta #A34F35) cards with larger icons; learning progress inside the Learn card.
+- Four Pillars section (Question, Reflect, Connect, Teach) in distinct pastel cards; Governance listed separately under Additional tools. Same pillar colors in the toolkit.
+- Teach violet (#73578D), gold accent (#DCC48B), ivory background (#F7F5EF).
+- Larger header title, gold active tab; version moved to About and the More menu.
+- Content centered at 1200px; press and hover states.
+
 ## 0.11.0
 
 - Simplified, MedEdLab-style shell: one universal header (Equity Lens, AI & Health Equity, version; Learn, Assess, Apply; Download, Share, Text size, More). Sidebar and bottom bar removed. References, Article, About, Privacy and Settings live under More.
