@@ -95,7 +95,7 @@ function Quiz({ mode }: { mode: Mode }) {
           ? { to: `/learn/${nextLec.id}/${nextLec.screens[0].id}`, label: `Continue to Module ${modIdx + 2}`, tone: 'bg-learn' }
           : { to: '/assess/quiz/comprehensive', label: 'Take the full Knowledge Check', tone: 'bg-assess' }
         : mode.kind === 'comprehensive'
-          ? { to: '/apply', label: 'Explore practical tools', tone: 'bg-apply' }
+          ? { to: '/#apply', label: 'Explore practical tools', tone: 'bg-apply' }
           : null
     const answered = answers.filter((a) => a != null).length
     const byObjective = modules

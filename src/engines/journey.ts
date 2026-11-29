@@ -46,6 +46,6 @@ export function nextStep(
   if (!assessDone)
     return { ...base, stage: 'assess', label: 'Test Your Knowledge', detail: 'Knowledge Check: 10 questions across all modules', to: '/assess/quiz/comprehensive', currentStep: 2 }
   if (!applyDone)
-    return { ...base, stage: 'apply', label: 'Explore Practical Tools', detail: 'Question, Reflect, Connect and Teach', to: '/apply', currentStep: 3 }
+    return { ...base, stage: 'apply', label: 'Explore Practical Tools', detail: 'Question, Reflect, Connect and Teach', to: '/#apply', currentStep: 3 }
   return { ...base, stage: 'review', label: 'Review & Explore', detail: 'Revisit any module or tool', to: '/learn', currentStep: 3 }
 }

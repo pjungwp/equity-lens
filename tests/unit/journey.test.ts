@@ -25,7 +25,7 @@ describe('nextStep', () => {
     const learned = { completedModules: ['a', 'b'] }
     expect(nextStep(p(learned), lecs, qs, t).label).toBe('Test Your Knowledge')
     const assessed = { ...learned, assessmentAttempts: [at('q1'), at('q2')] }
-    expect(nextStep(p(assessed), lecs, qs, t)).toMatchObject({ label: 'Explore Practical Tools', to: '/apply', currentStep: 3 })
+    expect(nextStep(p(assessed), lecs, qs, t)).toMatchObject({ label: 'Explore Practical Tools', to: '/#apply', currentStep: 3 })
     expect(nextStep(p({ ...assessed, visitedTools: ['question/x'] }), lecs, qs, t)).toMatchObject({ stage: 'review', label: 'Review & Explore' })
   })
 })

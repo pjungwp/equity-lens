@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const pages = ['/', '/learn', '/learn/understand-ai-bias', '/assess', '/assess/quiz/recognize-harm', '/apply', '/apply/question', '/apply/teach', '/article', '/evidence', '/about', '/settings']
+const pages = ['/', '/learn', '/learn/understand-ai-bias', '/assess', '/assess/quiz/recognize-harm', '/apply/question', '/apply/teach', '/article', '/evidence', '/about', '/settings']
 
 for (const path of pages) {
   test(`${path} renders with no serious accessibility violations`, async ({ page }) => {
@@ -98,7 +98,7 @@ test('manifest is installable: PNG icons at 192 and 512', async ({ request }) =>
 })
 
 const widths = [320, 360, 390, 412, 600, 720, 768, 900, 1024, 1280, 1920]
-const auditPages = ['/', '/learn', '/learn/recognize-harm/pulse-oximetry', '/assess', '/assess/quiz/comprehensive', '/apply', '/apply/question', '/apply/reflect/prompt-builder', '/apply/teach/narrative-auditor', '/apply/connect/plain-language', '/evidence', '/about', '/settings']
+const auditPages = ['/', '/learn', '/learn/recognize-harm/pulse-oximetry', '/assess', '/assess/quiz/comprehensive', '/apply/question', '/apply/reflect/prompt-builder', '/apply/teach/narrative-auditor', '/apply/connect/plain-language', '/evidence', '/about', '/settings']
 
 test.describe('responsive layout', () => {
   test.skip(({ isMobile }) => isMobile, 'viewport widths are set explicitly')
@@ -174,8 +174,31 @@ test('landing page fits without scrolling on phones, the Fold and laptops', asyn
   for (const [w, h] of [[320, 568], [360, 640], [360, 780], [390, 844], [884, 1104], [1024, 768], [1366, 768]]) {
     await page.setViewportSize({ width: w, height: h })
     await page.goto('/')
-    await expect(page.getByRole('link', { name: /Begin Learning/ })).toBeVisible()
-    const { doc, vh } = await page.evaluate(() => ({ doc: document.documentElement.scrollHeight, vh: innerHeight }))
-    expect(doc, `${w}x${h}`).toBeLessThanOrEqual(vh)
+    await expect(page.getByRole('link', { name: /Start here/ })).toBeVisible()
+    const m = await page.evaluate(() => {
+      const main = document.getElementById('main')!
+      return { page: document.documentElement.scrollHeight - innerHeight, main: main.scrollHeight - main.clientHeight }
+    })
+    expect(m, `${w}x${h}`).toEqual({ page: 0, main: 0 })
   }
+})
+
+test('header Apply jumps to the four pillars on Home', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/learn')
+  await page.getByRole('banner').getByRole('link', { name: 'Apply' }).click()
+  await expect(page).toHaveURL(/\/#apply$/)
+  await expect(page.getByRole('heading', { level: 2, name: 'Apply' })).toBeInViewport()
+  await page.goto('/apply')
+  await expect(page).toHaveURL(/\/#apply$/)
+})
+
+test('install dialog shows steps for every device, starting with this one', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('banner').getByRole('button', { name: 'Download' }).click()
+  const d = page.getByRole('dialog', { name: 'Download the app' })
+  await d.getByRole('tab', { name: /iPhone/ }).click()
+  await expect(d.getByText('Add to Home Screen').first()).toBeVisible()
+  await d.getByRole('tab', { name: /Android/ }).click()
+  await expect(d.getByRole('heading', { name: 'Samsung Internet' })).toBeVisible()
 })

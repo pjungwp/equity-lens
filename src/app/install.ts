@@ -49,6 +49,18 @@ export function isInstalled() {
 }
 
 export type Platform = 'ios' | 'android' | 'mac-safari' | 'desktop'
+export type Browser = 'safari' | 'ios-other' | 'samsung' | 'firefox' | 'edge' | 'chrome' | 'other'
+
+/** Browser family, so the steps can name the right menu. iOS Chrome/Firefox/Edge report CriOS/FxiOS/EdgiOS. */
+export function detectBrowser(ua = navigator.userAgent): Browser {
+  if (/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return 'ios-other'
+  if (/SamsungBrowser/.test(ua)) return 'samsung'
+  if (/Firefox\//.test(ua)) return 'firefox'
+  if (/Edg\//.test(ua)) return 'edge'
+  if (/Chrome|Chromium/.test(ua)) return 'chrome'
+  if (/Safari/.test(ua)) return 'safari'
+  return 'other'
+}
 
 export function detectPlatform(ua = navigator.userAgent, touchPoints = navigator.maxTouchPoints ?? 0): Platform {
   const iPadOS = /Macintosh/.test(ua) && touchPoints > 1

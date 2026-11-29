@@ -1,4 +1,4 @@
-import type { RouteObject } from 'react-router-dom'
+import { Navigate, type RouteObject } from 'react-router-dom'
 import { Layout } from '../components/navigation/Layout'
 import Home from '../pages/Home'
 import NotFound from '../pages/NotFound'
@@ -20,7 +20,8 @@ export const routes: RouteObject[] = [
       { path: 'learn/:moduleId/:screenId', lazy: page(() => import('../modules/learn/LecturePlayer')) },
       { path: 'assess', lazy: page(() => import('../modules/assess/AssessHome')) },
       { path: 'assess/quiz/:quizId', lazy: page(() => import('../modules/assess/QuizPlayer')) },
-      { path: 'apply', lazy: page(() => import('../modules/apply/ApplyHub')) },
+      // Apply is the four-pillar section on Home; the old toolkit page redirects there.
+      { path: 'apply', element: <Navigate to={{ pathname: '/', hash: '#apply' }} replace /> },
       { path: 'apply/:areaId', lazy: page(() => import('../modules/apply/AreaPage')) },
       { path: 'apply/:areaId/:toolId', lazy: page(() => import('../modules/apply/AreaPage')) },
       { path: 'evidence', lazy: page(() => import('../pages/Evidence')) },

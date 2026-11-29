@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { HeaderControls } from './HeaderControls'
 import { LogoMark } from './Logo'
@@ -6,23 +6,29 @@ import { primaryNav } from './navItems'
 import { UpdateBanner } from './UpdateBanner'
 
 function Tabs({ className }: { className: string }) {
+  const { pathname } = useLocation()
   return (
     <nav aria-label="Main" className={className}>
       {primaryNav.map((item) => {
         const Icon = item.icon
+        const active = pathname.startsWith(item.match ?? item.to)
         return (
-          <NavLink
+          <Link
             key={item.to}
             to={item.to}
-            className={({ isActive }) =>
-              `flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors active:scale-[0.98] ${
-                isActive ? 'bg-highlight text-forest shadow-soft' : 'text-header-muted hover:bg-white/10 hover:text-header-ink'
-              }`
-            }
+            aria-current={active ? 'page' : undefined}
+            onClick={() => {
+              // Already on Home: an in-page anchor such as Apply should still scroll on a repeat tap.
+              const id = item.to.split('#')[1]
+              if (id && pathname === '/') document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+            }}
+            className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors active:scale-[0.98] ${
+              active ? 'bg-highlight text-forest shadow-soft' : 'text-header-muted hover:bg-white/10 hover:text-header-ink'
+            }`}
           >
             <Icon className="size-4" aria-hidden="true" />
             {item.label}
-          </NavLink>
+          </Link>
         )
       })}
     </nav>
@@ -40,8 +46,12 @@ export function Layout() {
     else window.scrollTo(0, 0)
   }, [pathname, hash])
 
+  // Home is a one-screen landing: the shell is exactly the visible viewport height and the page
+  // content stretches to fill it, so nothing scrolls. Other pages scroll normally.
+  const isHome = pathname === '/'
+
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`flex flex-col ${isHome ? 'h-dvh' : 'min-h-dvh'}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2"
@@ -72,7 +82,9 @@ export function Layout() {
         id="main"
         ref={mainRef}
         tabIndex={-1}
-        className="mx-auto w-full max-w-[1200px] flex-1 pt-3 pr-[max(var(--page-padding),env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(var(--page-padding),env(safe-area-inset-left))] outline-none min-[600px]:pt-4 min-[1024px]:pt-6"
+        className={`mx-auto w-full max-w-[1200px] flex-1 pt-3 pr-[max(var(--page-padding),env(safe-area-inset-right))] pl-[max(var(--page-padding),env(safe-area-inset-left))] outline-none min-[600px]:pt-4 min-[1024px]:pt-6 ${
+          isHome ? 'flex min-h-0 flex-col overflow-y-auto pb-[max(0.75rem,env(safe-area-inset-bottom))]' : 'pb-[max(1.5rem,env(safe-area-inset-bottom))]'
+        }`}
       >
         <Outlet />
       </main>

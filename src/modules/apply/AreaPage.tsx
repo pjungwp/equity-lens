@@ -41,7 +41,7 @@ export default function AreaPage() {
       return seen.includes(visitKey) ? p : { ...p, visitedTools: [...seen, visitKey] }
     })
   }, [visitKey, updateProgress])
-  if (!area) return <Navigate to="/apply" replace />
+  if (!area) return <Navigate to="/#apply" replace />
   const tools = toolRegistry[area.id] ?? []
   const tool = tools.find((t) => t.id === toolId) ?? tools[0]
   if (toolId && !tools.some((t) => t.id === toolId) && tools.length) return <Navigate to={`/apply/${area.id}`} replace />
@@ -60,8 +60,8 @@ export default function AreaPage() {
   return (
     <div className="@container">
       <nav aria-label="Breadcrumb" className="mb-2 text-sm text-ink-muted">
-        <Link to="/apply" className="underline underline-offset-2 hover:text-ink">
-          Toolkit
+        <Link to="/#apply" className="underline underline-offset-2 hover:text-ink">
+          Apply
         </Link>{' '}
         / <span className="text-ink">{area.title}</span>
       </nav>
@@ -135,8 +135,8 @@ export default function AreaPage() {
             {tool.render()}
           </div>
           <nav aria-label="Next" className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-sm">
-            <Link to="/apply" className="inline-flex min-h-11 items-center font-semibold text-ink-muted underline underline-offset-4 hover:text-ink">
-              All tools
+            <Link to="/#apply" className="inline-flex min-h-11 items-center font-semibold text-ink-muted underline underline-offset-4 hover:text-ink">
+              All pillars
             </Link>
             {next && (
               <Link to={next.to} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-semibold text-on-accent ${tone.solid}`}>

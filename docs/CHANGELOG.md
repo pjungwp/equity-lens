@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.0
+
+- Consolidated Home (author's mockup): Learn and Assess as two large illustrated cards with their own buttons (Begin / Continue Learning with module progress; Take the Assessment), and Apply as the Step 3 section holding the four pillars, each opening its tool in one tap. The separate next-step banner, the Apply card and the "Looking for a practical tool?" heading are gone.
+- The Apply page is retired: /apply redirects to the pillars on Home, and the header Apply button scrolls there.
+- One-screen landing on real devices: Home is sized to the visible viewport (100dvh, so browser bars are accounted for) and rows share the height, with illustrations and type scaling to fill it. Verified with no page or inner scrolling and no clipped text from 320×568 to 1920×1080, including Galaxy Z Fold outer and inner screens with browser bars, and with Large text.
+- Download dialog has tabs for iPhone & iPad, Android and Computer, opening on this device; covers Safari, Chrome/Edge/Firefox on iOS, Chrome, Samsung Internet and Firefox on Android, and desktop browsers.
+
 ## 0.19.0
 
 - Landing page fits without scrolling at every tested size (320×568 to 1920×1080, including both Galaxy Z Fold screens): Learn, Assess and Apply sit three across on phones, compact pillar cards, smaller tagline, and the phone tab row is hidden on Home (the step cards replace it). On very short screens the secondary lines (subline, CTA detail, footer links) give way first; References, Article and About stay in the More menu.

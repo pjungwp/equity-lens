@@ -1,12 +1,13 @@
 import { BookOpen, ClipboardCheck, FileText, Info, Library, Settings, ShieldCheck, Wrench, type LucideIcon } from 'lucide-react'
 
-export type NavItem = { to: string; label: string; icon: LucideIcon }
+/** `match`: path prefix that marks the item active, when `to` is an in-page anchor. */
+export type NavItem = { to: string; label: string; icon: LucideIcon; match?: string }
 
 /** The three primary sections. One navigation system: the universal header. */
 export const primaryNav: NavItem[] = [
   { to: '/learn', label: 'Learn', icon: BookOpen },
   { to: '/assess', label: 'Assess', icon: ClipboardCheck },
-  { to: '/apply', label: 'Apply', icon: Wrench },
+  { to: '/#apply', label: 'Apply', icon: Wrench, match: '/apply' },
 ]
 
 /** Secondary destinations, in the header's More menu. */

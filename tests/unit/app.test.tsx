@@ -18,7 +18,6 @@ describe('app shell', () => {
   it.each([
     ['/learn', 'Learn'],
     ['/assess', 'Assess'],
-    ['/apply', 'Equity Toolkit'],
     ['/article', 'Article'],
     ['/evidence', 'References'],
     ['/about', 'About Equity Lens'],
@@ -27,6 +26,11 @@ describe('app shell', () => {
   ])('renders %s', async (path, heading) => {
     await renderAt(path)
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument()
+  })
+
+  it('redirects the old Apply page to the four pillars on Home', async () => {
+    await renderAt('/apply')
+    expect(await screen.findByRole('heading', { level: 2, name: 'Apply' })).toBeInTheDocument()
   })
 
   it('shows the version on the About page and in the More menu', async () => {
