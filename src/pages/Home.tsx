@@ -70,17 +70,17 @@ export default function Home() {
   return (
     // Fills the space under the header (the shell is 100dvh on Home). Rows share the height up to a
     // cap, the block is centred on tall windows, and type and illustrations scale with the space.
-    <div className="@container/home mx-auto flex min-h-0 w-full max-w-[1100px] flex-1 flex-col justify-center gap-2.5 [@media(min-height:740px)]:gap-3.5 @min-[620px]/home:gap-4 @min-[1000px]/home:gap-5">
+    <div className="@container/home mx-auto flex min-h-0 w-full max-w-[1100px] flex-1 flex-col justify-center gap-2.5 [@media(max-height:660px)]:gap-1.5 [@media(min-height:740px)]:gap-3.5 @min-[620px]/home:gap-4 @min-[1000px]/home:gap-5">
       <header className="shrink-0">
         <h1 className="text-[clamp(1.3rem,6.4cqi,1.7rem)] leading-tight font-extrabold tracking-tight text-ink @min-[620px]/home:text-[clamp(1.75rem,min(6dvh,3.6cqi),2.75rem)]">
           <span className="sr-only">Equity Lens: </span>See beyond the assumption.
         </h1>
-        <p className="text-[clamp(0.85rem,2.1dvh,1.1rem)] leading-snug text-ink-muted [@media(max-height:600px)]:hidden @min-[620px]/home:text-[clamp(1rem,min(2.8dvh,1.8cqi),1.3rem)]">
+        <p className="text-[clamp(0.85rem,2.1dvh,1.1rem)] leading-snug text-ink-muted @min-[620px]/home:text-[clamp(1rem,min(2.8dvh,1.8cqi),1.3rem)]">
           Understand AI bias and learn how to interrupt it.
         </p>
       </header>
 
-      <nav aria-label="Learn and assess" className="min-h-0 flex-[1.4] @min-[620px]/home:max-h-[16.5rem] @min-[620px]/home:flex-[1.3]">
+      <nav aria-label="Learn and assess" className="min-h-0 flex-[1.32] @min-[620px]/home:max-h-[16.5rem] @min-[620px]/home:flex-[1.2]">
         <ol className="grid h-full grid-rows-2 gap-2 @min-[620px]/home:grid-cols-2 @min-[620px]/home:grid-rows-1 @min-[620px]/home:gap-4 @min-[1000px]/home:gap-5">
           {cards.map((c) => {
             const st = status[c.key]
@@ -121,7 +121,7 @@ export default function Home() {
                       {c.detail}
                     </span>
                     {c.key === 'learn' ? (
-                      <span className="flex max-w-64 items-center gap-2 [@media(max-height:600px)]:hidden">
+                      <span className="flex max-w-64 items-center gap-2 [@media(max-height:540px)]:hidden [@media(max-height:600px)]:max-[619px]:hidden">
                         <span
                           className="h-1.5 flex-1 rounded-full bg-white/25"
                           role="progressbar"
@@ -137,7 +137,7 @@ export default function Home() {
                         </span>
                       </span>
                     ) : (
-                      <span className="text-[clamp(0.7rem,1.6dvh,0.9rem)] font-semibold opacity-90 [@media(max-height:600px)]:hidden">10-question knowledge check</span>
+                      <span className="text-[clamp(0.7rem,1.6dvh,0.9rem)] font-semibold opacity-90 [@media(max-height:540px)]:hidden [@media(max-height:600px)]:max-[619px]:hidden">10-question knowledge check</span>
                     )}
                     <span
                       className={`mt-[clamp(0rem,calc(1.2dvh-0.4rem),0.6rem)] inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full px-4 text-[clamp(0.85rem,1.9dvh,1rem)] font-bold whitespace-nowrap shadow-soft @min-[620px]/home:min-h-12 @min-[620px]/home:min-w-[13.5rem] @min-[620px]/home:px-6 @min-[620px]/home:text-[clamp(1rem,2.2dvh,1.125rem)] ${c.key === 'learn' ? 'bg-highlight text-forest' : 'bg-[#fbf7ee] text-forest'}`}
@@ -162,7 +162,7 @@ export default function Home() {
             Apply
           </h2>
           <span className="hidden h-7 w-px bg-line @min-[620px]/home:block" aria-hidden="true" />
-          <p className="text-[clamp(0.8rem,1.9dvh,1.1rem)] text-ink-muted [@media(max-height:660px)]:max-[619px]:hidden @min-[620px]/home:text-[clamp(1rem,min(2.6dvh,1.7cqi),1.3rem)]">
+          <p className="text-[clamp(0.8rem,1.9dvh,1.1rem)] text-ink-muted @min-[620px]/home:text-[clamp(1rem,min(2.6dvh,1.7cqi),1.3rem)]">
             Put learning into practice.
           </p>
         </div>
@@ -177,9 +177,9 @@ export default function Home() {
                     Wider screens: large icon on the left, text, arrow on the right. */}
                 <Link
                   to={`/apply/${area.id}`}
-                  className={`grid h-full grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-x-2 gap-y-0.5 overflow-hidden rounded-2xl p-2.5 [@media(max-height:600px)]:py-1.5 ${t.soft} ${press} @min-[620px]/home:grid-cols-[auto_minmax(0,1fr)_auto] @min-[620px]/home:gap-x-3 @min-[620px]/home:gap-y-0 @min-[620px]/home:rounded-[1.25rem] @min-[620px]/home:p-4`}
+                  className={`grid h-full grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-x-2 gap-y-0.5 overflow-hidden rounded-2xl p-2.5 [@media(max-height:600px)]:py-1 ${t.soft} ${press} @min-[620px]/home:grid-cols-[auto_minmax(0,1fr)_auto] @min-[620px]/home:gap-x-3 @min-[620px]/home:gap-y-0 @min-[620px]/home:rounded-[1.25rem] @min-[620px]/home:p-4`}
                 >
-                  <span className={`grid size-[clamp(1.6rem,min(4dvh,8cqi),2.25rem)] shrink-0 place-items-center rounded-lg text-on-accent ${t.solid} @min-[620px]/home:row-span-2 @min-[620px]/home:size-[clamp(2.75rem,min(7.5dvh,4.6cqi),3.75rem)] @min-[620px]/home:rounded-xl`}>
+                  <span className={`grid size-[clamp(1.25rem,min(4dvh,8cqi),2.25rem)] shrink-0 place-items-center rounded-lg text-on-accent ${t.solid} @min-[620px]/home:row-span-2 @min-[620px]/home:size-[clamp(2.75rem,min(7.5dvh,4.6cqi),3.75rem)] @min-[620px]/home:rounded-xl`}>
                     <Icon className="size-[58%]" aria-hidden="true" />
                   </span>
                   <span className={`min-w-0 self-center pr-7 text-[clamp(1rem,min(2.6dvh,5cqi),1.35rem)] leading-tight font-bold ${t.text} @min-[620px]/home:self-end @min-[620px]/home:pr-3 @min-[620px]/home:text-[clamp(1.15rem,min(3.4dvh,2.2cqi),1.5rem)]`}>

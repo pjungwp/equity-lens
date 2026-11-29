@@ -4,6 +4,7 @@ import { HeaderControls } from './HeaderControls'
 import { LogoMark } from './Logo'
 import { primaryNav } from './navItems'
 import { UpdateBanner } from './UpdateBanner'
+import { APP_VERSION } from '../../content/curriculum'
 
 function Tabs({ className }: { className: string }) {
   const { pathname } = useLocation()
@@ -66,7 +67,9 @@ export function Layout() {
             <LogoMark className="size-10" />
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-xl font-extrabold tracking-tight max-[359px]:text-lg min-[600px]:text-2xl">Equity Lens</span>
-              <span className="block truncate text-[0.72rem] font-medium text-header-muted">AI &amp; Health Equity</span>
+              <span className="block truncate text-[0.72rem] font-medium text-header-muted">
+                AI &amp; Health Equity <span className="tabular opacity-80 max-[359px]:hidden">· v{APP_VERSION}</span>
+              </span>
             </span>
           </Link>
           <Tabs className="ml-6 hidden gap-1.5 min-[600px]:flex" />

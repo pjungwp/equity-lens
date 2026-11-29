@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.1
+
+- The subline "Understand AI bias and learn how to interrupt it." now always shows, including on scaled Windows displays where the browser window is under 600 CSS pixels tall. Module progress and the knowledge-check note also stay visible down to 540px tall; cards and spacing shrink instead.
+- Version number is back in the header, next to "AI & Health Equity" (hidden only on screens narrower than 360px). It is still in About.
+
 ## 0.21.0
 
 - Final visual refinement to the author's mockup: Learn and Assess cards split about 40% illustration and 60% text, with Step labels left-aligned directly above larger titles and wider, aligned buttons. New subline: "Understand AI bias and learn how to interrupt it."
