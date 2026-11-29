@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+
+- New app icon from the author's artwork: favicon (ICO and 32 px PNG), PWA icons 192 and 512, a maskable 512 with the art inside the safe zone, the apple-touch-icon and the header logo.
+- The header About button shows the author's avatar.
+- About page restructured to match the author's other MedEdLab apps (CARE-AI): who made it (with avatar and contact), source presentation, how it was built, please know, your privacy, rights and use, version.
+
 ## 0.14.0
 
 - Home Learn, Assess and Apply cards use the author's illustrations (video over open book, clipboard checklist, browser with wrench), with transparent backgrounds, optimized as 320 px WebP (12 to 17 KB each).

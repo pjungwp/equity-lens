@@ -1,7 +1,8 @@
-import { Download, Info, Monitor, Moon, MoreVertical, QrCode, RefreshCw, Sun, Type } from 'lucide-react'
+import { Download, Monitor, Moon, MoreVertical, QrCode, RefreshCw, Sun, Type } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useApp } from '../../app/AppProvider'
+import avatar from '../../assets/avatar-96.webp'
 import { useUpdates } from '../../app/UpdateContext'
 import { APP_VERSION } from '../../content/curriculum'
 import type { Preferences } from '../../types/schemas'
@@ -59,7 +60,7 @@ export function HeaderControls() {
         <QrCode className="size-5" aria-hidden="true" />
       </button>
       <Link to="/about" className={`${headerBtn} max-[379px]:hidden`} aria-label="About" title="About">
-        <Info className="size-5" aria-hidden="true" />
+        <img src={avatar} alt="" width={96} height={96} decoding="async" className="size-8 rounded-full ring-2 ring-white/70" />
       </Link>
       <Popover label="Text size" icon={<Type className="size-5" aria-hidden="true" />} className="max-[439px]:hidden">
         {() => <TextSizeChoice />}
