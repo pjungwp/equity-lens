@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0
+
+- Landing page fits without scrolling at every tested size (320×568 to 1920×1080, including both Galaxy Z Fold screens): Learn, Assess and Apply sit three across on phones, compact pillar cards, smaller tagline, and the phone tab row is hidden on Home (the step cards replace it). On very short screens the secondary lines (subline, CTA detail, footer links) give way first; References, Article and About stay in the More menu.
+
 ## 0.18.0
 
 - First-visit experience: tagline "See beyond the assumption." with one line on why, and one dominant gold primary action that follows saved progress (Begin Learning, Continue Learning, Test Your Knowledge, Explore Practical Tools, Review & Explore).

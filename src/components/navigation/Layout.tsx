@@ -62,7 +62,8 @@ export function Layout() {
           <Tabs className="ml-6 hidden gap-1.5 min-[600px]:flex" />
           <HeaderControls />
         </div>
-        <Tabs className="grid grid-cols-3 gap-1 border-t border-white/10 px-2 py-1 min-[600px]:hidden" />
+        {/* Home already leads with Learn, Assess and Apply, so the phone tab row is only shown on other pages. */}
+        {pathname !== '/' && <Tabs className="grid grid-cols-3 gap-1 border-t border-white/10 px-2 py-1 min-[600px]:hidden" />}
       </header>
 
       <UpdateBanner />

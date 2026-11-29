@@ -169,3 +169,13 @@ test('pillar (i) button opens how-to instructions, and tool instructions collaps
   await how.locator('summary').click()
   await expect(how).not.toHaveAttribute('open', '')
 })
+
+test('landing page fits without scrolling on phones, the Fold and laptops', async ({ page }) => {
+  for (const [w, h] of [[320, 568], [360, 640], [360, 780], [390, 844], [884, 1104], [1024, 768], [1366, 768]]) {
+    await page.setViewportSize({ width: w, height: h })
+    await page.goto('/')
+    await expect(page.getByRole('link', { name: /Begin Learning/ })).toBeVisible()
+    const { doc, vh } = await page.evaluate(() => ({ doc: document.documentElement.scrollHeight, vh: innerHeight }))
+    expect(doc, `${w}x${h}`).toBeLessThanOrEqual(vh)
+  }
+})

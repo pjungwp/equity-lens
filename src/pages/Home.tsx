@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../app/AppProvider'
@@ -49,26 +49,26 @@ export default function Home() {
   const stepDone = { 1: journey.learnDone, 2: journey.assessDone, 3: journey.applyDone }
 
   return (
-    <div className="@container space-y-3 @min-[620px]:space-y-4 @min-[1000px]:space-y-5">
-      <div className="grid gap-3 @min-[620px]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] @min-[620px]:items-center @min-[620px]:gap-5">
+    <div className="@container space-y-2.5 @min-[620px]:space-y-4 @min-[1000px]:space-y-5">
+      <div className="grid gap-2.5 @min-[620px]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] @min-[620px]:items-center @min-[620px]:gap-5">
         <header>
-          <h1 className="text-[1.6rem] leading-tight font-extrabold tracking-tight text-ink @min-[620px]:text-3xl @min-[1000px]:text-[2.1rem]">
+          <h1 className="text-[clamp(1.25rem,6.2cqi,1.6rem)] leading-tight font-extrabold tracking-tight text-ink @min-[620px]:text-3xl @min-[1000px]:text-[2.1rem]">
             <span className="sr-only">Equity Lens: </span>See beyond the assumption.
           </h1>
-          <p className="mt-1 text-ink-muted @min-[1000px]:text-lg">Discover how AI can amplify bias, and how you can help interrupt it.</p>
-          <p className="mt-1 text-xs font-semibold tracking-wide text-ink-muted">Free · Self-paced · No account needed</p>
+          <p className="mt-0.5 text-sm text-ink-muted [@media(max-height:600px)]:hidden @min-[620px]:mt-1 @min-[620px]:text-base @min-[1000px]:text-lg">Discover how AI can amplify bias, and how you can help interrupt it.</p>
+          <p className="mt-1 hidden text-xs font-semibold tracking-wide text-ink-muted @min-[620px]:block">Free · Self-paced · No account needed</p>
         </header>
 
         <Link
           to={journey.to}
-          className={`group flex min-h-16 items-center gap-3 rounded-2xl bg-highlight px-4 py-3 text-forest shadow-soft ring-1 ring-forest/10 ${press}`}
+          className={`group flex min-h-14 items-center gap-3 rounded-2xl bg-highlight px-4 py-2.5 @min-[620px]:py-3 text-forest shadow-soft ring-1 ring-forest/10 ${press}`}
         >
           <span className="min-w-0 flex-1">
             <span className="mb-0.5 inline-block rounded-full bg-forest px-2 py-0.5 text-[0.68rem] font-bold tracking-[0.14em] text-highlight uppercase">
               {journey.stage === 'start' ? 'Start here' : 'Next step'}
             </span>
-            <span className="block text-xl leading-tight font-extrabold">{journey.label}</span>
-            <span className="block text-sm font-medium">{journey.detail}</span>
+            <span className="block text-lg leading-tight font-extrabold @min-[620px]:text-xl">{journey.label}</span>
+            <span className="block text-[0.8rem] leading-snug font-medium @min-[620px]:text-sm [@media(max-height:700px)]:max-[619px]:hidden">{journey.detail}</span>
           </span>
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-forest text-highlight transition-transform group-hover:translate-x-0.5" aria-hidden="true">
             <ArrowRight className="size-5" />
@@ -77,10 +77,10 @@ export default function Home() {
       </div>
 
       <nav aria-labelledby="journey-title">
-        <h2 id="journey-title" className="mb-1.5 text-sm font-bold tracking-wide text-ink-muted uppercase @min-[620px]:mb-2">
+        <h2 id="journey-title" className="mb-1 text-xs font-bold tracking-wide text-ink-muted uppercase @min-[620px]:mb-2 @min-[620px]:text-sm">
           Your learning journey
         </h2>
-        <ol className="grid gap-2 @min-[620px]:grid-cols-3 @min-[620px]:gap-3 @min-[1000px]:gap-4">
+        <ol className="grid grid-cols-3 gap-2 @min-[620px]:gap-3 @min-[1000px]:gap-4">
           {sections.map((s) => {
             const isLearn = s.to === '/learn'
             const complete = stepDone[s.step]
@@ -90,7 +90,7 @@ export default function Home() {
                 <Link
                   to={s.to}
                   aria-current={current ? 'step' : undefined}
-                  className={`relative flex h-full items-center gap-3 overflow-hidden rounded-2xl py-2 pr-3 pl-2 text-on-accent shadow-soft ${s.bg} ${press} ${current ? 'ring-3 ring-highlight ring-offset-2 ring-offset-surface-muted' : ''} @min-[620px]:flex-col @min-[620px]:gap-1 @min-[620px]:px-4 @min-[620px]:pt-3 @min-[620px]:pb-4 @min-[620px]:text-center`}
+                  className={`relative flex h-full flex-col items-center gap-0.5 overflow-hidden rounded-2xl px-1.5 pt-2 pb-2.5 text-center text-on-accent shadow-soft ${s.bg} ${press} ${current ? 'ring-3 ring-highlight ring-offset-2 ring-offset-surface-muted' : ''} @min-[620px]:gap-1 @min-[620px]:px-4 @min-[620px]:pt-3 @min-[620px]:pb-4`}
                 >
                   <span className="relative grid shrink-0 place-items-center">
                     {/* Soft circle behind the illustration for depth; decorative. */}
@@ -101,11 +101,11 @@ export default function Home() {
                       width={320}
                       height={320}
                       decoding="async"
-                      className="relative size-[clamp(4.5rem,10dvh,5.5rem)] object-contain drop-shadow-[0_2px_6px_rgb(0_0_0/0.18)] @min-[620px]:size-[clamp(6rem,17dvh,9.5rem)]"
+                      className="relative size-[clamp(2.5rem,8.5dvh,5rem)] object-contain drop-shadow-[0_2px_6px_rgb(0_0_0/0.18)] @min-[620px]:size-[clamp(6rem,17dvh,9.5rem)]"
                     />
                   </span>
-                  <span className="relative min-w-0 flex-1 @min-[620px]:w-full @min-[620px]:flex-none">
-                    <span className="flex items-center gap-1.5 text-[0.68rem] font-bold tracking-[0.14em] uppercase opacity-90 @min-[620px]:justify-center">
+                  <span className="relative w-full min-w-0">
+                    <span className="flex items-center justify-center gap-1 text-[0.6rem] font-bold tracking-[0.12em] uppercase opacity-90 @min-[620px]:text-[0.68rem]">
                       Step {s.step}
                       {complete && (
                         <>
@@ -114,10 +114,10 @@ export default function Home() {
                         </>
                       )}
                     </span>
-                    <span className="block text-xl leading-tight font-extrabold tracking-tight @min-[620px]:text-2xl">{s.title}</span>
-                    <span className="block text-sm opacity-90">{s.detail}</span>
+                    <span className="block text-base leading-tight font-extrabold tracking-tight @min-[620px]:text-2xl">{s.title}</span>
+                    <span className="block text-[0.72rem] leading-tight opacity-90 @min-[620px]:text-sm">{s.detail}</span>
                     {isLearn && (
-                      <span className="mt-1.5 flex items-center gap-2 @min-[620px]:mx-auto @min-[620px]:max-w-56">
+                      <span className="mx-auto mt-1 flex max-w-56 items-center gap-1.5 @min-[620px]:mt-1.5 @min-[620px]:gap-2">
                         <span
                           className="h-1.5 flex-1 rounded-full bg-white/25"
                           role="progressbar"
@@ -128,14 +128,13 @@ export default function Home() {
                         >
                           <span className="block h-1.5 rounded-full bg-highlight" style={{ width: `${(done / modules.length) * 100}%` }} />
                         </span>
-                        <span className="tabular text-xs font-semibold">
+                        <span className="tabular text-[0.68rem] font-semibold @min-[620px]:text-xs">
                           {done}/{modules.length}
                           <span className="sr-only"> modules</span>
                         </span>
                       </span>
                     )}
                   </span>
-                  <ChevronRight className="relative size-5 shrink-0 opacity-80 @min-[620px]:hidden" aria-hidden="true" />
                 </Link>
               </li>
             )
@@ -144,10 +143,10 @@ export default function Home() {
       </nav>
 
       <section aria-labelledby="pillars-title">
-        <h2 id="pillars-title" className="mb-1.5 text-sm font-bold tracking-wide text-ink-muted uppercase @min-[620px]:mb-2">
+        <h2 id="pillars-title" className="mb-1 text-xs font-bold tracking-wide text-ink-muted uppercase @min-[620px]:mb-2 @min-[620px]:text-sm">
           Looking for a practical tool?
         </h2>
-        <ul className="grid grid-cols-2 gap-2 @min-[620px]:gap-3 @min-[1000px]:grid-cols-4 @min-[1000px]:gap-4">
+        <ul className="grid grid-cols-2 gap-2 @min-[620px]:gap-3 @min-[900px]:grid-cols-4 @min-[1000px]:gap-4">
           {pillars.map((area) => {
             const Icon = toolIcons[area.id]
             const t = areaTone[area.id]
@@ -155,14 +154,14 @@ export default function Home() {
               <li key={area.id} className="relative">
                 <Link
                   to={`/apply/${area.id}`}
-                  className={`flex h-full min-h-16 items-center gap-2.5 rounded-2xl p-2.5 pr-9 ${t.soft} ${press} @min-[620px]:min-h-24 @min-[620px]:gap-3 @min-[620px]:p-3.5 @min-[620px]:pr-10`}
+                  className={`flex h-full min-h-14 items-center gap-2 rounded-2xl p-2 pr-9 ${t.soft} ${press} @min-[620px]:min-h-24 @min-[620px]:gap-3 @min-[620px]:p-3.5 @min-[620px]:pr-10`}
                 >
-                  <span className={`grid size-10 shrink-0 place-items-center rounded-xl text-on-accent ${t.solid} @min-[620px]:size-12`}>
+                  <span className={`grid size-9 shrink-0 place-items-center rounded-xl text-on-accent ${t.solid} max-[359px]:hidden @min-[620px]:size-12`}>
                     <Icon className="size-5 @min-[620px]:size-6" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
                     <span className={`block text-base leading-tight font-bold ${t.text}`}>{area.title}</span>
-                    <span className="block text-[0.8rem] leading-snug text-ink @min-[620px]:text-sm">{area.tagline}</span>
+                    <span className="block text-[0.72rem] leading-tight text-ink @min-[620px]:text-sm @min-[620px]:leading-snug">{area.tagline}</span>
                   </span>
                 </Link>
                 <PillarInfoButton areaId={area.id} title={area.title} />
@@ -172,7 +171,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <nav aria-label="More" className="flex flex-wrap gap-x-5 text-sm">
+      <nav aria-label="More" className="flex flex-wrap gap-x-5 text-sm [@media(max-height:700px)]:max-[619px]:hidden">
         {[
           ['/evidence', 'References'],
           ['/article', 'Article'],
