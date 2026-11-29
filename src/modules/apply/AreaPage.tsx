@@ -4,7 +4,8 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { useApp } from '../../app/AppProvider'
 import { InDevelopment } from '../../components/shared/Notice'
 import { toolAreas } from '../../content'
-import { areaTone, pillarIds, toolIcons } from '../../content/stageStyles'
+import { pillarArt } from '../../content/pillarArt'
+import { areaTone, pillarIds } from '../../content/stageStyles'
 import { AiTip } from './AiTip'
 import { toolRegistry } from './registry'
 
@@ -45,7 +46,6 @@ export default function AreaPage() {
   const tools = toolRegistry[area.id] ?? []
   const tool = tools.find((t) => t.id === toolId) ?? tools[0]
   if (toolId && !tools.some((t) => t.id === toolId) && tools.length) return <Navigate to={`/apply/${area.id}`} replace />
-  const Icon = toolIcons[area.id]
   const tone = areaTone[area.id]
   // Next action: the next tool in this pillar, then the first tool of the next pillar.
   const ti = tool ? tools.indexOf(tool) : -1
@@ -90,9 +90,7 @@ export default function AreaPage() {
             </ul>
           </nav>
           <header className="mb-4 flex items-start gap-3">
-            <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${tone.soft} ${tone.text}`}>
-              <Icon className="size-5" aria-hidden="true" />
-            </span>
+            <img src={pillarArt[area.id]} alt="" width={240} height={240} decoding="async" className="size-14 shrink-0 object-contain" />
             <div className="min-w-0 flex-1">
               <h1 className="text-xl font-bold text-ink min-[600px]:text-2xl">{tool.title}</h1>
               <details className="text-sm text-ink-muted">

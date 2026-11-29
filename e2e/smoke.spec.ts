@@ -204,3 +204,18 @@ test('install dialog shows steps for every device, starting with this one', asyn
   await d.getByRole('tab', { name: /Android/ }).click()
   await expect(d.getByRole('heading', { name: 'Samsung Internet' })).toBeVisible()
 })
+
+test('Steps 1–2 fold away, stay folded on return, and the tools fill the space', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 700 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Hide steps 1–2' }).click()
+  await expect(page.getByRole('link', { name: /Begin Learning/ })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /Learn/ }).first()).toBeVisible()
+  await page.reload()
+  const show = page.getByRole('button', { name: /Show/ })
+  await expect(show).toBeVisible()
+  const m = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+  expect(m).toBeLessThanOrEqual(0)
+  await show.click()
+  await expect(page.getByRole('link', { name: /Begin Learning/ })).toBeVisible()
+})

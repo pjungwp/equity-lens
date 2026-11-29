@@ -1,9 +1,10 @@
-import { ArrowRight, CheckCircle2, Wrench } from 'lucide-react'
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronUp, Wrench } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../app/AppProvider'
 import { modules, toolAreas } from '../content/curriculum'
-import { areaTone, pillarIds, toolIcons } from '../content/stageStyles'
+import { areaTone, pillarIds } from '../content/stageStyles'
+import { pillarArt } from '../content/pillarArt'
 import { PillarInfoButton } from '../modules/apply/PillarInfoButton'
 import { nextStep } from '../engines/journey'
 import assessImg from '../assets/home/assess.webp'
@@ -37,6 +38,16 @@ function useJourneyData() {
 }
 const shortTitle = (id: string) => modules.find((m) => m.id === id)?.short ?? ''
 
+// Returning learners can fold Steps 1 and 2 away so the tools fill the screen; remembered on this device.
+const STEPS_KEY = 'el-steps-collapsed'
+function readCollapsed() {
+  try {
+    return localStorage.getItem(STEPS_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
 const press = 'transition duration-150 hover:brightness-[1.06] active:scale-[0.985]'
 const chip = 'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.62rem] font-bold tracking-[0.12em] uppercase'
 
@@ -46,6 +57,15 @@ export default function Home() {
   const pillars = pillarIds.map((id) => toolAreas.find((a) => a.id === id)!)
   const data = useJourneyData()
   const journey = nextStep(progress, data.lectures, data.questionIds, shortTitle)
+  const [collapsed, setCollapsedState] = useState(readCollapsed)
+  const setCollapsed = (v: boolean) => {
+    setCollapsedState(v)
+    try {
+      localStorage.setItem(STEPS_KEY, v ? '1' : '0')
+    } catch {
+      /* storage unavailable: keep the choice for this visit only */
+    }
+  }
 
   // Start, continue and progress live inside the card they belong to; no separate banner.
   const status = {
@@ -71,16 +91,61 @@ export default function Home() {
     // Fills the space under the header (the shell is 100dvh on Home). Rows share the height up to a
     // cap, the block is centred on tall windows, and type and illustrations scale with the space.
     <div className="@container/home mx-auto flex min-h-0 w-full max-w-[1100px] flex-1 flex-col justify-center gap-2.5 [@media(max-height:660px)]:gap-1.5 [@media(min-height:740px)]:gap-3.5 @min-[620px]/home:gap-4 @min-[1000px]/home:gap-5">
-      <header className="shrink-0">
-        <h1 className="text-[clamp(1.3rem,6.4cqi,1.7rem)] leading-tight font-extrabold tracking-tight text-ink @min-[620px]/home:text-[clamp(1.75rem,min(6dvh,3.6cqi),2.75rem)]">
+      <header className="relative flex shrink-0 items-start gap-2">
+        <div className="min-w-0 flex-1">
+        <h1 className={`text-[clamp(1.25rem,6cqi,1.7rem)] ${collapsed ? '' : '@max-[619px]/home:pr-9'} leading-tight font-extrabold tracking-tight text-ink @min-[620px]/home:text-[clamp(1.75rem,min(6dvh,3.6cqi),2.75rem)]`}>
           <span className="sr-only">Equity Lens: </span>See beyond the assumption.
         </h1>
         <p className="text-[clamp(0.85rem,2.1dvh,1.1rem)] leading-snug text-ink-muted @min-[620px]/home:text-[clamp(1rem,min(2.8dvh,1.8cqi),1.3rem)]">
           Understand AI bias and learn how to interrupt it.
         </p>
+        </div>
+        {!collapsed && (
+          <button
+            type="button"
+            onClick={() => setCollapsed(true)}
+            aria-expanded="true"
+            aria-controls="steps"
+            title="Hide steps 1–2"
+            className="absolute -top-2 -right-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full text-sm font-semibold text-ink-muted hover:bg-surface-muted hover:text-ink @min-[620px]/home:static @min-[620px]/home:px-3"
+          >
+            <ChevronUp className="size-4" aria-hidden="true" />
+            <span className="@max-[619px]/home:sr-only">Hide steps 1–2</span>
+          </button>
+        )}
       </header>
 
-      <nav aria-label="Learn and assess" className="min-h-0 flex-[1.32] @min-[620px]/home:max-h-[17.5rem] @min-[620px]/home:flex-[1.2] @min-[900px]/home:max-h-[16.5rem]">
+      {collapsed ? (
+        <nav id="steps" aria-label="Learn and assess" className="flex shrink-0 flex-wrap items-center gap-2">
+          {cards.map((c) => {
+            const st = status[c.key]
+            return (
+              <Link
+                key={c.key}
+                to={st.to}
+                aria-current={st.current ? 'step' : undefined}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-on-accent shadow-soft ${c.bg} ${press} ${st.current ? 'ring-2 ring-highlight ring-offset-2 ring-offset-surface-muted' : ''}`}
+              >
+                <span className="text-[0.7rem] font-bold tracking-[0.12em] uppercase opacity-90 @max-[459px]/home:hidden">Step {c.step}</span>
+                {c.title}
+                {st.done && <CheckCircle2 className="size-4" aria-label="done" />}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            )
+          })}
+          <button
+            type="button"
+            onClick={() => setCollapsed(false)}
+            aria-expanded="false"
+            aria-controls="steps"
+            className="ml-auto inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-semibold text-ink-muted hover:bg-surface-muted hover:text-ink"
+          >
+            <ChevronDown className="size-4" aria-hidden="true" />
+            Show<span className="@max-[459px]/home:hidden"> steps</span>
+          </button>
+        </nav>
+      ) : (
+      <nav id="steps" aria-label="Learn and assess" className="min-h-0 flex-[1.32] @min-[620px]/home:max-h-[17.5rem] @min-[620px]/home:flex-[1.2] @min-[900px]/home:max-h-[16.5rem]">
         <ol className="grid h-full grid-rows-2 gap-2 @min-[620px]/home:grid-cols-2 @min-[620px]/home:grid-rows-1 @min-[620px]/home:gap-4 @min-[1000px]/home:gap-5">
           {cards.map((c) => {
             const st = status[c.key]
@@ -153,8 +218,9 @@ export default function Home() {
           })}
         </ol>
       </nav>
+      )}
 
-      <section id="apply" aria-labelledby="apply-title" className="flex min-h-0 flex-1 scroll-mt-24 flex-col @min-[620px]/home:max-h-[15rem] @min-[900px]/home:max-h-[10.5rem] @min-[900px]/home:flex-[0.75]">
+      <section id="apply" aria-labelledby="apply-title" className={`flex min-h-0 flex-1 scroll-mt-24 flex-col ${collapsed ? '' : '@min-[620px]/home:max-h-[15rem] @min-[900px]/home:max-h-[10.5rem] @min-[900px]/home:flex-[0.75]'}`}>
         <div className="mb-1.5 flex shrink-0 flex-wrap items-center gap-x-2.5 gap-y-0.5 @min-[620px]/home:mb-3 @min-[620px]/home:gap-x-4">
           <Wrench className="size-[clamp(1.3rem,3.2dvh,2.2rem)] shrink-0 text-apply" aria-hidden="true" />
           <span className="text-[clamp(0.72rem,1.7dvh,0.95rem)] font-extrabold tracking-[0.12em] text-ink uppercase">Step 3</span>
@@ -166,22 +232,35 @@ export default function Home() {
             Put learning into practice.
           </p>
         </div>
-        <ul className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-2 @min-[620px]/home:gap-3 @min-[900px]/home:grid-cols-4 @min-[900px]/home:grid-rows-1 @min-[1000px]/home:gap-4">
+        <ul className={`grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-2 @min-[620px]/home:gap-3 @min-[1000px]/home:gap-4 ${collapsed ? '' : '@min-[900px]/home:grid-cols-4 @min-[900px]/home:grid-rows-1'}`}>
           {pillars.map((area) => {
-            const Icon = toolIcons[area.id]
             const t = areaTone[area.id]
             return (
+              // Open steps: on phones a small icon beside the title with the tagline across the card;
+              // wider screens put a large icon left, text, and an arrow right.
               <li key={area.id} className="relative min-h-0">
                 <PillarInfoButton title={area.title} about={area.about} toneText={t.text} />
-                {/* Phones: small icon beside the title, tagline across the full card width.
-                    Wider screens: large icon on the left, text, arrow on the right. */}
+                {collapsed ? (
+                  // Steps folded away: the tools take the freed space with a larger icon and type.
+                  <Link
+                    to={`/apply/${area.id}`}
+                    className={`flex h-full flex-col justify-center gap-[clamp(0.3rem,1.2dvh,0.9rem)] overflow-hidden rounded-2xl p-3 ${t.soft} ${press} @min-[620px]/home:flex-row @min-[620px]/home:items-center @min-[620px]/home:justify-start @min-[620px]/home:gap-[clamp(1rem,2.4cqi,2rem)] @min-[620px]/home:rounded-[1.5rem] @min-[620px]/home:p-[clamp(0.75rem,min(2.6cqi,3dvh),2.25rem)]`}
+                  >
+                    <img src={pillarArt[area.id]} alt="" width={240} height={240} decoding="async" className="size-[clamp(2.25rem,min(11dvh,22cqi),7rem)] @min-[620px]/home:size-[clamp(2.75rem,min(15dvh,15cqi),10rem)] shrink-0 object-contain" />
+                    <span className="flex min-w-0 flex-col gap-[clamp(0.15rem,0.8dvh,0.6rem)]">
+                      <span className={`flex items-center gap-2 pr-6 text-[clamp(1.15rem,min(3.6dvh,6cqi),2.25rem)] leading-tight font-extrabold ${t.text} @min-[620px]/home:text-[clamp(1.4rem,min(5.2dvh,3.4cqi),2.6rem)]`}>
+                        {area.title}
+                        <ArrowRight className="size-[0.8em] shrink-0" aria-hidden="true" />
+                      </span>
+                      <span className="text-[clamp(0.85rem,min(2.3dvh,4cqi),1.3rem)] leading-snug font-semibold text-ink @min-[620px]/home:text-[clamp(1rem,min(3dvh,1.9cqi),1.4rem)]">{area.tagline}</span>
+                    </span>
+                  </Link>
+                ) : (
                 <Link
                   to={`/apply/${area.id}`}
                   className={`grid h-full grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-x-2 gap-y-0.5 overflow-hidden rounded-2xl p-2.5 [@media(max-height:600px)]:py-1 ${t.soft} ${press} @min-[620px]/home:grid-cols-[auto_minmax(0,1fr)_auto] @min-[620px]/home:gap-x-3 @min-[620px]/home:gap-y-0 @min-[620px]/home:rounded-[1.25rem] @min-[620px]/home:p-4`}
                 >
-                  <span className={`grid size-[clamp(1.25rem,min(4dvh,8cqi),2.25rem)] shrink-0 place-items-center rounded-lg text-on-accent ${t.solid} @min-[620px]/home:row-span-2 @min-[620px]/home:size-[clamp(2.75rem,min(7.5dvh,4.6cqi),3.75rem)] @min-[620px]/home:rounded-xl`}>
-                    <Icon className="size-[58%]" aria-hidden="true" />
-                  </span>
+                  <img src={pillarArt[area.id]} alt="" width={240} height={240} decoding="async" className="size-[clamp(1.4rem,min(4.2dvh,8.5cqi),2.4rem)] @min-[620px]/home:row-span-2 @min-[620px]/home:size-[clamp(3rem,min(8.5dvh,5.2cqi),4.5rem)] shrink-0 object-contain" />
                   <span className={`min-w-0 self-center pr-7 text-[clamp(1rem,min(2.6dvh,5cqi),1.35rem)] leading-tight font-bold ${t.text} @min-[620px]/home:self-end @min-[620px]/home:pr-3 @min-[620px]/home:text-[clamp(1.15rem,min(3.4dvh,2.2cqi),1.5rem)]`}>
                     {area.title}
                   </span>
@@ -190,6 +269,7 @@ export default function Home() {
                   </span>
                   <ArrowRight className={`hidden size-5 shrink-0 ${t.text} @min-[620px]/home:col-start-3 @min-[620px]/home:row-span-2 @min-[620px]/home:row-start-1 @min-[620px]/home:block`} aria-hidden="true" />
                 </Link>
+                )}
               </li>
             )
           })}

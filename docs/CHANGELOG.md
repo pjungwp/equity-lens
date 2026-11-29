@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.22.0
+
+- Steps 1 and 2 can be hidden ("Hide steps 1–2", the ⌃ button on phones). The choice is remembered on this device, so returning learners land on the tools. While hidden, Learn and Assess stay one tap away as two small buttons beside "Show steps", and the four pillar cards grow to fill the screen with larger illustrations and type, with no scrolling.
+- The author's four pillar illustrations (Question, Reflect, Connect, Teach) replace the icon tiles on Home and appear in each tool page header.
+
 ## 0.21.2
 
 - Galaxy Z Fold inner screen: the Begin Learning and Take the Assessment buttons no longer run past the card edge. Buttons now size to the card (wide fixed width only from 1000px), and their text scales with the card. Checked with no clipped text at every width from 500 to 1000px and heights 640 to 1000px, at Normal and Large text.
