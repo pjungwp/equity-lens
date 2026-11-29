@@ -51,7 +51,7 @@ export function Layout() {
 
       {/* Universal MedEdLab header */}
       <header className="sticky top-0 z-30 bg-header pt-[env(safe-area-inset-top)] text-header-ink">
-        <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-1 pr-[max(var(--page-padding),env(safe-area-inset-right))] pl-[max(var(--page-padding),env(safe-area-inset-left))]">
+        <div className="mx-auto flex min-h-14 w-full max-w-[1280px] min-[600px]:min-h-[60px] min-[1024px]:min-h-16 items-center gap-1 pr-[max(var(--page-padding),env(safe-area-inset-right))] pl-[max(var(--page-padding),env(safe-area-inset-left))]">
           <Link to="/" aria-label="Equity Lens home" className="flex min-w-0 items-center gap-2.5 rounded-lg py-1 pr-2">
             <LogoMark className="size-10" />
             <span className="min-w-0 leading-tight">
@@ -62,7 +62,7 @@ export function Layout() {
           <Tabs className="ml-6 hidden gap-1.5 min-[600px]:flex" />
           <HeaderControls />
         </div>
-        <Tabs className="grid grid-cols-3 gap-1 border-t border-white/10 px-2 py-1.5 min-[600px]:hidden" />
+        <Tabs className="grid grid-cols-3 gap-1 border-t border-white/10 px-2 py-1 min-[600px]:hidden" />
       </header>
 
       <UpdateBanner />
@@ -71,7 +71,7 @@ export function Layout() {
         id="main"
         ref={mainRef}
         tabIndex={-1}
-        className="mx-auto w-full max-w-[1200px] flex-1 pt-5 pr-[max(var(--page-padding),env(safe-area-inset-right))] pb-[max(2.5rem,env(safe-area-inset-bottom))] pl-[max(var(--page-padding),env(safe-area-inset-left))] outline-none min-[600px]:pt-7"
+        className="mx-auto w-full max-w-[1200px] flex-1 pt-3 pr-[max(var(--page-padding),env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(var(--page-padding),env(safe-area-inset-left))] outline-none min-[600px]:pt-4 min-[1024px]:pt-6"
       >
         <Outlet />
       </main>

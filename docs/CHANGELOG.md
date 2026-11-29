@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0
+
+- Native-app density pass: Learn, Assess and Apply cards show the illustrations large and borderless (beside the text on phones, centered on wider screens), sized by viewport height as well as width; compact pillar cards (2 by 2 on phones, 4 across when wide); visible tagline removed; tighter header (56/60/64 px), page padding, gaps and card padding.
+- About page restructured after the author's Fetal Monitoring Simulator: version line, author card with avatar and email, install-as-an-app steps, please know, privacy, rights and use, credits (Claude and ChatGPT).
+
 ## 0.15.0
 
 - New app icon from the author's artwork: favicon (ICO and 32 px PNG), PWA icons 192 and 512, a maskable 512 with the art inside the safe zone, the apple-touch-icon and the header logo.

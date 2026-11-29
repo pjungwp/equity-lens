@@ -187,7 +187,7 @@ body {
 /* Fluid layout tokens (MedEdLab shell). */
 :root {
   --header-height: 56px;
-  --page-padding: clamp(12px, 2.5vw, 28px);
+  --page-padding: clamp(10px, 2vw, 24px);
 }
 
 /* Lecture reading text uses the editorial serif sparingly. */

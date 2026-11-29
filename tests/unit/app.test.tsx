@@ -11,7 +11,7 @@ describe('app shell', () => {
     await renderAt('/')
     expect(screen.getByRole('heading', { level: 1, name: /Equity Lens/ })).toBeInTheDocument()
     expect(screen.getByRole('progressbar', { name: 'Modules completed' })).toHaveAttribute('aria-valuenow', '0')
-    expect(screen.getByRole('link', { name: /Learn.*0 \/ 5 modules/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Learn.*0 ?\/ ?5 ?modules/ })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /Question/ })[0]).toHaveAttribute('href', '/apply/question')
   })
 
