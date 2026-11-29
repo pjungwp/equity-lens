@@ -15,9 +15,7 @@
       "reconsider-fairness",
       "take-action"
     ],
-    "relatedToolIds": [
-      "governance"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {
@@ -57,9 +55,7 @@
       "recognize-harm",
       "take-action"
     ],
-    "relatedToolIds": [
-      "governance"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {
@@ -154,9 +150,7 @@
     "relatedModuleIds": [
       "take-action"
     ],
-    "relatedToolIds": [
-      "governance"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {
@@ -173,9 +167,7 @@
     "relatedModuleIds": [
       "take-action"
     ],
-    "relatedToolIds": [
-      "governance"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {
@@ -191,9 +183,7 @@
     "relatedModuleIds": [
       "take-action"
     ],
-    "relatedToolIds": [
-      "governance"
-    ],
+    "relatedToolIds": [],
     "lastReviewed": ""
   },
   {

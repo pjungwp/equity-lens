@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { Meter, Panel, Segmented, Slider, SourceBadge } from '../../components/shared/Controls'
 import { measurementOutcome, proxyOutcome, representationOutcome } from '../../engines/simulationEngine'
 
@@ -153,24 +152,9 @@ export function BeforeAfterDemo() {
   )
 }
 
-export function ActionPlanLink() {
-  return (
-    <Panel>
-      <p className="text-ink">Write your three commitments and keep them in this browser.</p>
-      <Link
-        to="/apply/governance/action-plan"
-        className="mt-3 inline-flex min-h-11 items-center rounded-full bg-brand px-5 font-semibold text-on-accent"
-      >
-        Open the Personal action planner
-      </Link>
-    </Panel>
-  )
-}
-
 export const demos: Record<string, () => React.JSX.Element> = {
   'representation-demo': RepresentationDemo,
   'measurement-demo': MeasurementDemo,
   'proxy-demo': ProxyDemo,
   'before-after-demo': BeforeAfterDemo,
-  'action-plan-link': ActionPlanLink,
 }

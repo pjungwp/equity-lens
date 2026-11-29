@@ -12,7 +12,7 @@ export const module5: LectureModule = {
   version: '0.1.0',
   reviewStatus: 'draft',
   quizQuestionIds: [],
-  relatedToolIds: ['governance'],
+  relatedToolIds: ['reflect', 'teach'],
   referenceIds: ['chai-joint-commission-2025', 'aim-ahead-2021', 'naacp-2025', 'nazer-2023', 'chen-2023'],
   screens: [
     {
@@ -61,7 +61,6 @@ export const module5: LectureModule = {
       title: 'Your personal action plan',
       contentMarkdown:
         'Pick one front:\n\n- **This week:** try one anti-bias prompt. Ask one validation question.\n- **This month:** join one committee. Sign up for one organization.\n- **This year:** teach one session. Mentor one future builder.\n\nThe Personal action planner in the Governance toolkit lets you write and save your commitments in this browser.',
-      interactiveComponentId: 'action-plan-link',
       referenceIds: [],
     },
     {

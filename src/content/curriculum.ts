@@ -91,7 +91,7 @@ export const modules: ModuleOutline[] = [
 ]
 
 export type ToolArea = {
-  id: 'question' | 'reflect' | 'connect' | 'teach' | 'governance'
+  id: 'question' | 'reflect' | 'connect' | 'teach'
   title: string
   tagline: string
   tools: string[]
@@ -136,13 +136,6 @@ export const toolAreas: ToolArea[] = [
       'Teaching prompt builder',
     ],
     phase: 4,
-  },
-  {
-    id: 'governance',
-    title: 'Governance',
-    tagline: 'Evaluate AI',
-    tools: ['AI adoption checklist', 'Vendor evaluation questions', 'Subgroup evaluation guide', 'Monitoring checklist', 'Personal action planner', 'Organizations and resources'],
-    phase: 5,
   },
 ]
 

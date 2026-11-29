@@ -27,21 +27,11 @@ function ToolLink({ area }: { area: ToolArea }) {
 
 export default function ApplyHub() {
   const pillars = pillarIds.map((id) => toolAreas.find((a) => a.id === id)!)
-  const extra = toolAreas.filter((a) => !(pillarIds as readonly string[]).includes(a.id))
   return (
     <div className="@container">
-      <PageHeader title="Equity Toolkit" />
-      <h2 className="mb-3 text-lg font-bold text-ink">Four pillars</h2>
+      <PageHeader title="Equity Toolkit" meta="Four pillars" />
       <ul className="grid gap-3 @min-[560px]:grid-cols-2">
         {pillars.map((a) => (
-          <li key={a.id}>
-            <ToolLink area={a} />
-          </li>
-        ))}
-      </ul>
-      <h2 className="mt-6 mb-3 text-sm font-bold tracking-wider text-ink-muted uppercase">Additional tools</h2>
-      <ul className="grid gap-3 @min-[560px]:grid-cols-2">
-        {extra.map((a) => (
           <li key={a.id}>
             <ToolLink area={a} />
           </li>

@@ -16,7 +16,7 @@ export type PromptField = {
 
 export type PromptTemplate = {
   id: string
-  pillar: 'question' | 'reflect' | 'connect' | 'teach' | 'governance'
+  pillar: 'question' | 'reflect' | 'connect' | 'teach'
   title: string
   description: string
   fields: PromptField[]

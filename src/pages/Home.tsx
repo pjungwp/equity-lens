@@ -17,8 +17,6 @@ export default function Home() {
   const { progress } = useApp()
   const done = progress.completedModules.filter((id) => modules.some((m) => m.id === id)).length
   const pillars = pillarIds.map((id) => toolAreas.find((a) => a.id === id)!)
-  const governance = toolAreas.find((a) => a.id === 'governance')!
-  const GovIcon = toolIcons.governance
 
   return (
     <div className="@container space-y-7">
@@ -95,25 +93,6 @@ export default function Home() {
             )
           })}
         </ul>
-      </section>
-
-      <section aria-labelledby="more-tools-title">
-        <h2 id="more-tools-title" className="mb-3 text-sm font-bold tracking-wider text-ink-muted uppercase">
-          Additional tools
-        </h2>
-        <Link
-          to="/apply/governance"
-          className={`flex items-center gap-3 rounded-2xl border border-line bg-surface-raised p-3 pr-4 @min-[620px]:max-w-md ${press}`}
-        >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-ink">
-            <GovIcon className="size-5" aria-hidden="true" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-bold text-ink">{governance.title}</span>
-            <span className="block text-sm text-ink-muted">{governance.tagline}</span>
-          </span>
-          <ChevronRight className="size-5 shrink-0 text-ink-muted" aria-hidden="true" />
-        </Link>
       </section>
 
       <nav aria-label="More" className="flex flex-wrap gap-x-5 border-t border-line pt-2 text-sm">

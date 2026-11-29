@@ -185,35 +185,5 @@ export const promptTemplates: PromptTemplate[] = [
     evidence: 'Equal representation can coexist with unequal narrative associations.',
     inputFieldId: 'text',
   },
-  // GOVERNANCE
-  {
-    id: 'vendor-review',
-    pillar: 'governance',
-    title: 'Vendor documentation review',
-    description: 'Review a vendor’s model card or documentation for equity gaps.',
-    fields: [
-      { id: 'tool', label: 'Type of tool', type: 'text', placeholder: 'e.g. sepsis early-warning model' },
-      { id: 'text', label: 'Vendor documentation (optional)', type: 'textarea', optional: true },
-    ],
-    purpose: 'Identify equity-relevant gaps in the documentation for a {{tool}}.',
-    role: 'Act as a member of a clinical AI governance committee.',
-    output: 'Summarize what the documentation says, and what it does not say, about the training population, subgroup performance, validation in populations like ours, limitations, human oversight and post-deployment monitoring. List questions to ask the vendor.',
-    verification: 'Quote the documentation for every claim. Say "not stated" rather than inferring.',
-    evidence: 'Use responsible AI guidance such as the CHAI and Joint Commission guidance (2025).',
-    inputFieldId: 'text',
-  },
-  {
-    id: 'adoption-evaluation',
-    pillar: 'governance',
-    title: 'AI adoption evaluation',
-    description: 'Prepare questions for a committee discussion about adopting a tool.',
-    fields: [{ id: 'tool', label: 'Tool under consideration', type: 'text' }, { id: 'population', label: 'Our patient population (general description)', type: 'text', optional: true }],
-    purpose: 'Prepare our committee to discuss adopting {{tool}} for a population described as: {{population}}.',
-    role: 'Act as an advisor to a hospital AI governance committee.',
-    output: 'Draft discussion questions under: data and validation, fairness and subgroup performance, human oversight, monitoring and safety, privacy, and community involvement.',
-    verification: 'Do not recommend adopting or rejecting the tool; support the discussion.',
-    evidence: 'Reference the three essential questions: whose data trained it, how it performs across subgroups, and who watches it after launch.',
-  },
 ]
-
 export const templatesFor = (pillar: PromptTemplate['pillar']) => promptTemplates.filter((t) => t.pillar === pillar)

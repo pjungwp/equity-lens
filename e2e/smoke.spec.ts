@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const pages = ['/', '/learn', '/learn/understand-ai-bias', '/assess', '/assess/quiz/recognize-harm', '/apply', '/apply/question', '/apply/governance', '/article', '/evidence', '/about', '/settings']
+const pages = ['/', '/learn', '/learn/understand-ai-bias', '/assess', '/assess/quiz/recognize-harm', '/apply', '/apply/question', '/apply/teach', '/article', '/evidence', '/about', '/settings']
 
 for (const path of pages) {
   test(`${path} renders with no serious accessibility violations`, async ({ page }) => {
@@ -98,7 +98,7 @@ test('manifest is installable: PNG icons at 192 and 512', async ({ request }) =>
 })
 
 const widths = [320, 360, 390, 412, 600, 720, 768, 900, 1024, 1280, 1920]
-const auditPages = ['/', '/learn', '/learn/recognize-harm/pulse-oximetry', '/assess', '/assess/quiz/comprehensive', '/apply', '/apply/question', '/apply/reflect/prompt-builder', '/apply/teach/narrative-auditor', '/apply/governance/subgroup-guide', '/evidence', '/about', '/settings']
+const auditPages = ['/', '/learn', '/learn/recognize-harm/pulse-oximetry', '/assess', '/assess/quiz/comprehensive', '/apply', '/apply/question', '/apply/reflect/prompt-builder', '/apply/teach/narrative-auditor', '/apply/connect/plain-language', '/evidence', '/about', '/settings']
 
 test.describe('responsive layout', () => {
   test.skip(({ isMobile }) => isMobile, 'viewport widths are set explicitly')
@@ -124,6 +124,13 @@ test.describe('responsive layout', () => {
     await expect(header.getByText('Equity Lens', { exact: true })).toBeVisible()
     await header.getByRole('button', { name: 'More' }).click()
     await expect(page.getByRole('group', { name: 'Text size' })).toBeVisible()
+  })
+
+  test('info button opens About', async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 800 })
+    await page.goto('/')
+    await page.getByRole('banner').getByRole('link', { name: 'About' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'About Equity Lens' })).toBeVisible()
   })
 
   test('folding or unfolding keeps typed text, selected answers and lecture position', async ({ page }) => {

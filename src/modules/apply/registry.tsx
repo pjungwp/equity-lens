@@ -11,12 +11,6 @@ import { CaseBuilder } from '../teach/CaseBuilder'
 import { McqChecklist } from '../teach/McqChecklist'
 import { NarrativeAuditor } from '../teach/NarrativeAuditor'
 import { PromptBuilderTool } from './PromptBuilderTool'
-import { ActionPlanner } from '../governance/ActionPlanner'
-import { Checklist } from '../governance/Checklist'
-import { Resources } from '../governance/Resources'
-import { SubgroupGuide } from '../governance/SubgroupGuide'
-import { VendorQuestions } from '../governance/VendorQuestions'
-import { adoptionChecklist, monitoringChecklist } from '../../content/toolkit/governance'
 
 export type ToolDef = { id: string; title: string; description: string; render: () => JSX.Element }
 
@@ -43,14 +37,5 @@ export const toolRegistry: Partial<Record<ToolArea['id'], ToolDef[]>> = {
     { id: 'narrative-auditor', title: 'Narrative association auditor', description: 'See which narratives (such as missed appointments or self-advocacy) are attached to which groups.', render: () => <NarrativeAuditor /> },
     { id: 'mcq-checklist', title: 'MCQ review checklist', description: 'Check a board-style question for unnecessary demographic cues.', render: () => <McqChecklist /> },
     { id: 'prompt-builder', title: 'Teaching prompt builder', description: 'Build prompts for inclusive case generation and item review.', render: () => <PromptBuilderTool templates={templatesFor('teach')} /> },
-  ],
-  governance: [
-    { id: 'adoption-checklist', title: 'AI adoption checklist', description: 'Identify documented safeguards, gaps and unknowns before your institution adopts an AI tool.', render: () => <Checklist title="AI adoption checklist" sections={adoptionChecklist} /> },
-    { id: 'vendor-questions', title: 'Vendor evaluation questions', description: 'Prepare questions for an AI procurement meeting.', render: () => <VendorQuestions /> },
-    { id: 'subgroup-guide', title: 'Subgroup evaluation guide', description: 'Compare sensitivity, specificity and predictive value between two patient groups.', render: () => <SubgroupGuide /> },
-    { id: 'monitoring', title: 'Monitoring checklist', description: 'Examine how a tool will be watched after it goes live.', render: () => <Checklist title="Post-deployment monitoring checklist" sections={monitoringChecklist} /> },
-    { id: 'action-plan', title: 'Personal action planner', description: 'Turn what you learned into commitments for this week, month and year.', render: () => <ActionPlanner /> },
-    { id: 'resources', title: 'Organizations and resources', description: 'Groups shaping health AI standards and equity, and how to get involved.', render: () => <Resources /> },
-    { id: 'prompt-builder', title: 'Governance prompt builder', description: 'Build prompts for vendor documentation review and adoption discussions.', render: () => <PromptBuilderTool templates={templatesFor('governance')} /> },
   ],
 }

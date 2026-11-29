@@ -13,7 +13,7 @@ Learn to recognize bias. Assess your understanding. Apply strategies that promot
 
 ## Status
 
-Version 0.12.0: all build phases are implemented; the interface was simplified in 0.11.0 and refined in 0.12.0, and the Bias Lab removed at the author's request. Content is marked draft until faculty review; version 1.0.0 follows that review.
+Version 0.13.0: all build phases are implemented; the interface was simplified in 0.11.0 and refined in 0.12.0. The Bias Lab and Governance tools were removed at the author's request; Apply is the four pillars. Content is marked draft until faculty review; version 1.0.0 follows that review.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Version 0.12.0: all build phases are implemented; the interface was simplified i
 | 2. Learn | Five mini-lectures with interactive demonstrations | Done (draft content) |
 | 3. Assess | 50-question bank, feedback, navigator, mastery by objective | Done (draft content) |
 | 4. Core toolkit | Question, Reflect, Connect, Teach, PROVE prompt builder | Done |
-| 5. Governance | Adoption and monitoring checklists, vendor questions, subgroup guide, action planner (Bias Lab removed in 0.11.0) | Done |
+| 5. Bias Lab and Governance | Built, then removed at the author's request (0.11.0, 0.13.0) | Removed |
 | 6. Release prep | Evidence cards, code splitting, accessibility checks, end-to-end tests, docs | Done; faculty review pending |
 
 ## AI without an AI API

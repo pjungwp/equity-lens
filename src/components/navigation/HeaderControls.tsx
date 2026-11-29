@@ -1,6 +1,6 @@
-import { Download, Monitor, Moon, MoreVertical, QrCode, RefreshCw, Sun, Type } from 'lucide-react'
+import { Download, Info, Monitor, Moon, MoreVertical, QrCode, RefreshCw, Sun, Type } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useApp } from '../../app/AppProvider'
 import { useUpdates } from '../../app/UpdateContext'
 import { APP_VERSION } from '../../content/curriculum'
@@ -58,6 +58,9 @@ export function HeaderControls() {
       <button type="button" className={headerBtn} aria-label="Share" title="Share" aria-haspopup="dialog" onClick={() => setDialog('share')}>
         <QrCode className="size-5" aria-hidden="true" />
       </button>
+      <Link to="/about" className={`${headerBtn} max-[379px]:hidden`} aria-label="About" title="About">
+        <Info className="size-5" aria-hidden="true" />
+      </Link>
       <Popover label="Text size" icon={<Type className="size-5" aria-hidden="true" />} className="max-[439px]:hidden">
         {() => <TextSizeChoice />}
       </Popover>

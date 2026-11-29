@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0
+
+- Governance removed at the author's request; Apply is the four pillars (Question, Reflect, Connect, Teach). Module 5 still teaches institutional governance; its link to the action planner was removed.
+- Info (i) button in the header opens About.
+- Larger header title.
+
 ## 0.12.0
 
 - Visual refinement: full-color Learn (jade), Assess (blue #355B85) and Apply (terracotta #A34F35) cards with larger icons; learning progress inside the Learn card.

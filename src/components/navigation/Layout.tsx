@@ -53,9 +53,9 @@ export function Layout() {
       <header className="sticky top-0 z-30 bg-header pt-[env(safe-area-inset-top)] text-header-ink">
         <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-1 pr-[max(var(--page-padding),env(safe-area-inset-right))] pl-[max(var(--page-padding),env(safe-area-inset-left))]">
           <Link to="/" aria-label="Equity Lens home" className="flex min-w-0 items-center gap-2.5 rounded-lg py-1 pr-2">
-            <LogoMark className="size-9" />
+            <LogoMark className="size-10" />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-lg font-extrabold tracking-tight min-[600px]:text-xl">Equity Lens</span>
+              <span className="block truncate text-xl font-extrabold tracking-tight max-[359px]:text-lg min-[600px]:text-2xl">Equity Lens</span>
               <span className="block truncate text-[0.72rem] font-medium text-header-muted">AI &amp; Health Equity</span>
             </span>
           </Link>

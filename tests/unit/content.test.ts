@@ -5,7 +5,7 @@ import { AssessmentQuestionSchema } from '../../src/types/schemas'
 describe('content', () => {
   it('has five modules and the six toolkit areas from the build plan', () => {
     expect(modules.map((m) => m.number)).toEqual([1, 2, 3, 4, 5])
-    expect(toolAreas.map((a) => a.title)).toEqual(['Question', 'Reflect', 'Connect', 'Teach', 'Governance'])
+    expect(toolAreas.map((a) => a.title)).toEqual(['Question', 'Reflect', 'Connect', 'Teach'])
   })
 
   it('preserves the four-pillar terminology in Module 4', () => {
